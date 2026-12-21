@@ -64,6 +64,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         ayar.allowsPictureInPictureMediaPlayback = true
         ayar.preferences.javaScriptCanOpenWindowsAutomatically = true
         ayar.dataDetectorTypes = []
+        ayar.limitsNavigationsToAppBoundDomains = true
         let varsayilanAd = ayar.applicationNameForUserAgent ?? ""
         ayar.applicationNameForUserAgent = varsayilanAd.isEmpty ? Ayarlar.kullaniciAraciEki : "\(varsayilanAd) \(Ayarlar.kullaniciAraciEki)"
         let icerik = ayar.userContentController

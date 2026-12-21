@@ -47,7 +47,7 @@ final class DenemeModu {
         }
         guard !calisti else { return }
         calisti = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + (tur == "iframe" ? 10 : 6)) { [weak self, weak denetleyici] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + (tur == "iframe" ? 5 : 6)) { [weak self, weak denetleyici] in
             guard let self = self, let gorunum = denetleyici?.webView else { return }
             self.olc(gorunum)
         }

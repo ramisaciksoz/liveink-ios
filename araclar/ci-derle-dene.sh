@@ -81,11 +81,10 @@ dene() {
     sleep 2
     xcrun simctl launch "$cihaz" "$PAKET" -liveinkDeneme YES -liveinkSunucu "$sunucu" -liveinkTur "$tur" >/dev/null
     sleep "$BEKLE"
-    resim "$cihaz" "$etiket-$tur"
     if [ "$tur" = "iframe" ]; then
-      sleep 6
-      resim "$cihaz" "$etiket-$tur-sonra"
+      sleep 12
     fi
+    resim "$cihaz" "$etiket-$tur"
   done
   sleep 3
   local veri
