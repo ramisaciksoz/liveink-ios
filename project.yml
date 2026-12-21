@@ -1,0 +1,61 @@
+name: Liveink
+options:
+  bundleIdPrefix: com.liveink
+  deploymentTarget:
+    iOS: "16.4"
+  developmentLanguage: tr
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.4"
+targets:
+  Liveink:
+    type: application
+    platform: iOS
+    sources:
+      - path: Liveink
+        excludes:
+          - "Destek/Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liveink.app
+        PRODUCT_NAME: Liveink
+        INFOPLIST_FILE: Liveink/Destek/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LIVEINK_INCELENEBILIR: "YES"
+  LiveinkTestleri:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LiveinkTestleri
+    dependencies:
+      - target: Liveink
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.liveink.app.testleri
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Liveink.app/Liveink"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Liveink:
+    build:
+      targets:
+        Liveink: all
+        LiveinkTestleri: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LiveinkTestleri
+    archive:
+      config: Release

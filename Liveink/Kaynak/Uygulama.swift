@@ -1,0 +1,42 @@
+import UIKit
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        true
+    }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let ayar = UISceneConfiguration(name: "Default", sessionRole: connectingSceneSession.role)
+        ayar.delegateClass = SceneDelegate.self
+        return ayar
+    }
+}
+
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    private var ana: AnaGorunumDenetleyici?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let sahne = scene as? UIWindowScene else { return }
+        let deneme = DenemeModu.argumanlardan()
+        var sunucu = Sunucu.canli
+        if let kisayol = connectionOptions.shortcutItem, let secilen = SunucuSecimi.kisayoldan(kisayol) { sunucu = secilen }
+        if let secilen = deneme?.sunucu { sunucu = secilen }
+        let denetleyici = AnaGorunumDenetleyici(sunucu: sunucu, denemeModu: deneme)
+        let pencere = UIWindow(windowScene: sahne)
+        pencere.rootViewController = denetleyici
+        pencere.makeKeyAndVisible()
+        window = pencere
+        ana = denetleyici
+    }
+
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        guard let secilen = SunucuSecimi.kisayoldan(shortcutItem) else {
+            completionHandler(false)
+            return
+        }
+        ana?.yukle(secilen)
+        completionHandler(true)
+    }
+}
