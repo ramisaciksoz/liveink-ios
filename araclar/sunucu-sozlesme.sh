@@ -25,3 +25,8 @@ bak "hesap-sil sayfasi" "/hesap-sil" "200"
 bak "hesap-sil en" "/hesap-sil?dil=en" "200"
 bak "gizlilik" "/gizlilik" "200"
 bak "privacy" "/privacy" "200"
+bak "hesap-sil api (girişsiz)" "/api/hesap-sil" "girişsiz: 401/403 ya da özet"
+echo
+echo "Apple ile giriş ucu (ANA CHAT'ten istekler iOS-2):"
+CEVAP="$(curl -s -o /tmp/apple.txt -w '%{http_code}' --max-time 20 -X POST -H 'Content-Type: application/json' -d '{}' "$ADRES/api/uygulama/apple" 2>&1)"
+printf '%-28s %s %s\n    beklenen: 4xx {"hata":...} (yoksa 404 = henüz yazılmadı)\n' "apple uç (boş istek)" "$CEVAP" "$(head -c 160 /tmp/apple.txt | tr -d '\n')"

@@ -1,0 +1,33 @@
+name: Sunucu sözleşmesi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "araclar/sunucu-sozlesme.sh"
+      - ".github/workflows/sunucu.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Canlı ve deneme sunucusunu kontrol et
+        run: |
+          mkdir -p sonuc
+          ADRES=https://liveink.duckdns.org bash araclar/sunucu-sozlesme.sh > sonuc/canli.txt 2>&1 || true
+          ADRES=https://liveink.duckdns.org:4443 bash araclar/sunucu-sozlesme.sh > sonuc/deneme.txt 2>&1 || true
+          cat sonuc/canli.txt sonuc/deneme.txt
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: sunucu
+        run: bash araclar/ci-sonuc-gonder.sh

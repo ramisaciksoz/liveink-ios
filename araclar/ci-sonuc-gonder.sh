@@ -4,7 +4,8 @@ set -uo pipefail
 KOK="$(cd "$(dirname "$0")/.." && pwd)"
 SONUC="${SONUC:-$KOK/sonuc}"
 DAL="ci-sonuc"
-ETIKET="calisma-$(printf '%04d' "${GITHUB_RUN_NUMBER:-0}")-$(git -C "$KOK" rev-parse --short HEAD)"
+ON_EK="${ON_EK:-calisma}"
+ETIKET="$ON_EK-$(printf '%04d' "${GITHUB_RUN_NUMBER:-0}")-$(git -C "$KOK" rev-parse --short HEAD)"
 UZAK="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
 mkdir -p "$SONUC"
@@ -19,13 +20,13 @@ fi
 
 mkdir -p "$ETIKET"
 cp -R "$SONUC"/. "$ETIKET"/
-ESKILER="$(ls -1d calisma-* 2>/dev/null | sort)"
+ESKILER="$(ls -1d "$ON_EK"-* 2>/dev/null | sort)"
 SAYI="$(printf '%s\n' "$ESKILER" | grep -c . || true)"
 SIL=$((SAYI - 3))
 if [ "$SIL" -gt 0 ]; then
   printf '%s\n' "$ESKILER" | head -n "$SIL" | while read -r eski; do rm -rf "$eski"; done
 fi
-printf '%s\n' "$ETIKET" > SON.txt
+if [ "$ON_EK" = "calisma" ]; then printf '%s\n' "$ETIKET" > SON.txt; else printf '%s\n' "$ETIKET" > "SON-$ON_EK.txt"; fi
 
 git add -A
 git commit -q -m "CI sonuçları: $ETIKET"
