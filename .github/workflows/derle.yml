@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths-ignore:
       - "**.md"
+      - "araclar/sunucu-sozlesme.sh"
+      - "araclar/ci-sonuc-gonder.sh"
+      - ".github/workflows/sunucu.yml"
   workflow_dispatch:
 
 permissions:
