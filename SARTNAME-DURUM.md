@@ -10,11 +10,14 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - Mikrofon / kamera izni yalnız liveink.duckdns.org'a; izin açıklamaları Türkçe.
 - Satır içi oynatma, dokunuşsuz çalma (`mediaTypesRequiringUserActionForPlayback = []`).
 - İndirme (blob / data / attachment) → iOS paylaş penceresi. Dış bağlantılar ve yeni pencereler sistem tarayıcısında.
-- Google girişi devri (SORU99 §4): uygulamanın ucu yazıldı. Sunucu ucunu ANA CHAT yazacak.
+- Google girişi devri (SORU99 §4): uygulama ucu yazıldı; sunucu ucu denemede hazır (22 Ara). Bulutta kontrol edildi: bozuk kanıt → `liveink://giris?hata=dogrulanamadi`, geçerli kanıt → Google'a yönlendirme, sahte kod → `/?hata=…`. `iptal` sessiz geçilir. Uçtan uca deneme gerçek Google hesabıyla telefonda yapılacak.
 - "Bağlanılamadı — Yeniden dene" ekranı. İçerik süreci kapanırsa sayfa yeniden yüklenir.
 - App-Bound Domains + `limitsNavigationsToAppBoundDomains` (köprü ve servis çalışanı için): liveink.duckdns.org. Simülatörde: köprü, servis çalışanı, önbellek, kalıcı çerez, dokunuşsuz ses (AudioContext running), YouTube / dış site iframe'leri çalışıyor.
 
+- Hesap silme (`/hesap-sil`) ve gizlilik (`/gizlilik`, `/privacy`) sayfaları denemede uygulamanın içinde açılıyor (22 Ara).
+
 ## Eksik / sonra
+- App Store kuralı 4.8 (Google girişi varken eşdeğer bir giriş seçeneği): Ramis'in kararı bekleniyor (SORU 5).
 - `arkaSes(ac)`: şimdilik `{ ok: false, sebep: 'henuz-yok' }` döner (S235 ölçümünden sonra yapılacak).
 - Yerel ses eklentisi (S257).
 - Pencil kısayolları.
