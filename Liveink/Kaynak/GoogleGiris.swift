@@ -57,6 +57,21 @@ final class GoogleGiris: NSObject, ASWebAuthenticationPresentationContextProvidi
         return (nil, ogeler.first(where: { $0.name == "hata" })?.value ?? "bilinmiyor")
     }
 
+    static func hataMetni(_ kod: String) -> String? {
+        switch kod {
+        case "iptal":
+            return nil
+        case "kurulu-degil":
+            return Metin.sec(tr: "Google ile giriş bu sunucuda açık değil.", en: "Google sign-in is not available on this server.")
+        case "dogrulanamadi":
+            return Metin.sec(tr: "Google girişi doğrulanamadı. Yeniden dene.", en: "Google sign-in could not be verified. Please try again.")
+        case "tamamlanamadi":
+            return Metin.sec(tr: "Google girişi tamamlanamadı. Yeniden dene.", en: "Google sign-in could not be completed. Please try again.")
+        default:
+            return Metin.sec(tr: "Google ile giriş olmadı (\(kod)).", en: "Google sign-in failed (\(kod)).")
+        }
+    }
+
     func baslat(istek: URL, pencere: UIWindow?, bitti: @escaping (Sonuc) -> Void) {
         guard oturum == nil else { return }
         self.pencere = pencere
@@ -77,6 +92,8 @@ final class GoogleGiris: NSObject, ASWebAuthenticationPresentationContextProvidi
                 let cozum = GoogleGiris.donusuCoz(donus)
                 if let kod = cozum.kod {
                     bitti(.kod(kod, dogrula: dogrula, koken: koken))
+                } else if cozum.hata == "iptal" {
+                    bitti(.vazgecildi)
                 } else {
                     bitti(.hata(cozum.hata ?? "bilinmiyor"))
                 }

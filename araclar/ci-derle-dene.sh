@@ -74,12 +74,20 @@ dene() {
   xcrun simctl install "$cihaz" "$UYGULAMA"
   xcrun simctl privacy "$cihaz" grant microphone "$PAKET" >/dev/null 2>&1 || true
   xcrun simctl privacy "$cihaz" grant camera "$PAKET" >/dev/null 2>&1 || true
-  for tur in "$@"; do
-    local sunucu="canli"
-    [ "$tur" = "deneme" ] && sunucu="deneme"
+  local oge tur yol sunucu
+  for oge in "$@"; do
+    tur="${oge%%:*}"
+    yol=""
+    case "$oge" in *:*) yol="${oge#*:}" ;; esac
+    sunucu="deneme"
+    case "$tur" in canli*|iframe) sunucu="canli" ;; esac
+    local ek=()
+    [ -n "$yol" ] && ek+=(-liveinkYol "$yol")
+    [ "$tur" = "giris" ] && ek+=(-liveinkTikla "Giriş yap|Sign in")
     xcrun simctl terminate "$cihaz" "$PAKET" >/dev/null 2>&1 || true
     sleep 2
-    xcrun simctl launch "$cihaz" "$PAKET" -liveinkDeneme YES -liveinkSunucu "$sunucu" -liveinkTur "$tur" >/dev/null
+    xcrun simctl launch "$cihaz" "$PAKET" -AppleLanguages "(tr)" -AppleLocale tr_TR \
+      -liveinkDeneme YES -liveinkSunucu "$sunucu" -liveinkTur "$tur" ${ek[@]+"${ek[@]}"} >/dev/null
     sleep "$BEKLE"
     if [ "$tur" = "iframe" ]; then
       sleep 12
@@ -96,9 +104,15 @@ dene() {
   xcrun simctl shutdown "$cihaz" >/dev/null 2>&1 || true
 }
 
-dene "$IPHONE" iphone canli deneme iframe canli2
+bash araclar/sunucu-sozlesme.sh > "$SONUC/sunucu-sozlesme.txt" 2>&1 || true
+
+IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli giris hesapsil:/hesap-sil gizlilik:/gizlilik}"
+IPAD_DENEMELER="${IPAD_DENEMELER:-giris}"
+# shellcheck disable=SC2086
+dene "$IPHONE" iphone $IPHONE_DENEMELER
 if [ -n "$IPAD" ]; then
-  dene "$IPAD" ipad canli deneme
+  # shellcheck disable=SC2086
+  dene "$IPAD" ipad $IPAD_DENEMELER
 fi
 
 echo "derleme=$DURUM_DERLEME test=$DURUM_TEST" > "$SONUC/OZET.txt"

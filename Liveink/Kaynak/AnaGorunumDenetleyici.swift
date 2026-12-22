@@ -52,7 +52,11 @@ final class AnaGorunumDenetleyici: UIViewController {
         }
         NotificationCenter.default.addObserver(self, selector: #selector(onePlanaGeldi), name: UIApplication.willEnterForegroundNotification, object: nil)
         yukleniyorGoster()
-        yukle(sunucu)
+        if let yol = denemeModu?.yol, let adres = URL(string: yol, relativeTo: sunucu.adres)?.absoluteURL {
+            yukle(adres: adres)
+        } else {
+            yukle(sunucu)
+        }
     }
 
     private func webGorunumuKur() -> WKWebView {
@@ -225,7 +229,7 @@ final class AnaGorunumDenetleyici: UIViewController {
             case let .kod(kod, dogrula, koken):
                 self.yukle(adres: GoogleGiris.girisAdresi(koken: koken, kod: kod, dogrula: dogrula))
             case let .hata(ad):
-                self.uyari(Metin.sec(tr: "Google ile giriş olmadı (\(ad)).", en: "Google sign-in failed (\(ad))."))
+                if let metin = GoogleGiris.hataMetni(ad) { self.uyari(metin) }
             case .vazgecildi:
                 break
             }

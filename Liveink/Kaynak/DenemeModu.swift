@@ -5,15 +5,20 @@ import WebKit
 final class DenemeModu {
     let sunucu: Sunucu?
     let tur: String
+    let yol: String?
+    let tikla: String?
     private var calisti = false
+    private var tiklandi = false
     private var iframeYuklendi = false
     private var olaylar: [[String: String]] = []
     private var altCerceveler: [[String: Any]] = []
     private let gunluk = Logger(subsystem: "com.liveink.app", category: "deneme")
 
-    init(sunucu: Sunucu?, tur: String) {
+    init(sunucu: Sunucu?, tur: String, yol: String? = nil, tikla: String? = nil) {
         self.sunucu = sunucu
         self.tur = tur
+        self.yol = yol
+        self.tikla = tikla
     }
 
     static func argumanlardan() -> DenemeModu? {
@@ -21,7 +26,9 @@ final class DenemeModu {
         guard ayar.bool(forKey: "liveinkDeneme") else { return nil }
         let sunucu = ayar.string(forKey: "liveinkSunucu").flatMap(Sunucu.init(rawValue:))
         let tur = ayar.string(forKey: "liveinkTur") ?? "canli"
-        return DenemeModu(sunucu: sunucu, tur: tur)
+        let yol = ayar.string(forKey: "liveinkYol").flatMap { $0.isEmpty ? nil : $0 }
+        let tikla = ayar.string(forKey: "liveinkTikla").flatMap { $0.isEmpty ? nil : $0 }
+        return DenemeModu(sunucu: sunucu, tur: tur, yol: yol, tikla: tikla)
     }
 
     func kaydet(olay: String, deger: String) {
@@ -43,6 +50,18 @@ final class DenemeModu {
                 iframeYuklendi = true
                 denetleyici.webView.loadHTMLString(DenemeModu.iframeSayfasi, baseURL: Sunucu.canli.adres)
                 return
+            }
+        }
+        if let tikla = tikla, !tiklandi {
+            tiklandi = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self, weak denetleyici] in
+                guard let self = self, let gorunum = denetleyici?.webView else { return }
+                gorunum.callAsyncJavaScript(DenemeModu.tiklaBetigi, arguments: ["metinler": tikla], in: nil, in: .page) { sonuc in
+                    switch sonuc {
+                    case let .success(deger): self.kaydet(olay: "tikla", deger: String(describing: deger))
+                    case let .failure(hata): self.kaydet(olay: "tikla", deger: "HATA \(hata)")
+                    }
+                }
             }
         }
         guard !calisti else { return }
@@ -83,6 +102,16 @@ final class DenemeModu {
             gunluk.info("deneme sonucu yazıldı: \(yol.path, privacy: .public)")
         }
     }
+
+    static let tiklaBetigi = """
+    const istenen = metinler.split('|').map(m => m.trim().toLowerCase());
+    const seciciler = ['[role="tab"]', 'button', 'a', 'label', 'span', 'div'];
+    for (const secici of seciciler) {
+      const hedef = Array.from(document.querySelectorAll(secici)).find(e => istenen.includes((e.textContent || '').trim().toLowerCase()) && e.offsetParent !== null);
+      if (hedef) { hedef.click(); return 'tıklandı: ' + secici + ' ' + (hedef.id || '') + ' ' + (hedef.textContent || '').trim(); }
+    }
+    return 'bulunamadı';
+    """
 
     static let iframeSayfasi = """
     <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>

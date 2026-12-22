@@ -65,6 +65,13 @@ final class GoogleDevriTestleri: XCTestCase {
         XCTAssertEqual(GoogleGiris.girisAdresi(koken: koken, kod: "abc", dogrula: "D-_x").absoluteString, "https://liveink.duckdns.org:4443/api/uygulama/giris?kod=abc&dogrula=D-_x")
     }
 
+    func testHataMetinleri() {
+        XCTAssertNil(GoogleGiris.hataMetni("iptal"))
+        for kod in ["kurulu-degil", "dogrulanamadi", "tamamlanamadi", "baska"] {
+            XCTAssertNotNil(GoogleGiris.hataMetni(kod))
+        }
+    }
+
     func testDonusCozumu() {
         XCTAssertEqual(GoogleGiris.donusuCoz(URL(string: "liveink://giris?kod=XYZ")).kod, "XYZ")
         XCTAssertEqual(GoogleGiris.donusuCoz(URL(string: "liveink://giris?hata=iptal")).hata, "iptal")
