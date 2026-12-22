@@ -15,10 +15,10 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - App-Bound Domains + `limitsNavigationsToAppBoundDomains` (köprü ve servis çalışanı için): liveink.duckdns.org. Simülatörde: köprü, servis çalışanı, önbellek, kalıcı çerez, dokunuşsuz ses (AudioContext running), YouTube / dış site iframe'leri çalışıyor.
 
 - Hesap silme (`/hesap-sil`) ve gizlilik (`/gizlilik`, `/privacy`) sayfaları denemede uygulamanın içinde açılıyor (22 Ara).
-- Canlıda da var (22 Ara, Linux'ta kontrol): hesap silme, gizlilik sayfaları, Google devri sunucu ucu. Apple ucu (`POST /api/uygulama/apple`) henüz yok (canlı ve deneme 404). Mağaza formu bilgileri: `MAGAZA.md`.
+- Canlıda da var (22 Ara, Linux'ta kontrol): hesap silme, gizlilik sayfaları, Google devri sunucu ucu. Apple ucu (`POST /api/uygulama/apple`) canlıda henüz yok (404); canlıya bir sonraki "LiveInk Yayınla" ile gelir. Mağaza formu bilgileri: `MAGAZA.md`.
 
 ## Eksik / sonra
-- Apple ile giriş (App Store 4.8; Ramis'in kararı 22 Ara: Google kalsın + Apple ile giriş): uygulama ucu yazıldı (yerel pencere → `POST /api/uygulama/apple` → `/api/uygulama/giris`). Sunucu ucu ANA CHAT'te (istek listesi 2); Ramis Apple hesabında anahtar oluşturacak.
+- Apple ile giriş (App Store 4.8; Ramis'in kararı 22 Ara: Google kalsın + Apple ile giriş): uygulama ucu yazıldı (yerel pencere → `POST /api/uygulama/apple` → `/api/uygulama/giris`). Sunucu ucu ANA CHAT'te hazır (22 Ara, deneme; sözleşme uygulamadakiyle aynı: `{kimlik, yetki, nonce: ham, kanit, ad}` → `200 {kod}` / `400 dogrulanamadi` / `422 tamamlanamadi` / `409 kurulu-degil`). 22 Ara kontrolünde deneme hâlâ eski kodla çalışıyordu (404): Ramis "Deneme Restart"a basacak. Düğme yalnız sunucuda Apple ayarı (Team ID, Key ID, .p8; yönetim paneli → "Apple ile giriş") girilince görünür. Apple Developer adımları (App ID'de Sign in with Apple, anahtar, Team ID, e-posta kaynağı kaydı) üyelik onayından sonra resimli verilecek.
 - `arkaSes(ac)`: şimdilik `{ ok: false, sebep: 'henuz-yok' }` döner (S235 ölçümünden sonra yapılacak).
 - Yerel ses eklentisi (S257).
 - Pencil kısayolları.
