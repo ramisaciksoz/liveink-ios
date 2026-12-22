@@ -27,6 +27,21 @@ bak "gizlilik" "/gizlilik" "200"
 bak "privacy" "/privacy" "200"
 bak "hesap-sil api (girişsiz)" "/api/hesap-sil" "girişsiz: 401/403 ya da özet"
 echo
-echo "Apple ile giriş ucu (ANA CHAT'ten istekler iOS-2):"
-CEVAP="$(curl -s -o /tmp/apple.txt -w '%{http_code}' --max-time 20 -X POST -H 'Content-Type: application/json' -d '{}' "$ADRES/api/uygulama/apple" 2>&1)"
-printf '%-28s %s %s\n    beklenen: 4xx {"hata":...} (yoksa 404 = henüz yazılmadı)\n' "apple uç (boş istek)" "$CEVAP" "$(head -c 160 /tmp/apple.txt | tr -d '\n')"
+echo "Apple ile giriş (ANA CHAT cevabı 22 Ara):"
+apple_post() {
+  local ad="$1" govde="$2" beklenen="$3" durum
+  durum="$(curl -s -o /tmp/apple.txt -w '%{http_code}' --max-time 20 -X POST -H 'Content-Type: application/json' -d "$govde" "$ADRES/api/uygulama/apple" 2>&1)"
+  printf '%-28s %s %s\n    beklenen: %s\n' "$ad" "$durum" "$(head -c 120 /tmp/apple.txt | tr -d '\n')" "$beklenen"
+}
+apple_post "apple uç (boş istek)" '{}' '400 dogrulanamadi ya da 409 kurulu-degil (404 = yeni kod çalışmıyor)'
+apple_post "apple uç (sahte kimlik)" "{\"kimlik\":\"a.b.c\",\"yetki\":\"x\",\"nonce\":\"$(kanit_uret)\",\"kanit\":\"$(kanit_uret)\",\"ad\":\"\"}" '400 dogrulanamadi ya da 409 kurulu-degil'
+DURUM="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$ADRES/api/uygulama/apple")"
+printf '%-28s %s\n    beklenen: 405\n' "apple uç (GET)" "$DURUM"
+bak "apple dugme adresi (disarida)" "/api/apple" "302 /"
+ME="$(curl -s --max-time 20 "$ADRES/api/me" | python3 -c 'import json,sys
+try:
+    d = json.load(sys.stdin)
+    print({k: d.get(k) for k in ("google", "apple") if isinstance(d, dict)})
+except Exception as e:
+    print("okunamadı", e)')"
+printf '%-28s %s\n    beklenen: apple True (ayar girilince)\n' "/api/me (girişsiz)" "$ME"
