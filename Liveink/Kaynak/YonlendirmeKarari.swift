@@ -4,6 +4,7 @@ enum Yonlendirme: Equatable {
     case icerde
     case disarida(URL)
     case googleDevri
+    case appleDevri
     case engelle
 }
 
@@ -16,13 +17,19 @@ enum YonlendirmeKarari {
         if sema == "http" || sema == "https" {
             if yeniPencere { return .disarida(url) }
             if Ayarlar.bizimMi(url) {
-                return anaCerceve && googleIstegiMi(url) ? .googleDevri : .icerde
+                if anaCerceve && googleIstegiMi(url) { return .googleDevri }
+                if anaCerceve && appleIstegiMi(url) { return .appleDevri }
+                return .icerde
             }
             return anaCerceve ? .disarida(url) : .icerde
         }
         if icerdeKalanSemalar.contains(sema) { return yeniPencere ? .engelle : .icerde }
         if disaridaAcilanSemalar.contains(sema) { return .disarida(url) }
         return .engelle
+    }
+
+    static func appleIstegiMi(_ url: URL) -> Bool {
+        Ayarlar.bizimMi(url) && url.path == "/api/apple"
     }
 
     static func googleIstegiMi(_ url: URL) -> Bool {

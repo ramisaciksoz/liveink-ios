@@ -46,6 +46,13 @@ final class YonlendirmeTestleri: XCTestCase {
         XCTAssertEqual(karar(yeni.absoluteString, ana: false, yeni: true), .disarida(yeni))
     }
 
+    func testAppleDevri() {
+        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple"), .appleDevri)
+        XCTAssertEqual(karar("https://liveink.duckdns.org:4443/api/apple?x=1"), .appleDevri)
+        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple", ana: false), .icerde)
+        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple/geri"), .icerde)
+    }
+
     func testOzelSemalar() {
         let posta = URL(string: "mailto:a@b.c")!
         XCTAssertEqual(karar(posta.absoluteString), .disarida(posta))
@@ -109,5 +116,26 @@ final class YardimciTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("platform: 'ios'"))
         XCTAssertFalse(betik.contains("_dene"))
         XCTAssertTrue(Kopru.betik(denemeModu: true).contains("_dene"))
+    }
+}
+
+final class AppleGirisTestleri: XCTestCase {
+    func testNonceOzeti() {
+        XCTAssertEqual(AppleGiris.nonceOzeti("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    func testIstekGovdesi() {
+        let govde = AppleGiris.istekGovdesi(kimlik: .init(kimlik: "J", yetki: "Y", ad: "Ramis"), nonce: "N", kanit: "K")
+        XCTAssertEqual(govde, ["kimlik": "J", "yetki": "Y", "nonce": "N", "kanit": "K", "ad": "Ramis"])
+        XCTAssertEqual(AppleGiris.ucAdresi(koken: URL(string: "https://liveink.duckdns.org:4443/")!).absoluteString, "https://liveink.duckdns.org:4443/api/uygulama/apple")
+    }
+
+    func testCevap() {
+        XCTAssertEqual(AppleGiris.cevabiCoz(durum: 200, veri: Data("{\"kod\":\"ABC\"}".utf8)).kod, "ABC")
+        XCTAssertEqual(AppleGiris.cevabiCoz(durum: 400, veri: Data("{\"hata\":\"dogrulanamadi\"}".utf8)).hata, "dogrulanamadi")
+        XCTAssertEqual(AppleGiris.cevabiCoz(durum: 500, veri: Data("x".utf8)).hata, "tamamlanamadi")
+        XCTAssertEqual(AppleGiris.cevabiCoz(durum: 200, veri: Data("{}".utf8)).hata, "tamamlanamadi")
+        XCTAssertNil(AppleGiris.hataMetni("iptal"))
+        XCTAssertNotNil(AppleGiris.hataMetni("kurulu-degil"))
     }
 }

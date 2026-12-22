@@ -19,11 +19,13 @@ targets:
       - path: Liveink
         excludes:
           - "Destek/Info.plist"
+          - "Destek/Liveink.entitlements"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.liveink.app
         PRODUCT_NAME: Liveink
         INFOPLIST_FILE: Liveink/Destek/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Liveink/Destek/Liveink.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic

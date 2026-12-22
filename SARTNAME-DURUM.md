@@ -17,7 +17,7 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - Hesap silme (`/hesap-sil`) ve gizlilik (`/gizlilik`, `/privacy`) sayfaları denemede uygulamanın içinde açılıyor (22 Ara).
 
 ## Eksik / sonra
-- App Store kuralı 4.8 (Google girişi varken eşdeğer bir giriş seçeneği): Ramis'in kararı bekleniyor (SORU 5).
+- Apple ile giriş (App Store 4.8; Ramis'in kararı 22 Ara: Google kalsın + Apple ile giriş): uygulama ucu yazıldı (yerel pencere → `POST /api/uygulama/apple` → `/api/uygulama/giris`). Sunucu ucu ANA CHAT'te (istek listesi 2); Ramis Apple hesabında anahtar oluşturacak.
 - `arkaSes(ac)`: şimdilik `{ ok: false, sebep: 'henuz-yok' }` döner (S235 ölçümünden sonra yapılacak).
 - Yerel ses eklentisi (S257).
 - Pencil kısayolları.

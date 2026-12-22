@@ -9,6 +9,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private let kopru = Kopru()
     private let indirici = Indirici()
     private let googleGiris = GoogleGiris()
+    private let appleGiris = AppleGiris()
     private var hataEkrani: HataEkrani?
     private var yukleniyorEkrani: YukleniyorEkrani?
     private var temaGozlemcisi: NSKeyValueObservation?
@@ -236,6 +237,21 @@ final class AnaGorunumDenetleyici: UIViewController {
         }
     }
 
+    private func appleDevriBaslat(_ istek: URL) {
+        if denemeModu != nil { denemeModu?.kaydet(olay: "appleDevri", deger: istek.absoluteString); return }
+        appleGiris.baslat(istek: istek, pencere: view.window) { [weak self] sonuc in
+            guard let self = self else { return }
+            switch sonuc {
+            case let .kod(kod, dogrula, koken):
+                self.yukle(adres: GoogleGiris.girisAdresi(koken: koken, kod: kod, dogrula: dogrula))
+            case let .hata(ad):
+                if let metin = AppleGiris.hataMetni(ad) { self.uyari(metin) }
+            case .vazgecildi:
+                break
+            }
+        }
+    }
+
     private func yuklemeHatasi(_ hata: Error) {
         let ns = hata as NSError
         if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled { return }
@@ -266,6 +282,9 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         case .googleDevri:
             decisionHandler(.cancel, preferences)
             if let url = url { googleDevriBaslat(url) }
+        case .appleDevri:
+            decisionHandler(.cancel, preferences)
+            if let url = url { appleDevriBaslat(url) }
         case .engelle:
             decisionHandler(.cancel, preferences)
         }
