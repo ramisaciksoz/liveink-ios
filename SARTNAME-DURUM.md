@@ -23,7 +23,7 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - `arkaSes(ac)`: şimdilik `{ ok: false, sebep: 'henuz-yok' }` döner (S235 ölçümünden sonra yapılacak).
 - Yerel ses eklentisi (S257).
 - Pencil kısayolları.
-- TestFlight derlemesi: Apple Developer üyeliği 22 Ara'da açıldı. 23 Ara: Ramis ADIM 3–4'ü yaptı (App ID **com.liveink.ios**, çünkü com.liveink.app Apple'da doluydu; Apple girişi anahtarı; e-posta kaynağı; yönetim panelinde Apple ayarı). Sunucu kontrolü 23 Ara 06:00: deneme ve canlıda `/api/me` → `apple: true`, sahte istek → `400 dogrulanamadi`. Sunucu Apple girişinde hâlâ com.liveink.app bekliyor → ANA CHAT'e istek 4. Sıradaki: App Store Connect kaydı + API anahtarı (ADIM 5), sonra `.github/workflows/testflight.yml` (geçici imzalı arşiv + bulutta imza + yükleme).
+- TestFlight derlemesi: Apple Developer üyeliği 22 Ara'da açıldı. 23 Ara: Ramis ADIM 3–4'ü yaptı (App ID **com.liveink.ios**, çünkü com.liveink.app Apple'da doluydu; Apple girişi anahtarı; e-posta kaynağı; yönetim panelinde Apple ayarı). Sunucu kontrolü 23 Ara 06:00: deneme ve canlıda `/api/me` → `apple: true`, sahte istek → `400 dogrulanamadi`. Sunucu Apple girişinde hâlâ com.liveink.app bekliyor → ANA CHAT'e istek 4. Sıradaki: App Store Connect kaydı + API anahtarı (ADIM 5), sonra `.github/workflows/testflight.yml` (geçici imzalı arşiv + bulutta imza + yükleme). Kuru deneme 23 Ara (gizli bilgiler olmadan): arşiv tamam, kimlik com.liveink.ios, Sign in with Apple yetkisi imzada var; yükleme gizli bilgiler girilince.
 - Alan adı: yeni adres liveinkapp.com (Ramis'in kararı 23 Ara, Cloudflare), henüz bağlanmadı. ANA CHAT bağlanınca haber verecek; iki adı tanıyan sürüm çıkacak (ANA CHAT sırayı kabul etti).
 
 ## Cihazda denenecek
