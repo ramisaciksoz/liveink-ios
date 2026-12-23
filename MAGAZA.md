@@ -5,8 +5,8 @@ ANA CHAT'in 22 ve 23 Ara 2026 notlarına göre (ad kararları: Ramis, 4–5 Eyl�
 | Alan | Değer |
 |---|---|
 | Uygulamanın ana ekrandaki adı | Liveink |
-| App Store adı (Name) | Liveink |
-| Alt başlık (Subtitle) | İngilizce: `Notes, PDF & Whiteboard` · Türkçe: `Not defteri, PDF ve tahta` |
+| App Store adı (Name) | **Liveink: Notes & Whiteboard** ("Liveink" App Store'da başkasınındı; Ramis'in seçimi, 23 Ara). Ana ekranda yine Liveink. |
+| Alt başlık (Subtitle) | İngilizce: `Notes, PDF & Whiteboard` · Türkçe: `Not defteri, PDF ve tahta` (İngilizce alt başlık artık addaki sözcükleri tekrarlıyor; mağazaya gönderirken Ramis'e sorulacak) |
 | Anahtar kelimeler (öneri, Ramis onaylayacak) | İngilizce (95): `notebook,handwriting,pencil,draw,annotate,markup,tutor,lesson,teacher,student,class,online,math` · Türkçe: `ders,özel,öğretmen,öğrenci,kalem,çizim,ödev,matematik,sınıf,online,canlı,beyaz,eğitim` |
 | Paket kimliği (Bundle ID) | **com.liveink.ios** (`project.yml` › `LIVEINK_KIMLIK`). com.liveink.app Apple'da doluydu (23 Ara). |
 | Uygulamanın açtığı adres | https://liveink.duckdns.org (canlı). Deneme (`:4443`) yalnız uzun basınca. |
