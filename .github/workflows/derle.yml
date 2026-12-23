@@ -8,6 +8,8 @@ on:
       - "araclar/sunucu-sozlesme.sh"
       - "araclar/ci-sonuc-gonder.sh"
       - ".github/workflows/sunucu.yml"
+      - ".github/workflows/testflight.yml"
+      - "araclar/testflight-yukle.sh"
   workflow_dispatch:
 
 permissions:

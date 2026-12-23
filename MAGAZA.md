@@ -8,7 +8,7 @@ ANA CHAT'in 22 ve 23 Ara 2026 notlarına göre (ad kararları: Ramis, 4–5 Eyl�
 | App Store adı (Name) | Liveink |
 | Alt başlık (Subtitle) | İngilizce: `Notes, PDF & Whiteboard` · Türkçe: `Not defteri, PDF ve tahta` |
 | Anahtar kelimeler (öneri, Ramis onaylayacak) | İngilizce (95): `notebook,handwriting,pencil,draw,annotate,markup,tutor,lesson,teacher,student,class,online,math` · Türkçe: `ders,özel,öğretmen,öğrenci,kalem,çizim,ödev,matematik,sınıf,online,canlı,beyaz,eğitim` |
-| Paket kimliği (Bundle ID) | com.liveink.app (`project.yml` › `LIVEINK_KIMLIK`; Apple'da dolu çıkarsa yedek: com.liveink.ios) |
+| Paket kimliği (Bundle ID) | **com.liveink.ios** (`project.yml` › `LIVEINK_KIMLIK`). com.liveink.app Apple'da doluydu (23 Ara). |
 | Uygulamanın açtığı adres | https://liveink.duckdns.org (canlı). Deneme (`:4443`) yalnız uzun basınca. |
 | Gizlilik politikası (Privacy Policy URL) | https://liveink.duckdns.org/privacy (İngilizce) · Türkçe: https://liveink.duckdns.org/gizlilik |
 | Uygulama içinde hesap silme (5.1.1(v)) | Ana sayfa → sağ üstte adın harfi → "Hesabımı sil" (`/hesap-sil`) |
@@ -18,4 +18,4 @@ ANA CHAT'in 22 ve 23 Ara 2026 notlarına göre (ad kararları: Ramis, 4–5 Eyl�
 - Apple ile giriş (4.8): uygulama ucu hazır; sunucu ucu denemede hazır (22 Ara). Mağazaya göndermeden önce: canlıya "LiveInk Yayınla", yönetim panelinde Apple ayarı "Kurulu ✓", e-posta kaynağı Apple'a kayıtlı ve TestFlight'ta Apple ile giriş denenmiş olmalı.
 - Ad çakışması: App Store'da Clozr Inc'in eski "LiveInk – Interactive Whiteboard" uygulaması var; alt başlık bu yüzden önemli. App Store Connect "Liveink" adını kabul etmezse Ramis'e seçenekli sorulacak.
 - Anahtar kelimelerde başka uygulamaların adları (rakip markalar) kullanılmaz; ad ve alt başlıktaki sözcükler tekrar yazılmaz.
-- Alan adı: şimdilik liveink.duckdns.org (yedek plan liveink.com.tr, henüz alınmadı). Değişince adresler (gizlilik, hesap silme) formlarda da güncellenir.
+- Alan adı: şimdilik liveink.duckdns.org. Ramis'in kararı (23 Ara): yeni adres **liveinkapp.com** (Cloudflare), henüz bağlanmadı. Bağlanınca ANA CHAT haber verir; önce iki adı tanıyan sürüm çıkar, sonra eski adres yönlendirilir; gizlilik ve hesap silme adresleri formlarda da güncellenir.
