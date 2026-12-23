@@ -42,6 +42,7 @@ ME="$(curl -s --max-time 20 "$ADRES/api/me" | python3 -c 'import json,sys
 try:
     d = json.load(sys.stdin)
     print({k: d.get(k) for k in ("google", "apple") if isinstance(d, dict)})
+    print("    tüm alanlar:", {k: (v if isinstance(v, (bool, int)) or v is None else type(v).__name__) for k, v in d.items()} if isinstance(d, dict) else type(d).__name__)
 except Exception as e:
     print("okunamadı", e)')"
 printf '%-28s %s\n    beklenen: apple True (ayar girilince)\n' "/api/me (girişsiz)" "$ME"
