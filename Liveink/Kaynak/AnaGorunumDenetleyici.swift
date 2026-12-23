@@ -15,7 +15,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private var temaGozlemcisi: NSKeyValueObservation?
     private var sonIstenenAdres: URL?
     private var acikYazi = true
-    private let gunluk = Logger(subsystem: "com.liveink.app", category: "gorunum")
+    private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "gorunum")
 
     init(sunucu: Sunucu, denemeModu: DenemeModu?) {
         self.sunucu = sunucu

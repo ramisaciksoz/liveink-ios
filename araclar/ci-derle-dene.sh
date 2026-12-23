@@ -3,7 +3,7 @@ set -uo pipefail
 
 KOK="$(cd "$(dirname "$0")/.." && pwd)"
 SONUC="${SONUC:-$KOK/sonuc}"
-PAKET="com.liveink.app"
+PAKET="$(sed -n 's/^ *LIVEINK_KIMLIK: *\([^ #]*\).*/\1/p' "$KOK/project.yml" | head -1)"
 BEKLE="${BEKLE:-20}"
 mkdir -p "$SONUC"
 cd "$KOK"
@@ -100,7 +100,7 @@ dene() {
   for dosya in "$veri"/Documents/deneme-*.json; do
     [ -f "$dosya" ] && cp "$dosya" "$SONUC/$etiket-$(basename "$dosya")"
   done
-  xcrun simctl spawn "$cihaz" log show --last 20m --style compact --predicate 'subsystem == "com.liveink.app"' > "$SONUC/$etiket-gunluk.txt" 2>&1 || true
+  xcrun simctl spawn "$cihaz" log show --last 20m --style compact --predicate "subsystem == \"$PAKET\"" > "$SONUC/$etiket-gunluk.txt" 2>&1 || true
   xcrun simctl shutdown "$cihaz" >/dev/null 2>&1 || true
 }
 

@@ -11,6 +11,9 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     IPHONEOS_DEPLOYMENT_TARGET: "16.4"
+    LIVEINK_KIMLIK: com.liveink.app  # uygulama kimliği (Bundle ID): TEK yer
+    LIVEINK_ALAN_ADI: liveink.duckdns.org  # sunucu alan adı: TEK yer (yeni alan adında yalnız bu satır değişir)
+    LIVEINK_DENEME_PORTU: "4443"  # deneme sunucusunun portu
 targets:
   Liveink:
     type: application
@@ -22,7 +25,7 @@ targets:
           - "Destek/Liveink.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.liveink.app
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIVEINK_KIMLIK)"
         PRODUCT_NAME: Liveink
         INFOPLIST_FILE: Liveink/Destek/Info.plist
         CODE_SIGN_ENTITLEMENTS: Liveink/Destek/Liveink.entitlements
@@ -43,7 +46,7 @@ targets:
       - target: Liveink
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.liveink.app.testleri
+        PRODUCT_BUNDLE_IDENTIFIER: "$(LIVEINK_KIMLIK).testleri"
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Liveink.app/Liveink"
         BUNDLE_LOADER: "$(TEST_HOST)"

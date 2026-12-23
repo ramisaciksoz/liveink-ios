@@ -55,7 +55,7 @@
 	<array>
 		<dict>
 			<key>UIApplicationShortcutItemType</key>
-			<string>com.liveink.app.deneme</string>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).deneme</string>
 			<key>UIApplicationShortcutItemTitle</key>
 			<string>Deneme sunucusu</string>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
@@ -88,7 +88,11 @@
 	</array>
 	<key>WKAppBoundDomains</key>
 	<array>
-		<string>liveink.duckdns.org</string>
+		<string>$(LIVEINK_ALAN_ADI)</string>
 	</array>
+	<key>LiveinkAlanAdi</key>
+	<string>$(LIVEINK_ALAN_ADI)</string>
+	<key>LiveinkDenemePortu</key>
+	<string>$(LIVEINK_DENEME_PORTU)</string>
 </dict>
 </plist>

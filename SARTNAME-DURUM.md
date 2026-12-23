@@ -11,6 +11,7 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - Satır içi oynatma, dokunuşsuz çalma (`mediaTypesRequiringUserActionForPlayback = []`).
 - İndirme (blob / data / attachment) → iOS paylaş penceresi. Dış bağlantılar ve yeni pencereler sistem tarayıcısında.
 - Google girişi devri (SORU99 §4): uygulama ucu yazıldı; sunucu ucu denemede hazır (22 Ara). Bulutta kontrol edildi: bozuk kanıt → `liveink://giris?hata=dogrulanamadi`, geçerli kanıt → Google'a yönlendirme, sahte kod → `/?hata=…`. `iptal` sessiz geçilir. Uçtan uca deneme gerçek Google hesabıyla telefonda yapılacak.
+- Sunucu alan adı, deneme portu ve uygulama kimliği **tek yerde**: `project.yml` (`LIVEINK_ALAN_ADI`, `LIVEINK_DENEME_PORTU`, `LIVEINK_KIMLIK`); Info.plist (App-Bound Domains, kısayol), Swift ve CI betiği oradan okur (ANA CHAT isteği, 23 Ara). Alan adı değişince sıra: `ANA-CHATten-istekler-iOS-3.md`.
 - "Bağlanılamadı — Yeniden dene" ekranı. İçerik süreci kapanırsa sayfa yeniden yüklenir.
 - App-Bound Domains + `limitsNavigationsToAppBoundDomains` (köprü ve servis çalışanı için): liveink.duckdns.org. Simülatörde: köprü, servis çalışanı, önbellek, kalıcı çerez, dokunuşsuz ses (AudioContext running), YouTube / dış site iframe'leri çalışıyor.
 
@@ -22,7 +23,7 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 - `arkaSes(ac)`: şimdilik `{ ok: false, sebep: 'henuz-yok' }` döner (S235 ölçümünden sonra yapılacak).
 - Yerel ses eklentisi (S257).
 - Pencil kısayolları.
-- TestFlight derlemesi: Apple Developer hesabı bekleniyor.
+- TestFlight derlemesi: Apple Developer üyeliği 22 Ara'da açıldı; Ramis ADIM 3–4'ü (App ID, Apple girişi anahtarı, Team ID, e-posta kaynağı, yönetim paneli) yapıyor, sonra App Store Connect kaydı ve API anahtarı.
 
 ## Cihazda denenecek
 - Apple Pencil hissi (çizgi gecikmesi, Safari ile kıyas), aramada iki yönlü ses, PDF yükleme, metronom, Birlikte çal.

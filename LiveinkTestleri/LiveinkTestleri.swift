@@ -1,6 +1,9 @@
 import XCTest
 @testable import Liveink
 
+private let A = Ayarlar.alanAdi
+private let P = Ayarlar.denemePortu
+
 final class PKCETestleri: XCTestCase {
     func testRFC7636Ornegi() {
         XCTAssertEqual(PKCE.kanit("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"), "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
@@ -25,51 +28,51 @@ final class YonlendirmeTestleri: XCTestCase {
     }
 
     func testKendiSitemizIcerde() {
-        XCTAssertEqual(karar("https://liveink.duckdns.org/panel"), .icerde)
-        XCTAssertEqual(karar("https://liveink.duckdns.org:4443/tahta?d=1"), .icerde)
-        XCTAssertEqual(karar("https://LIVEINK.duckdns.org/"), .icerde)
+        XCTAssertEqual(karar("https://\(A)/panel"), .icerde)
+        XCTAssertEqual(karar("https://\(A):\(P)/tahta?d=1"), .icerde)
+        XCTAssertEqual(karar("https://\(A.uppercased())/"), .icerde)
     }
 
     func testGoogleDevri() {
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/google"), .googleDevri)
-        XCTAssertEqual(karar("https://liveink.duckdns.org:4443/api/google?x=1"), .googleDevri)
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/google?uygulama=1&kanit=abc"), .icerde)
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/google/geri?code=1"), .icerde)
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/google", ana: false), .icerde)
+        XCTAssertEqual(karar("https://\(A)/api/google"), .googleDevri)
+        XCTAssertEqual(karar("https://\(A):\(P)/api/google?x=1"), .googleDevri)
+        XCTAssertEqual(karar("https://\(A)/api/google?uygulama=1&kanit=abc"), .icerde)
+        XCTAssertEqual(karar("https://\(A)/api/google/geri?code=1"), .icerde)
+        XCTAssertEqual(karar("https://\(A)/api/google", ana: false), .icerde)
     }
 
     func testDisSiteler() {
         let yt = URL(string: "https://www.youtube.com/watch?v=x")!
         XCTAssertEqual(karar(yt.absoluteString), .disarida(yt))
         XCTAssertEqual(karar("https://www.youtube-nocookie.com/embed/x", ana: false), .icerde)
-        let yeni = URL(string: "https://liveink.duckdns.org/panel")!
+        let yeni = URL(string: "https://\(A)/panel")!
         XCTAssertEqual(karar(yeni.absoluteString, ana: false, yeni: true), .disarida(yeni))
     }
 
     func testAppleDevri() {
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple"), .appleDevri)
-        XCTAssertEqual(karar("https://liveink.duckdns.org:4443/api/apple?x=1"), .appleDevri)
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple", ana: false), .icerde)
-        XCTAssertEqual(karar("https://liveink.duckdns.org/api/apple/geri"), .icerde)
+        XCTAssertEqual(karar("https://\(A)/api/apple"), .appleDevri)
+        XCTAssertEqual(karar("https://\(A):\(P)/api/apple?x=1"), .appleDevri)
+        XCTAssertEqual(karar("https://\(A)/api/apple", ana: false), .icerde)
+        XCTAssertEqual(karar("https://\(A)/api/apple/geri"), .icerde)
     }
 
     func testOzelSemalar() {
         let posta = URL(string: "mailto:a@b.c")!
         XCTAssertEqual(karar(posta.absoluteString), .disarida(posta))
-        XCTAssertEqual(karar("blob:https://liveink.duckdns.org/123"), .icerde)
+        XCTAssertEqual(karar("blob:https://\(A)/123"), .icerde)
         XCTAssertEqual(karar("data:text/plain,abc"), .icerde)
         XCTAssertEqual(karar("about:blank", ana: false), .icerde)
         XCTAssertEqual(karar("file:///etc/hosts"), .engelle)
-        XCTAssertEqual(karar("blob:https://liveink.duckdns.org/123", ana: false, yeni: true), .engelle)
+        XCTAssertEqual(karar("blob:https://\(A)/123", ana: false, yeni: true), .engelle)
     }
 }
 
 final class GoogleDevriTestleri: XCTestCase {
     func testAdresler() {
-        let koken = Ayarlar.koken(URL(string: "https://liveink.duckdns.org:4443/api/google?a=1")!)
-        XCTAssertEqual(koken.absoluteString, "https://liveink.duckdns.org:4443/")
-        XCTAssertEqual(GoogleGiris.baslangicAdresi(koken: koken, kanit: "K").absoluteString, "https://liveink.duckdns.org:4443/api/google?uygulama=1&kanit=K")
-        XCTAssertEqual(GoogleGiris.girisAdresi(koken: koken, kod: "abc", dogrula: "D-_x").absoluteString, "https://liveink.duckdns.org:4443/api/uygulama/giris?kod=abc&dogrula=D-_x")
+        let koken = Ayarlar.koken(URL(string: "https://\(A):\(P)/api/google?a=1")!)
+        XCTAssertEqual(koken.absoluteString, "https://\(A):\(P)/")
+        XCTAssertEqual(GoogleGiris.baslangicAdresi(koken: koken, kanit: "K").absoluteString, "https://\(A):\(P)/api/google?uygulama=1&kanit=K")
+        XCTAssertEqual(GoogleGiris.girisAdresi(koken: koken, kod: "abc", dogrula: "D-_x").absoluteString, "https://\(A):\(P)/api/uygulama/giris?kod=abc&dogrula=D-_x")
     }
 
     func testHataMetinleri() {
@@ -127,7 +130,7 @@ final class AppleGirisTestleri: XCTestCase {
     func testIstekGovdesi() {
         let govde = AppleGiris.istekGovdesi(kimlik: .init(kimlik: "J", yetki: "Y", ad: "Ramis"), nonce: "N", kanit: "K")
         XCTAssertEqual(govde, ["kimlik": "J", "yetki": "Y", "nonce": "N", "kanit": "K", "ad": "Ramis"])
-        XCTAssertEqual(AppleGiris.ucAdresi(koken: URL(string: "https://liveink.duckdns.org:4443/")!).absoluteString, "https://liveink.duckdns.org:4443/api/uygulama/apple")
+        XCTAssertEqual(AppleGiris.ucAdresi(koken: URL(string: "https://\(A):\(P)/")!).absoluteString, "https://\(A):\(P)/api/uygulama/apple")
     }
 
     func testCevap() {
@@ -137,5 +140,23 @@ final class AppleGirisTestleri: XCTestCase {
         XCTAssertEqual(AppleGiris.cevabiCoz(durum: 200, veri: Data("{}".utf8)).hata, "tamamlanamadi")
         XCTAssertNil(AppleGiris.hataMetni("iptal"))
         XCTAssertNotNil(AppleGiris.hataMetni("kurulu-degil"))
+    }
+}
+
+final class TekYerTestleri: XCTestCase {
+    func testSunucuAdresiTekYerden() {
+        XCTAssertFalse(A.isEmpty)
+        XCTAssertFalse(A.contains("$"))
+        XCTAssertEqual(Sunucu.canli.adres.absoluteString, "https://\(A)/")
+        XCTAssertEqual(Sunucu.deneme.adres.absoluteString, "https://\(A):\(P)/")
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "WKAppBoundDomains") as? [String], [A])
+    }
+
+    func testKisayolTipiUygulamaKimligindan() {
+        let kimlik = Bundle.main.bundleIdentifier ?? ""
+        XCTAssertFalse(kimlik.isEmpty)
+        XCTAssertEqual(Ayarlar.kisayolDeneme, kimlik + ".deneme")
+        let ogeler = Bundle.main.object(forInfoDictionaryKey: "UIApplicationShortcutItems") as? [[String: Any]] ?? []
+        XCTAssertEqual(ogeler.first?["UIApplicationShortcutItemType"] as? String, Ayarlar.kisayolDeneme)
     }
 }

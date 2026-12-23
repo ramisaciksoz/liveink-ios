@@ -12,7 +12,7 @@ final class DenemeModu {
     private var iframeYuklendi = false
     private var olaylar: [[String: String]] = []
     private var altCerceveler: [[String: Any]] = []
-    private let gunluk = Logger(subsystem: "com.liveink.app", category: "deneme")
+    private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "deneme")
 
     init(sunucu: Sunucu?, tur: String, yol: String? = nil, tikla: String? = nil) {
         self.sunucu = sunucu

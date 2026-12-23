@@ -6,10 +6,13 @@ enum Sunucu: String {
     case deneme
 
     var adres: URL {
-        switch self {
-        case .canli: return URL(string: "https://liveink.duckdns.org/")!
-        case .deneme: return URL(string: "https://liveink.duckdns.org:4443/")!
-        }
+        var parca = URLComponents()
+        parca.scheme = "https"
+        parca.host = Ayarlar.alanAdi
+        parca.port = self == .deneme ? Ayarlar.denemePortu : nil
+        parca.path = "/"
+        guard let adres = parca.url else { preconditionFailure("Sunucu adresi kurulamadı") }
+        return adres
     }
 
     var gorunenAd: String {
@@ -21,9 +24,14 @@ enum Sunucu: String {
 }
 
 enum Ayarlar {
-    static let alanAdi = "liveink.duckdns.org"
-    static let kisayolDeneme = "com.liveink.app.deneme"
-    static let kisayolCanli = "com.liveink.app.canli"
+    static let alanAdi = bilgi("LiveinkAlanAdi").lowercased()  // project.yml › LIVEINK_ALAN_ADI
+    static let denemePortu: Int = {
+        guard let port = Int(bilgi("LiveinkDenemePortu")) else { preconditionFailure("LiveinkDenemePortu sayı değil") }
+        return port
+    }()
+    static let kimlik = Bundle.main.bundleIdentifier ?? "Liveink"  // project.yml › LIVEINK_KIMLIK
+    static let kisayolDeneme = kimlik + ".deneme"
+    static let kisayolCanli = kimlik + ".canli"
     static let geriDonusSemasi = "liveink"
     static let lacivert = UIColor(red: 15 / 255, green: 27 / 255, blue: 51 / 255, alpha: 1)
     static let kirmizi = UIColor(red: 1, green: 59 / 255, blue: 92 / 255, alpha: 1)
@@ -39,6 +47,13 @@ enum Ayarlar {
     static var incelenebilir: Bool {
         let deger = Bundle.main.object(forInfoDictionaryKey: "LiveinkIncelenebilir") as? String ?? "NO"
         return ["YES", "1", "TRUE"].contains(deger.uppercased())
+    }
+
+    private static func bilgi(_ anahtar: String) -> String {
+        guard let deger = Bundle.main.object(forInfoDictionaryKey: anahtar) as? String, !deger.isEmpty, !deger.contains("$(") else {
+            preconditionFailure("Info.plist'te \(anahtar) yok; project.yml'e bak")
+        }
+        return deger
     }
 
     static func bizimMi(_ url: URL?) -> Bool {
