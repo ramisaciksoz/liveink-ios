@@ -82,11 +82,20 @@ PLIST
     fi
   fi
   find "$GECICI" "${TMPDIR:-/tmp}" -maxdepth 2 -name "*.xcdistributionlogs" -type d 2>/dev/null | head -2 | while read -r d; do
-    cp -R "$d" "$SONUC/" 2>/dev/null || true
+    mkdir -p "$SONUC/dagitim-gunlukleri"
+    for g in "$d"/*.log; do
+      [ -f "$g" ] && cp "$g" "$SONUC/dagitim-gunlukleri/" 2>/dev/null || true
+    done
   done
 elif [ -z "${ASC_KEY_ID:-}" ]; then
   DURUM_YUKLEME="atlandı (GitHub'da gizli bilgiler yok)"
 fi
+
+# Günlüklerde giriş belirteci (JWT) ya da anahtar kalmasın: gizle, gizlenemeyeni sil.
+find "$SONUC" -type f \( -name "*.txt" -o -name "*.log" -o -name "*.plist" \) | while read -r g; do
+  sed -E -i '' -e 's/(Bearer )[A-Za-z0-9._-]+/\1[gizlendi]/g' -e 's/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/[gizlendi]/g' "$g" 2>/dev/null || true
+  if grep -q -E 'eyJ[A-Za-z0-9_-]{20,}|PRIVATE KEY' "$g" 2>/dev/null; then rm -f "$g"; echo "silindi (gizli bilgi): $(basename "$g")"; fi
+done
 
 {
   echo "arsiv=$DURUM_ARSIV"
