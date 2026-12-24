@@ -19,3 +19,4 @@ ANA CHAT'in 22 ve 23 Ara 2026 notlarına göre (ad kararları: Ramis, 4–5 Eyl�
 - Ad çakışması: App Store'da Clozr Inc'in eski "LiveInk – Interactive Whiteboard" uygulaması var; alt başlık bu yüzden önemli. App Store Connect "Liveink" adını kabul etmezse Ramis'e seçenekli sorulacak.
 - Anahtar kelimelerde başka uygulamaların adları (rakip markalar) kullanılmaz; ad ve alt başlıktaki sözcükler tekrar yazılmaz.
 - Alan adı: şimdilik liveink.duckdns.org. Ramis'in kararı (23 Ara): yeni adres **liveinkapp.com** (Cloudflare), henüz bağlanmadı. Bağlanınca ANA CHAT haber verir; önce iki adı tanıyan sürüm çıkar, sonra eski adres yönlendirilir; gizlilik ve hesap silme adresleri formlarda da güncellenir.
+- 24 Ara: uygulama artık `https://liveinkapp.com` açıyor. Gizlilik ve hesap silme adresleri ANA CHAT'in dediği gibi **şimdilik eski adla** kalır (geçiş günü haber verilecek).

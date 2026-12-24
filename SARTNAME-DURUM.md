@@ -28,3 +28,4 @@ Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar.
 
 ## Cihazda denenecek
 - Apple Pencil hissi (çizgi gecikmesi, Safari ile kıyas), aramada iki yönlü ses, PDF yükleme, metronom, Birlikte çal.
+- **Yeni alan adı (24 Ara, ANA CHAT S282, geçiş sırasının 2. adımı):** uygulamanın ana adresi `https://liveinkapp.com` (deneme `:4443`); App-Bound Domains: liveinkapp.com, www.liveinkapp.com ve eski ad liveink.duckdns.org (uygulamanın içinde açılmaya devam eder). Bizim adlar listesi tek yerden (Info.plist ← project.yml); mikrofon/kamera izni, köprü ve Google/Apple devri üç adda da çalışır, devir hangi addan başladıysa o adla biter. iOS'ta mağazada kullanıcı yok, çerez taşıma isteği gerekmedi. Sunucu kontrolü iki adı ve Google'ın dönüş adresini (redirect_uri_mismatch) denetler.

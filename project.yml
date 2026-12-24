@@ -12,7 +12,8 @@ settings:
     SWIFT_VERSION: "5.0"
     IPHONEOS_DEPLOYMENT_TARGET: "16.4"
     LIVEINK_KIMLIK: com.liveink.ios  # uygulama kimliği (Bundle ID): TEK yer (com.liveink.app Apple'da doluydu)
-    LIVEINK_ALAN_ADI: liveink.duckdns.org  # sunucu alan adı: TEK yer (yeni alan adında yalnız bu satır değişir)
+    LIVEINK_ALAN_ADI: liveinkapp.com  # sunucu alan adı: TEK yer (yeni alan adında yalnız bu satır değişir)
+    LIVEINK_ESKI_ALAN_ADI: liveink.duckdns.org  # geçiş bitene dek uygulamanın içinde açılmaya devam eden eski ad (bitince bu satır ve Info.plist'teki iki karşılığı silinir)
     LIVEINK_DENEME_PORTU: "4443"  # deneme sunucusunun portu
 targets:
   Liveink:

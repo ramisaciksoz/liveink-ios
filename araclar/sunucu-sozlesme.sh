@@ -1,6 +1,8 @@
 #!/bin/bash
 set -uo pipefail
-ADRES="${ADRES:-https://liveink.duckdns.org:4443}"
+KOK="$(cd "$(dirname "$0")/.." && pwd)"
+ayar() { sed -n "s/^ *$1: *\"\{0,1\}\([^ #\"]*\).*/\1/p" "$KOK/project.yml" | head -1; }
+ADRES="${ADRES:-https://$(ayar LIVEINK_ALAN_ADI):$(ayar LIVEINK_DENEME_PORTU)}"
 
 kanit_uret() {
   python3 -c "import base64,hashlib,os; v=base64.urlsafe_b64encode(os.urandom(32)).rstrip(b'=').decode(); print(base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(b'=').decode())"
@@ -20,6 +22,20 @@ echo "Zaman: $(date -u +%FT%TZ)"
 echo
 bak "google bozuk kanit" "/api/google?uygulama=1&kanit=bozuk" "302 liveink://giris?hata=dogrulanamadi"
 bak "google gecerli kanit" "/api/google?uygulama=1&kanit=$(kanit_uret)" "302 accounts.google.com... (ya da liveink://giris?hata=kurulu-degil)"
+google_cevabi() {
+  local konum durum sonuc donus
+  konum="$(curl -s -o /dev/null -w '%{redirect_url}' --max-time 20 "$ADRES/api/google?uygulama=1&kanit=$(kanit_uret)")"
+  case "$konum" in
+    https://accounts.google.com/*)
+      durum="$(curl -s -o /tmp/google.html -w '%{http_code}' --max-time 20 -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7 Mobile/15E148 Safari/604.1' "$konum")"
+      if grep -q -i "redirect_uri_mismatch" /tmp/google.html || [ "$durum" = "400" ]; then sonuc="HATA (redirect_uri_mismatch: Google Cloud'da bu adın dönüş adresi yok)"; else sonuc="tamam"; fi
+      ;;
+    *) durum="-"; sonuc="Google'a gitmedi: $(printf '%s' "$konum" | cut -c1-80)" ;;
+  esac
+  donus="$(python3 -c "import sys, urllib.parse as u; q = u.parse_qs(u.urlparse(sys.argv[1]).query); print(q.get('redirect_uri', ['?'])[0])" "$konum" 2>/dev/null)"
+  printf '%-28s %s %s\n    dönüş adresi: %s\n    beklenen: tamam\n' "google (Google'ın cevabı)" "$durum" "$sonuc" "$donus"
+}
+google_cevabi
 bak "uygulama giris sahte kod" "/api/uygulama/giris?kod=$(kanit_uret)&dogrula=$(kanit_uret)" "302 /?hata=..."
 bak "hesap-sil sayfasi" "/hesap-sil" "200"
 bak "hesap-sil en" "/hesap-sil?dil=en" "200"

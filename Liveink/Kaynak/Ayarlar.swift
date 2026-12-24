@@ -29,6 +29,10 @@ enum Ayarlar {
         guard let port = Int(bilgi("LiveinkDenemePortu")) else { preconditionFailure("LiveinkDenemePortu sayı değil") }
         return port
     }()
+    static let bizimAdlar: Set<String> = {
+        let liste = Bundle.main.object(forInfoDictionaryKey: "WKAppBoundDomains") as? [String] ?? []
+        return Set(liste.map { $0.lowercased() }.filter { !$0.isEmpty && !$0.contains("$(") }).union([alanAdi])
+    }()  // Info.plist › WKAppBoundDomains: ana ad, www ve geçiş bitene dek eski ad
     static let kimlik = Bundle.main.bundleIdentifier ?? "Liveink"  // project.yml › LIVEINK_KIMLIK
     static let kisayolDeneme = kimlik + ".deneme"
     static let kisayolCanli = kimlik + ".canli"
@@ -57,9 +61,11 @@ enum Ayarlar {
     }
 
     static func bizimMi(_ url: URL?) -> Bool {
-        guard let host = url?.host?.lowercased() else { return false }
-        return host == alanAdi
+        guard let host = url?.host else { return false }
+        return bizimAd(host)
     }
+
+    static func bizimAd(_ host: String) -> Bool { bizimAdlar.contains(host.lowercased()) }
 
     static func koken(_ url: URL) -> URL {
         var parca = URLComponents()

@@ -33,7 +33,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
-        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host.lowercased() == Ayarlar.alanAdi else {
+        guard message.frameInfo.isMainFrame, Ayarlar.bizimAd(message.frameInfo.securityOrigin.host) else {
             replyHandler(nil, "izin yok")
             return
         }

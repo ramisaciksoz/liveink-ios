@@ -89,7 +89,11 @@
 	<key>WKAppBoundDomains</key>
 	<array>
 		<string>$(LIVEINK_ALAN_ADI)</string>
+		<string>www.$(LIVEINK_ALAN_ADI)</string>
+		<string>$(LIVEINK_ESKI_ALAN_ADI)</string>
 	</array>
+	<key>LiveinkEskiAlanAdi</key>
+	<string>$(LIVEINK_ESKI_ALAN_ADI)</string>
 	<key>LiveinkAlanAdi</key>
 	<string>$(LIVEINK_ALAN_ADI)</string>
 	<key>LiveinkDenemePortu</key>

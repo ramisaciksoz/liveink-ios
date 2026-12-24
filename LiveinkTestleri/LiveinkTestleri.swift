@@ -149,7 +149,26 @@ final class TekYerTestleri: XCTestCase {
         XCTAssertFalse(A.contains("$"))
         XCTAssertEqual(Sunucu.canli.adres.absoluteString, "https://\(A)/")
         XCTAssertEqual(Sunucu.deneme.adres.absoluteString, "https://\(A):\(P)/")
-        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "WKAppBoundDomains") as? [String], [A])
+        let bagli = Bundle.main.object(forInfoDictionaryKey: "WKAppBoundDomains") as? [String] ?? []
+        XCTAssertEqual(bagli.first, A)
+        XCTAssertTrue(bagli.contains("www.\(A)"))
+        XCTAssertLessThanOrEqual(bagli.count, 10)
+    }
+
+    func testEskiAdUygulamaninIcindeAcilir() {
+        let eski = (Bundle.main.object(forInfoDictionaryKey: "LiveinkEskiAlanAdi") as? String ?? "").lowercased()
+        XCTAssertFalse(eski.isEmpty)
+        XCTAssertNotEqual(eski, A)
+        XCTAssertTrue(Ayarlar.bizimMi(URL(string: "https://\(eski)/panel")))
+        XCTAssertTrue(Ayarlar.bizimMi(URL(string: "https://\(eski):\(P)/")))
+        XCTAssertTrue(Ayarlar.bizimMi(URL(string: "https://www.\(A)/")))
+        XCTAssertTrue(Ayarlar.bizimAd(eski.uppercased()))
+        XCTAssertFalse(Ayarlar.bizimMi(URL(string: "https://\(A).ornek.com/")))
+        XCTAssertFalse(Ayarlar.bizimMi(URL(string: "https://ornek.com/\(A)")))
+        XCTAssertEqual(YonlendirmeKarari.karar(url: URL(string: "https://\(eski)/gizlilik"), anaCerceve: true, yeniPencere: false), .icerde)
+        XCTAssertEqual(YonlendirmeKarari.karar(url: URL(string: "https://\(eski)/api/google"), anaCerceve: true, yeniPencere: false), .googleDevri)
+        XCTAssertEqual(YonlendirmeKarari.karar(url: URL(string: "https://\(eski)/api/apple"), anaCerceve: true, yeniPencere: false), .appleDevri)
+        XCTAssertEqual(GoogleGiris.girisAdresi(koken: Ayarlar.koken(URL(string: "https://\(eski)/panel")!), kod: "k", dogrula: "d").host, eski)
     }
 
     func testKisayolTipiUygulamaKimligindan() {

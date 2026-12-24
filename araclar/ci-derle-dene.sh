@@ -3,7 +3,11 @@ set -uo pipefail
 
 KOK="$(cd "$(dirname "$0")/.." && pwd)"
 SONUC="${SONUC:-$KOK/sonuc}"
-PAKET="$(sed -n 's/^ *LIVEINK_KIMLIK: *\([^ #]*\).*/\1/p' "$KOK/project.yml" | head -1)"
+ayar() { sed -n "s/^ *$1: *\"\{0,1\}\([^ #\"]*\).*/\1/p" "$KOK/project.yml" | head -1; }
+PAKET="$(ayar LIVEINK_KIMLIK)"
+ALAN="$(ayar LIVEINK_ALAN_ADI)"
+ESKI="$(ayar LIVEINK_ESKI_ALAN_ADI)"
+PORTU="$(ayar LIVEINK_DENEME_PORTU)"
 BEKLE="${BEKLE:-20}"
 mkdir -p "$SONUC"
 cd "$KOK"
@@ -104,9 +108,9 @@ dene() {
   xcrun simctl shutdown "$cihaz" >/dev/null 2>&1 || true
 }
 
-bash araclar/sunucu-sozlesme.sh > "$SONUC/sunucu-sozlesme.txt" 2>&1 || true
+ADRES="https://$ALAN:$PORTU" bash araclar/sunucu-sozlesme.sh > "$SONUC/sunucu-sozlesme.txt" 2>&1 || true
 
-IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli giris hesapsil:/hesap-sil gizlilik:/gizlilik}"
+IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli giris hesapsil:/hesap-sil gizlilik:/gizlilik${ESKI:+ canli-eskiad:https://$ESKI/gizlilik}}"
 IPAD_DENEMELER="${IPAD_DENEMELER:-giris}"
 # shellcheck disable=SC2086
 dene "$IPHONE" iphone $IPHONE_DENEMELER

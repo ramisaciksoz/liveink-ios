@@ -6,6 +6,7 @@ on:
     paths:
       - "araclar/sunucu-sozlesme.sh"
       - ".github/workflows/sunucu.yml"
+      - "project.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,9 +22,20 @@ jobs:
       - name: Canlı ve deneme sunucusunu kontrol et
         run: |
           mkdir -p sonuc
-          ADRES=https://liveink.duckdns.org bash araclar/sunucu-sozlesme.sh > sonuc/canli.txt 2>&1 || true
-          ADRES=https://liveink.duckdns.org:4443 bash araclar/sunucu-sozlesme.sh > sonuc/deneme.txt 2>&1 || true
-          cat sonuc/canli.txt sonuc/deneme.txt
+          ayar() { sed -n "s/^ *$1: *\"\{0,1\}\([^ #\"]*\).*/\1/p" project.yml | head -1; }
+          ALAN="$(ayar LIVEINK_ALAN_ADI)"; ESKI="$(ayar LIVEINK_ESKI_ALAN_ADI)"; PORTU="$(ayar LIVEINK_DENEME_PORTU)"
+          ADRES="https://$ALAN" bash araclar/sunucu-sozlesme.sh > sonuc/canli.txt 2>&1 || true
+          ADRES="https://$ALAN:$PORTU" bash araclar/sunucu-sozlesme.sh > sonuc/deneme.txt 2>&1 || true
+          if [ -n "$ESKI" ]; then
+            ADRES="https://$ESKI" bash araclar/sunucu-sozlesme.sh > sonuc/canli-eski.txt 2>&1 || true
+            ADRES="https://$ESKI:$PORTU" bash araclar/sunucu-sozlesme.sh > sonuc/deneme-eski.txt 2>&1 || true
+          fi
+          {
+            for a in "https://www.$ALAN/" "https://www.$ALAN:$PORTU/"; do
+              printf '%s -> ' "$a"; curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' --max-time 20 "$a" || echo hata
+            done
+          } > sonuc/www.txt 2>&1
+          cat sonuc/*.txt
 
       - name: Sonuçları ci-sonuc dalına yaz
         if: always()
