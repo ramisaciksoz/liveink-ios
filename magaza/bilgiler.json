@@ -1,0 +1,74 @@
+{
+  "icerikHaklari": "USES_THIRD_PARTY_CONTENT",
+  "kategori": {
+    "birincil": "EDUCATION",
+    "ikincil": "PRODUCTIVITY"
+  },
+  "uygulamaBilgisi": {
+    "en-US": {
+      "name": "Liveink: Notes & Whiteboard",
+      "subtitle": "Live tutoring with pen & PDF",
+      "privacyPolicyUrl": "https://liveink.duckdns.org/privacy"
+    },
+    "tr": {
+      "name": "Liveink: Not Defteri ve Tahta",
+      "subtitle": "Kalem ve PDF ile canlı ders",
+      "privacyPolicyUrl": "https://liveink.duckdns.org/gizlilik"
+    }
+  },
+  "yas": {
+    "advertising": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "NONE",
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "lootBox": false,
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": true,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "ageAssurance": false,
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "socialMedia": false,
+    "horrorOrFearThemes": "NONE",
+    "matureOrSuggestiveThemes": "NONE",
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": true,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+    "violenceRealistic": "NONE",
+    "datingAndRelationships": false,
+    "sharedLocation": false
+  },
+  "surum": {
+    "copyright": "2026 Ramis Açıksöz",
+    "releaseType": "AFTER_APPROVAL"
+  },
+  "surumBilgisi": {
+    "en-US": {
+      "description": "Liveink is a live whiteboard and notebook for private lessons and remote study. The teacher opens a notebook and shares its code; you both write on the same page at the same time.\n\nWRITE WITH A PEN\n• Write, draw and mark up on a blank page or on top of a PDF\n• Pen, pencil, writing pen and highlighter\n• Shape pen: tidies up the shapes you draw\n• With your finger or Apple Pencil\n\nWORK TOGETHER\n• Join with a code: students join with just their name, no account needed\n• Live on every device: phone, tablet and computer\n• Voice and video calls during the lesson\n• Chat and quick reactions\n\nLANGUAGE LESSONS\n• Listen together: everyone hears the same second\n• Sentence by sentence: replay any sentence with one tap\n• Dictation and instant questions\n\nMUSIC LESSONS\n• Synced metronome: both of you at the same tempo\n• Duet: play together at the same time, from a distance\n• Staff and tab pages\n\nNOTEBOOKS AND LIBRARY\n• Add PDFs, images and photos\n• Notebooks save automatically and download as PDF\n• Your PDFs, audio and video files in the Library\n\nSign in with email and password, Google or Apple. You can delete your account inside the app. No ads, no tracking.",
+      "keywords": "notebook,handwriting,pencil,draw,annotate,markup,tutor,teacher,student,lesson,math,music,metronome",
+      "supportUrl": "https://liveink.duckdns.org/privacy",
+      "marketingUrl": "https://liveinkapp.com",
+      "promotionalText": "The teacher opens a notebook, the student joins with a code: write on the same page together, work on PDFs and talk during the lesson."
+    },
+    "tr": {
+      "description": "Liveink, özel ders ve uzaktan çalışma için canlı tahta ve not defteridir. Öğretmen defteri açar, öğrenciye kodu verir; ikiniz aynı sayfaya aynı anda yazarsınız.\n\nKALEMLE YAZ\n• Boş sayfaya ya da PDF'in üstüne yaz, çiz, işaretle\n• Kalem, kurşun kalem, yazı kalemi ve fosforlu kalem\n• Şekil kalemi: çizdiğin şekli düzeltir\n• Parmakla ya da Apple Pencil ile\n\nBİRLİKTE ÇALIŞIN\n• Kodla katıl: öğrenci hesap açmadan, yalnız adını yazarak derse girer\n• Aynı anda, her cihazdan: telefon, tablet ve bilgisayar\n• Derste sesli ve görüntülü arama\n• Sohbet ve hızlı tepkiler\n\nDİL DERSLERİ\n• Birlikte dinleme: herkes aynı saniyeyi duyar\n• Cümle cümle: istediğin cümleyi tek dokunuşla tekrar dinle\n• Dikte ve anlık soru\n\nMÜZİK DERSLERİ\n• Senkron metronom: ikiniz aynı tempoda\n• Düet: uzaktan, aynı anda birlikte çalın\n• Nota ve tab sayfası\n\nDEFTER VE KÜTÜPHANE\n• PDF, resim ve fotoğraf ekle\n• Defterler kendiliğinden kaydedilir, PDF olarak indirilir\n• PDF, ses ve video dosyaların Kütüphanede\n\nGiriş e-posta ve şifreyle, Google ya da Apple ile. Hesabını uygulamanın içinden silebilirsin. Reklam yok, takip yok.",
+      "keywords": "özel,öğretmen,öğrenci,çizim,ödev,matematik,sınıf,online,eğitim,müzik,metronom,dil,uzaktan",
+      "supportUrl": "https://liveink.duckdns.org/gizlilik",
+      "marketingUrl": "https://liveinkapp.com",
+      "promotionalText": "Öğretmen defteri açar, öğrenci kodla katılır: aynı sayfaya birlikte yazın, PDF'in üstünde çalışın, derste sesli konuşun."
+    }
+  },
+  "ucretsiz": true,
+  "ulkeler": {
+    "haric": [
+      "CHN"
+    ]
+  },
+  "denemeHesabiGerekli": true,
+  "incelemeNotu": "TASLAK"
+}

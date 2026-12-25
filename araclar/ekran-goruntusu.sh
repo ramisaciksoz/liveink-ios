@@ -23,9 +23,10 @@ xcodebuild build -project Liveink.xcodeproj -scheme Liveink -configuration Debug
 UYGULAMA="build/Build/Products/Debug-iphonesimulator/Liveink.app"
 
 CIHAZLAR="$(xcrun simctl list devices available -j)"
-IPHONE_SATIR="$(echo "$CIHAZLAR" | python3 araclar/cihaz-sec.py iPhone)"
-IPAD_SATIR="$(echo "$CIHAZLAR" | python3 araclar/cihaz-sec.py iPad)"
-printf 'iPhone: %s\niPad: %s\n' "$IPHONE_SATIR" "$IPAD_SATIR" | tee -a "$SONUC/ortam.txt"
+IPHONE_BUYUK="$(echo "$CIHAZLAR" | python3 araclar/cihaz-sec.py iPhone 'Pro Max')"   # 6.9"
+IPHONE_ORTA="$(echo "$CIHAZLAR" | python3 araclar/cihaz-sec.py iPhone 'Pro$')"       # 6.3" (Apple'ın zorunlu iPhone boyu)
+IPAD_SATIR="$(echo "$CIHAZLAR" | python3 araclar/cihaz-sec.py iPad)"                  # 13"
+printf 'iPhone büyük: %s\niPhone orta: %s\niPad: %s\n' "$IPHONE_BUYUK" "$IPHONE_ORTA" "$IPAD_SATIR" | tee -a "$SONUC/ortam.txt"
 
 SAYFA='const b = ms => new Promise(r => setTimeout(r, ms)); const i = document.getElementById("pageInput"); if (!i) return "sayfa kutusu yok"; i.value = "%s"; i.dispatchEvent(new Event("change", {bubbles: true})); await b(3000);'
 BETIK_TAHTA="$(printf "$SAYFA" 2) return 'sayfa ' + i.value + '/' + i.max;"
@@ -59,10 +60,11 @@ hazirla() {
   xcrun simctl privacy "$cihaz" grant camera "$PAKET" >/dev/null 2>&1 || true
 }
 
-for satir in "$IPHONE_SATIR" "$IPAD_SATIR"; do
+for satir in "iphone69|$IPHONE_BUYUK" "iphone63|$IPHONE_ORTA" "ipad13|$IPAD_SATIR"; do
+  ad="${satir%%|*}"
+  satir="${satir#*|}"
   [ -n "$satir" ] || continue
   cihaz="${satir%%|*}"
-  case "$satir" in *iPad*) ad="ipad" ;; *) ad="iphone" ;; esac
   echo "== $ad: $satir =="
   hazirla "$cihaz"
   for dil in tr en; do

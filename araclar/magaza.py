@@ -135,7 +135,7 @@ def oku():
     rapor['derlemeler'] = [{'id': b['id'], **{k: b['attributes'].get(k) for k in ('version', 'uploadedDate', 'processingState', 'expired', 'usesNonExemptEncryption', 'minOsVersion')}}
                            for b in istek('GET', f'/v1/builds?filter[app]={aid}&sort=-uploadedDate&limit=6')[1].get('data', [])]
     d, v = istek('GET', f'/v1/apps/{aid}/appPriceSchedule', sessiz=True)
-    rapor['fiyat'] = 'var' if d < 400 and v.get('data') else f'yok (HTTP {d})'
+    rapor['fiyat'] = {'takvim': True, 'elleFiyat': len(hepsi(f"/v1/appPriceSchedules/{v['data']['id']}/manualPrices"))} if d < 400 and v.get('data') else f'yok (HTTP {d})'
     d, v = istek('GET', f'/v1/apps/{aid}/appAvailabilityV2', sessiz=True)
     if d < 400 and v.get('data'):
         rapor['ulkeler'] = {'yeniUlkeler': v['data']['attributes'].get('availableInNewTerritories'),
@@ -229,7 +229,7 @@ def yaz():
 
 def fiyat_ucretsiz(aid):
     d, v = istek('GET', f'/v1/apps/{aid}/appPriceSchedule', sessiz=True)
-    if d < 400 and v.get('data'):
+    if d < 400 and v.get('data') and hepsi(f"/v1/appPriceSchedules/{v['data']['id']}/manualPrices"):
         yaz_gunluk('Fiyat zaten var')
         return
     noktalar = istek('GET', f'/v1/apps/{aid}/appPricePoints?filter[territory]=USA&limit=200')[1].get('data', [])
