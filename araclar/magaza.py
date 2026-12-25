@@ -248,7 +248,7 @@ def yaz():
 
 def fiyat_ucretsiz(aid):
     d, v = istek('GET', f'/v1/apps/{aid}/appPriceSchedule', sessiz=True)
-    if d < 400 and v.get('data') and hepsi(f"/v1/appPriceSchedules/{v['data']['id']}/manualPrices"):
+    if d < 400 and v.get('data') and hepsi(f"/v1/appPriceSchedules/{v['data']['id']}/manualPrices?include=appPricePoint"):
         yaz_gunluk('Fiyat zaten var')
         return
     noktalar = istek('GET', f'/v1/apps/{aid}/appPricePoints?filter[territory]=USA&limit=200')[1].get('data', [])
@@ -272,14 +272,14 @@ def ulkeleri_ayarla(aid, kural):
         yaz_gunluk('Ülkeler zaten ayarlı')
         return
     haric = set(kural.get('haric', []))
-    ulkeler = [t['id'] for t in hepsi('/v1/territories?limit=200') if t['id'] not in haric]
+    ulkeler = [t['id'] for t in hepsi('/v1/territories?limit=200')]  # Apple hepsini ister; hariç olanlar available: false
     govde = {'data': {'type': 'appAvailabilities', 'attributes': {'availableInNewTerritories': True},
                       'relationships': {'app': {'data': {'type': 'apps', 'id': aid}},
                                         'territoryAvailabilities': {'data': [{'type': 'territoryAvailabilities', 'id': f'${{t{i}}}'} for i, _ in enumerate(ulkeler)]}}},
-             'included': [{'type': 'territoryAvailabilities', 'id': f'${{t{i}}}', 'attributes': {'available': True},
+             'included': [{'type': 'territoryAvailabilities', 'id': f'${{t{i}}}', 'attributes': {'available': u not in haric},
                            'relationships': {'territory': {'data': {'type': 'territories', 'id': u}}}} for i, u in enumerate(ulkeler)]}
     d, _ = istek('POST', '/v2/appAvailabilities', govde)
-    yaz_gunluk('Ülkeler', d, len(ulkeler), 'hariç:', sorted(haric))
+    yaz_gunluk('Ülkeler', d, len(ulkeler) - len(haric & set(ulkeler)), 'açık, hariç:', sorted(haric))
 
 
 def ekranlari_yukle(sdiller):
