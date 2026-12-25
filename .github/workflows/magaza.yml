@@ -1,0 +1,46 @@
+name: Mağaza (App Store Connect)
+
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "oku | yaz | gonder"
+        required: true
+        default: "oku"
+      derleme:
+        description: "gonder için derleme no (ör. 4.1)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: magaza
+  cancel-in-progress: false
+
+jobs:
+  magaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python paketleri
+        run: pip install --quiet pyjwt cryptography requests
+
+      - name: App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ISLEM: ${{ inputs.islem }}
+          DERLEME: ${{ inputs.derleme }}
+        run: python3 araclar/magaza.py "$ISLEM" $DERLEME
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: magaza
+        run: bash araclar/ci-sonuc-gonder.sh
