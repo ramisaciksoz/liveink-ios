@@ -26,6 +26,8 @@
 	<true/>
 	<key>LiveinkIncelenebilir</key>
 	<string>$(LIVEINK_INCELENEBILIR)</string>
+	<key>LiveinkDenemeKisayolu</key>
+	<string>$(LIVEINK_DENEME_KISAYOLU)</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Liveink, görüntülü derste kamerayı ve sayfaya fotoğraf eklemek için kamerayı kullanır.</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -51,17 +53,6 @@
 			</array>
 		</dict>
 	</dict>
-	<key>UIApplicationShortcutItems</key>
-	<array>
-		<dict>
-			<key>UIApplicationShortcutItemType</key>
-			<string>$(PRODUCT_BUNDLE_IDENTIFIER).deneme</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Deneme sunucusu</string>
-			<key>UIApplicationShortcutItemIconSymbolName</key>
-			<string>testtube.2</string>
-		</dict>
-	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

@@ -48,8 +48,11 @@ enum Ayarlar {
 
     static var kullaniciAraciEki: String { "LiveInkUygulama/\(surum) (ios)" }
 
-    static var incelenebilir: Bool {
-        let deger = Bundle.main.object(forInfoDictionaryKey: "LiveinkIncelenebilir") as? String ?? "NO"
+    static var incelenebilir: Bool { evet("LiveinkIncelenebilir") }
+    static var denemeKisayolu: Bool { evet("LiveinkDenemeKisayolu") }  // mağaza derlemesinde kapalı (TestFlight'ta açık)
+
+    private static func evet(_ anahtar: String) -> Bool {
+        let deger = Bundle.main.object(forInfoDictionaryKey: anahtar) as? String ?? "NO"
         return ["YES", "1", "TRUE"].contains(deger.uppercased())
     }
 

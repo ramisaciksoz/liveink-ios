@@ -10,6 +10,11 @@ on:
       - ".github/workflows/sunucu.yml"
       - ".github/workflows/testflight.yml"
       - "araclar/testflight-yukle.sh"
+      - "araclar/ekran-goruntusu.sh"
+      - ".github/workflows/ekran.yml"
+      - "araclar/magaza.py"
+      - ".github/workflows/magaza.yml"
+      - "magaza/**"
   workflow_dispatch:
 
 permissions:

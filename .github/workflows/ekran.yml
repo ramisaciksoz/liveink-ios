@@ -1,0 +1,43 @@
+name: Mağaza ekran görüntüleri
+
+on:
+  workflow_dispatch:
+    inputs:
+      defter:
+        description: "Ekran görüntüsü defterinin kodu"
+        required: true
+        default: "3ZYAMQ"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ekran
+  cancel-in-progress: true
+
+jobs:
+  ekran:
+    runs-on: xcode-27  # iOS 27 SDK; iPhone 6.9" ve iPad 13" simülatörleri
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen ve proje dosyası
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Ekran görüntüleri
+        env:
+          DEFTER: ${{ inputs.defter }}
+        run: bash araclar/ekran-goruntusu.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: ekran
+        run: bash araclar/ci-sonuc-gonder.sh

@@ -175,7 +175,10 @@ final class TekYerTestleri: XCTestCase {
         let kimlik = Bundle.main.bundleIdentifier ?? ""
         XCTAssertFalse(kimlik.isEmpty)
         XCTAssertEqual(Ayarlar.kisayolDeneme, kimlik + ".deneme")
-        let ogeler = Bundle.main.object(forInfoDictionaryKey: "UIApplicationShortcutItems") as? [[String: Any]] ?? []
-        XCTAssertEqual(ogeler.first?["UIApplicationShortcutItemType"] as? String, Ayarlar.kisayolDeneme)
+        XCTAssertNil(Bundle.main.object(forInfoDictionaryKey: "UIApplicationShortcutItems"))  // kısayol çalışırken kurulur
+        XCTAssertTrue(Ayarlar.denemeKisayolu)  // deneme derlemesi (mağaza derlemesinde LIVEINK_DENEME_KISAYOLU=NO)
+        XCTAssertEqual(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: Ayarlar.kisayolDeneme, localizedTitle: "d")), .deneme)
+        XCTAssertEqual(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: Ayarlar.kisayolCanli, localizedTitle: "c")), .canli)
+        XCTAssertNil(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: "baska", localizedTitle: "b")))
     }
 }

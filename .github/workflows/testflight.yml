@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       incelenebilir:
-        description: "Safari Web Inspector (YES: deneme sürümü, NO: mağaza sürümü)"
+        description: "YES: deneme sürümü (Web Inspector + Deneme kısayolu), NO: mağaza sürümü"
         required: true
         default: "YES"
 

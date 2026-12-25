@@ -22,6 +22,7 @@ DURUM_YUKLEME="atlandı"
   echo "Kimlik: $KIMLIK"
   echo "Derleme no: $DERLEME_NO"
   echo "Safari Web Inspector: $INCELENEBILIR"
+  echo "Deneme kısayolu: $INCELENEBILIR"
   xcodebuild -version
 } > "$SONUC/ortam.txt" 2>&1
 
@@ -29,7 +30,7 @@ xcodebuild -project Liveink.xcodeproj -scheme Liveink -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$ARSIV" archive \
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO \
   PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM="${APPLE_TEAM_ID:-}" \
-  CURRENT_PROJECT_VERSION="$DERLEME_NO" LIVEINK_INCELENEBILIR="$INCELENEBILIR" \
+  CURRENT_PROJECT_VERSION="$DERLEME_NO" LIVEINK_INCELENEBILIR="$INCELENEBILIR" LIVEINK_DENEME_KISAYOLU="$INCELENEBILIR" \
   > "$SONUC/arsiv.txt" 2>&1 || DURUM_ARSIV=$?
 
 if [ "$DURUM_ARSIV" -eq 0 ]; then

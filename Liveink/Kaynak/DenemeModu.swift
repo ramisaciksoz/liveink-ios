@@ -7,6 +7,7 @@ final class DenemeModu {
     let tur: String
     let yol: String?
     let tikla: String?
+    let betik: String?  // ekran görüntüsü kipi: yüklenince çalışan sayfa betiği (-liveinkJS)
     private var calisti = false
     private var tiklandi = false
     private var iframeYuklendi = false
@@ -14,11 +15,12 @@ final class DenemeModu {
     private var altCerceveler: [[String: Any]] = []
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "deneme")
 
-    init(sunucu: Sunucu?, tur: String, yol: String? = nil, tikla: String? = nil) {
+    init(sunucu: Sunucu?, tur: String, yol: String? = nil, tikla: String? = nil, betik: String? = nil) {
         self.sunucu = sunucu
         self.tur = tur
         self.yol = yol
         self.tikla = tikla
+        self.betik = betik
     }
 
     static func argumanlardan() -> DenemeModu? {
@@ -28,7 +30,8 @@ final class DenemeModu {
         let tur = ayar.string(forKey: "liveinkTur") ?? "canli"
         let yol = ayar.string(forKey: "liveinkYol").flatMap { $0.isEmpty ? nil : $0 }
         let tikla = ayar.string(forKey: "liveinkTikla").flatMap { $0.isEmpty ? nil : $0 }
-        return DenemeModu(sunucu: sunucu, tur: tur, yol: yol, tikla: tikla)
+        let betik = ayar.string(forKey: "liveinkJS").flatMap { $0.isEmpty ? nil : $0 }
+        return DenemeModu(sunucu: sunucu, tur: tur, yol: yol, tikla: tikla, betik: betik)
     }
 
     func kaydet(olay: String, deger: String) {
@@ -45,6 +48,22 @@ final class DenemeModu {
     }
 
     func sayfaYuklendi(_ denetleyici: AnaGorunumDenetleyici) {
+        if tur == "ekran" {  // mağaza ekran görüntüsü: ölçüm yok (paylaş penceresi açmasın), yalnız betik
+            guard !calisti else { return }
+            calisti = true
+            guard let betik = betik else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self, weak denetleyici] in
+                guard let self = self, let gorunum = denetleyici?.webView else { return }
+                gorunum.callAsyncJavaScript(betik, arguments: [:], in: nil, in: .page) { sonuc in
+                    switch sonuc {
+                    case let .success(deger): self.kaydet(olay: "betik", deger: String(describing: deger))
+                    case let .failure(hata): self.kaydet(olay: "betik", deger: "HATA \(hata)")
+                    }
+                    self.yaz(["tur": self.tur, "olaylar": self.olaylar])
+                }
+            }
+            return
+        }
         if tur == "iframe" {
             if !iframeYuklendi {
                 iframeYuklendi = true
