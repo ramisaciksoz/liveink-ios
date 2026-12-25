@@ -1,6 +1,8 @@
+*.pyc
+*.xcodeproj/
+.DS_Store
+DerivedData/
+__pycache__/
 build/
 sonuc/
-*.xcodeproj/
-DerivedData/
-.DS_Store
 xcuserdata/

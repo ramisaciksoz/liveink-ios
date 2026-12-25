@@ -5,7 +5,7 @@
 Bu uygulama, SORU99'daki **WebView kabuğu**dur: LiveInk sitesini içinde açar. Çizim, protokol ve davranış web kodundadır. Şartnamenin Bölüm 8'deki native taşıması şimdilik yapılmıyor.
 
 ## Tamam (bulutta derlendi; 22 Ara 2026'da iPhone 17 Pro Max ve iPad Pro 13" simülatöründe, iOS 26.5, denendi)
-- Tam ekran WKWebView. Normal açılış canlı site; simgeye uzun basınca "Deneme sunucusu".
+- Tam ekran WKWebView. Normal açılış canlı site; simgeye uzun basınca "Deneme sunucusu" (yalnız deneme derlemesinde; mağaza derlemesinde bu kısayol yok, 25 Ara).
 - UA eki `LiveInkUygulama/<sürüm> (ios)`; köprü `window.LiveInkUygulama` = { platform, surum, arkaSes, indir, disAc } (SORU99 §4).
 - Mikrofon / kamera izni yalnız bizim adlara (24 Ara'dan beri liveinkapp.com, www.liveinkapp.com, liveink.duckdns.org); izin açıklamaları Türkçe.
 - Satır içi oynatma, dokunuşsuz çalma (`mediaTypesRequiringUserActionForPlayback = []`).
@@ -34,6 +34,12 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - PDF indirme: iOS paylaş penceresi açıldı.
 - Arama: iPhone'da başladı. Bilgisayar tarafında mikrofon yoktu (Claude tarayıcısı izin vermiyor; site "yalnız dinliyorsun" dedi) ve iPhone'un sesi bilgisayara gelmedi. Sebep bilinmiyor; uygulamada mikrofon izni, satır içi ve dokunuşsuz çalma ayarları yerinde. Ramis: önemli değil, gerçek derste bakılacak.
 - Metronom ve Birlikte çal müzik defterinde; Ramis gerçek bir derste deneyecek. E-posta + şifre girişi denenmedi.
+
+## Mağazaya gönderim (26 Ara 02:04 TSİ)
+- Ramis'in kararı (25 Ara): gerçek ders denemesini beklemeden gönder.
+- Mağaza derlemesi **1.0 (4.1)** (Xcode 27.1, Web Inspector ve Deneme kısayolu kapalı) Apple incelemesine gönderildi → `WAITING_FOR_REVIEW`. Onaylanınca kendiliğinden yayına çıkar.
+- Mağaza bilgileri, ekran görüntüleri ve nasıl güncellendiği: `MAGAZA.md`. AB satıcı durumu Apple'da inceleniyor.
+- Sıradaki: Apple'ın cevabı (onay ya da ret; e-postayla da gelir). Ret gelirse sebebe göre düzeltilip yeniden gönderilir.
 
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
 Kodu hazır, henüz denenmemiş işler. Şimdi deneme istenmez; gerçek derste denenip düzeltilir.
