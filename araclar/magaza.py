@@ -61,6 +61,25 @@ def istek(yontem, yol, govde=None, sessiz=False):
     return y.status_code, veri
 
 
+def nitelikli(yontem, yol, tur, nitelikler, kimlik=None, iliskiler=None):
+    """POST/PATCH; Apple bir alanı reddederse o alan(lar)ı çıkarıp bir kez daha dener."""
+    for deneme in range(3):
+        veri = {'type': tur, 'attributes': nitelikler}
+        if kimlik:
+            veri['id'] = kimlik
+        if iliskiler:
+            veri['relationships'] = iliskiler
+        d, v = istek(yontem, yol, {'data': veri})
+        if d < 400:
+            return d, v
+        kotu = {((h.get('source') or {}).get('pointer') or '').split('/')[-1] for h in v.get('errors', [])} & set(nitelikler)
+        if not kotu:
+            return d, v
+        yaz_gunluk('  çıkarılan alanlar:', sorted(kotu))
+        nitelikler = {k: x for k, x in nitelikler.items() if k not in kotu}
+    return d, v
+
+
 def hepsi(yol):
     """Sayfalı listeyi sonuna kadar okur."""
     out, url = [], yol
@@ -188,7 +207,7 @@ def yaz():
         d, v = istek('GET', f'/v1/appInfos/{bid}/ageRatingDeclaration')
         yid = (v.get('data') or {}).get('id')
         if yid:
-            d, v = istek('PATCH', f'/v1/ageRatingDeclarations/{yid}', {'data': {'type': 'ageRatingDeclarations', 'id': yid, 'attributes': B['yas']}})
+            d, v = nitelikli('PATCH', f'/v1/ageRatingDeclarations/{yid}', 'ageRatingDeclarations', dict(B['yas']), kimlik=yid)
             yaz_gunluk('Yaş derecesi', d)
 
     surum = duzenlenebilir_surum(aid)
@@ -212,10 +231,10 @@ def yaz():
         nit = {'notes': B['incelemeNotu'], 'demoAccountRequired': bool(B.get('denemeHesabiGerekli', True))}
         if d < 400 and v.get('data'):
             rid = v['data']['id']
-            d, _ = istek('PATCH', f'/v1/appStoreReviewDetails/{rid}', {'data': {'type': 'appStoreReviewDetails', 'id': rid, 'attributes': nit}})
+            d, _ = nitelikli('PATCH', f'/v1/appStoreReviewDetails/{rid}', 'appStoreReviewDetails', nit, kimlik=rid)
         else:
-            d, _ = istek('POST', '/v1/appStoreReviewDetails', {'data': {'type': 'appStoreReviewDetails', 'attributes': nit,
-                                                                        'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': sid}}}}})
+            d, _ = nitelikli('POST', '/v1/appStoreReviewDetails', 'appStoreReviewDetails', nit,
+                             iliskiler={'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': sid}}})
         yaz_gunluk('İnceleme notu', d)
 
     if B.get('ucretsiz'):
