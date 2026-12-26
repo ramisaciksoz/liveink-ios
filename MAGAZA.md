@@ -33,3 +33,4 @@ Yazım her yerde **Liveink** (küçük i). Formlara **canlı** adresler yazılı
 - Ad çakışması: App Store'da başka bir "LiveInk – Interactive Whiteboard" var; bu yüzden ad "Liveink: …".
 - Anahtar kelimelerde başka uygulamaların adı yok; ad ve alt başlıktaki sözcükler tekrar yazılmaz.
 - Alan adı geçişi günü (ANA CHAT haber verir): `bilgiler.json`'daki gizlilik adresleri yeni ada çevrilir, `islem=yaz` çalıştırılır.
+- 26 Ara: Ramis eski adın kapanmasını istedi → ANA CHAT'ten eski adı yeni ada **yönlendirmesi** istendi (`ANA-CHATten-istekler-iOS-5.md`: yol ve sorgu korunsun, eski ad ve sertifikası kapanmasın). Mağazadaki gizlilik ve destek adresleri Apple kararından sonra (destek adresi bir sonraki sürümde) yeni ada çevrilecek.

@@ -40,6 +40,7 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - Mağaza derlemesi **1.0 (4.1)** (Xcode 27.1, Web Inspector ve Deneme kısayolu kapalı) Apple incelemesine gönderildi → `WAITING_FOR_REVIEW`. Onaylanınca kendiliğinden yayına çıkar.
 - Mağaza bilgileri, ekran görüntüleri ve nasıl güncellendiği: `MAGAZA.md`. AB satıcı durumu Apple'da inceleniyor.
 - Sıradaki: Apple'ın cevabı (onay ya da ret; e-postayla da gelir). Ret gelirse sebebe göre düzeltilip yeniden gönderilir.
+- 26 Ara: ANA CHAT'e istek 5 (`ANA-CHATten-istekler-iOS-5.md`): eski ad liveink.duckdns.org yeni ada yönlendirilsin (yol korunarak); 3. listedeki "eski ad haftalarca yönlendirmesiz kalsın" isteği geri çekildi. Yapılınca kontrol: mağaza bağlantıları ve uygulama.
 
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
 Kodu hazır, henüz denenmemiş işler. Şimdi deneme istenmez; gerçek derste denenip düzeltilir.
