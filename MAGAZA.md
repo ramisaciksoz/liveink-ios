@@ -34,3 +34,9 @@ Yazım her yerde **Liveink** (küçük i). Formlara **canlı** adresler yazılı
 - Anahtar kelimelerde başka uygulamaların adı yok; ad ve alt başlıktaki sözcükler tekrar yazılmaz.
 - Alan adı geçişi günü (ANA CHAT haber verir): `bilgiler.json`'daki gizlilik adresleri yeni ada çevrilir, `islem=yaz` çalıştırılır.
 - 26 Ara: Ramis eski adın kapanmasını istedi → ANA CHAT'ten eski adı yeni ada **yönlendirmesi** istendi (`ANA-CHATten-istekler-iOS-5.md`: yol ve sorgu korunsun, eski ad ve sertifikası kapanmasın). Mağazadaki gizlilik ve destek adresleri Apple kararından sonra (destek adresi bir sonraki sürümde) yeni ada çevrilecek.
+
+## Sonraki mağaza sürümü (1.0.1 ve sonrası)
+- "Yenilikler" (What's New) önerisi, 27 Ara (Ramis'e gösterildi; sonraki işler eklenince birlikte güncellenir):
+  - TR: "İnternet yokken ya da sunucu yeniden başlarken artık beyaz ekran yerine "Bağlantı bekleniyor" ekranı çıkıyor; bağlantı gelince uygulama kendiliğinden açılıyor."
+  - EN: "If there's no connection or the server is restarting, you now see a "Waiting for connection" screen instead of a blank page. The app opens by itself when the connection is back."
+- Gönderirken: gizlilik ve destek bağlantıları `https://liveinkapp.com/privacy` ve `/gizlilik` olsun (`bilgiler.json`). `magaza.py` yeni sürümü (1.0.1) açmayı henüz bilmiyor; o gün eklenecek.

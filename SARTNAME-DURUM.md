@@ -50,7 +50,8 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - Android'deki gibi ana sayfada 5xx (sunucu yeniden başlarken 502 / 503) da bu ekranı açar; iOS'ta da bu durumda beyaz ya da boş sayfa kalıyordu.
 - İçerik süreci ölürse son adres yeniden yüklenir; arada açılış ekranı görünür (beyaz değil).
 - Yüklenmiş sayfa internet gidince yeniden YÜKLENMEZ (TEMEL GÜVENCE 1); ağ izleyici yalnız bu ekran açıkken iş yapar.
-- Sürüm 1.0.1 (1.0 App Store'da kapandı).
+- Sürüm 1.0.1 (1.0 App Store'da kapandı). **TestFlight 1.0.1 (5.1)** yüklendi, 27 Ara ~06:00 TSİ (deneme derlemesi: Web Inspector + Deneme kısayolu; Apple işledi, VALID). Bulutta: derleme uyarısız, 26 test geçti; simülatörde ekran ve 1-3-7-15 sn denemeler görüldü (`baglanti-0003-0e29e6e`, iş akışı: Ekran görüntüleri → `tur=baglanti`).
+- Ramis'in kararı (27 Ara): 1.0.1 bir süre TestFlight'ta kalsın; mağazaya sonraki güncellemelerle birlikte gider (o zaman mağaza derlemesi `incelenebilir=NO`, "Yenilikler" yazısı ve gizlilik / destek bağlantıları liveinkapp.com; yazı önerisi `MAGAZA.md`'de).
 
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
 Kodu hazır, henüz denenmemiş işler. Şimdi deneme istenmez; gerçek derste denenip düzeltilir.
