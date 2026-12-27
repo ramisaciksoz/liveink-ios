@@ -1,6 +1,6 @@
 # Mağaza bilgileri (App Store Connect)
 
-**Durum (26 Ara 2026, 02:04 TSİ):** Liveink 1.0, derleme **4.1**, Apple incelemesine gönderildi → `WAITING_FOR_REVIEW`. Onaylanınca kendiliğinden yayına çıkar (`AFTER_APPROVAL`).
+**Durum:** Liveink 1.0 (derleme 4.1) **App Store'da yayında**: 26 Ara 2026 02:04 TSİ incelemeye gönderildi, 26 Ara ~11:00 TSİ yayına çıktı. Türkiye, ABD, İngiltere vb.'de var; AB'nin 27 ülkesinde henüz yok (AB satıcı bilgisi Apple'da "In Review", 27 Ara). Mağaza sayfası: https://apps.apple.com/tr/app/liveink-notes-whiteboard/id6851193343
 
 Yazım her yerde **Liveink** (küçük i). Formlara **canlı** adresler yazılır, deneme adresi yazılmaz.
 

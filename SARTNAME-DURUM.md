@@ -39,7 +39,8 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - Ramis'in kararı (25 Ara): gerçek ders denemesini beklemeden gönder.
 - Mağaza derlemesi **1.0 (4.1)** (Xcode 27.1, Web Inspector ve Deneme kısayolu kapalı) Apple incelemesine gönderildi → `WAITING_FOR_REVIEW`. Onaylanınca kendiliğinden yayına çıkar.
 - Mağaza bilgileri, ekran görüntüleri ve nasıl güncellendiği: `MAGAZA.md`. AB satıcı durumu Apple'da inceleniyor.
-- Sıradaki: Apple'ın cevabı (onay ya da ret; e-postayla da gelir). Ret gelirse sebebe göre düzeltilip yeniden gönderilir.
+- **Onaylandı, yayında:** 26 Ara ~11:00 TSİ (App Store'da çıkış tarihi 26 Ara 08:00 UTC). 27 Ara kontrolü: Türkiye, ABD, İngiltere'de var; Almanya, Fransa, Hollanda'da yok, çünkü AB satıcı bilgisi hâlâ "In Review".
+- 27 Ara: GitHub Actions işleri başlamıyor: "The job was not started because recent account payments have failed or your spending limit needs to be increased". Yeni derleme, TestFlight ve mağaza değişikliği bu çözülünce yapılabilir (Ramis'e söylendi).
 - 26 Ara: ANA CHAT'e istek 5 (`ANA-CHATten-istekler-iOS-5.md`): eski ad liveink.duckdns.org yeni ada yönlendirilsin (yol korunarak); 3. listedeki "eski ad haftalarca yönlendirmesiz kalsın" isteği geri çekildi. Yapılınca kontrol: mağaza bağlantıları ve uygulama.
 
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
