@@ -39,4 +39,5 @@ Yazım her yerde **Liveink** (küçük i). Formlara **canlı** adresler yazılı
 - "Yenilikler" (What's New) önerisi, 27 Ara (Ramis'e gösterildi; sonraki işler eklenince birlikte güncellenir):
   - TR: "İnternet yokken ya da sunucu yeniden başlarken artık beyaz ekran yerine "Bağlantı bekleniyor" ekranı çıkıyor; bağlantı gelince uygulama kendiliğinden açılıyor."
   - EN: "If there's no connection or the server is restarting, you now see a "Waiting for connection" screen instead of a blank page. The app opens by itself when the connection is back."
+- İnceleme notuna ekle (1.0.1'den beri `UIBackgroundModes` ← `audio`): "Background audio keeps the lesson voice call and the metronome running when the screen locks or the user switches apps. To try it: start a call in a notebook on two devices, then lock the iPhone."
 - Gönderirken: gizlilik ve destek bağlantıları `https://liveinkapp.com/privacy` ve `/gizlilik` olsun (`bilgiler.json`). `magaza.py` yeni sürümü (1.0.1) açmayı henüz bilmiyor; o gün eklenecek.

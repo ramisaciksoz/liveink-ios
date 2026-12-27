@@ -56,6 +56,9 @@ final class AnaGorunumDenetleyici: UIViewController {
             webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
+        let kalem = UIPencilInteraction()  // Apple Pencil çift dokun / sıkıştır → sayfaya 'liveink-kalem' olayı
+        kalem.delegate = self
+        view.addInteraction(kalem)
         temaGozlemcisi = webView.observe(\.themeColor, options: [.new]) { [weak self] gorunum, _ in
             DispatchQueue.main.async { self?.temaRenginiUygula(gorunum.themeColor) }
         }
@@ -83,7 +86,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         ayar.applicationNameForUserAgent = varsayilanAd.isEmpty ? Ayarlar.kullaniciAraciEki : "\(varsayilanAd) \(Ayarlar.kullaniciAraciEki)"
         let icerik = ayar.userContentController
         icerik.addScriptMessageHandler(kopru, contentWorld: .page, name: Kopru.ad)
-        icerik.addUserScript(WKUserScript(source: Kopru.betik(denemeModu: denemeModu != nil), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        icerik.addUserScript(WKUserScript(source: Kopru.betik(denemeModu: denemeModu != nil, kalemHareketleri: UIDevice.current.userInterfaceIdiom == .pad), injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
         gorunum.navigationDelegate = self

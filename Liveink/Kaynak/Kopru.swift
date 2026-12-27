@@ -6,7 +6,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
     weak var sahip: AnaGorunumDenetleyici?
     var denemeModu = false
 
-    static func betik(denemeModu: Bool) -> String {
+    static func betik(denemeModu: Bool, kalemHareketleri: Bool = false) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir
         let dene = denemeModu ? "K._dene = function (x) { return gonder('_dene', { x: x }); };" : ""
         return """
         (function () {
@@ -21,6 +21,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
           var K = {
             platform: 'ios',
             surum: '\(Ayarlar.surum)',
+            kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
             arkaSes: function (ac) { return gonder('arkaSes', { ac: !!ac }); },
             indir: function (ad, mime, base64) { return gonder('indir', { ad: String(ad == null ? 'dosya' : ad), mime: String(mime || 'application/octet-stream'), base64: String(base64 || '') }); },
             disAc: function (url) { return gonder('disAc', { url: String(url || '') }); }
@@ -42,8 +43,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             return
         }
         switch yontem {
-        case "arkaSes":
-            replyHandler(["ok": false, "sebep": "henuz-yok"], nil)
+        case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
+            sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
+            replyHandler(["ok": true, "arkaPlan": true], nil)
         case "indir":
             indir(govde, replyHandler)
         case "disAc":

@@ -120,6 +120,9 @@ final class YardimciTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("platform: 'ios'"))
         XCTAssertFalse(betik.contains("_dene"))
         XCTAssertTrue(Kopru.betik(denemeModu: true).contains("_dene"))
+        XCTAssertTrue(betik.contains("kalemHareketleri: false"))
+        XCTAssertTrue(Kopru.betik(denemeModu: false, kalemHareketleri: true).contains("kalemHareketleri: true"))
+        XCTAssertTrue(betik.contains("arkaSes: function"))
     }
 }
 
@@ -232,5 +235,36 @@ final class BaglantiEkraniTestleri: XCTestCase {
         ekran.deneniyor(true)
         XCTAssertTrue(ekran.denemede)
         XCTAssertNotNil(UIImage(named: "LogoSimge"))
+    }
+}
+
+final class ArkaPlanVeKalemTestleri: XCTestCase {
+    func testArkaPlandaSesAcik() {
+        let kipler = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String] ?? []
+        XCTAssertEqual(kipler, ["audio"])
+    }
+
+    func testKalemTercihleri() {
+        XCTAssertEqual(KalemTercihi.ad(.ignore), "kapali")
+        XCTAssertEqual(KalemTercihi.ad(.switchEraser), "silgi")
+        XCTAssertEqual(KalemTercihi.ad(.switchPrevious), "onceki")
+        XCTAssertEqual(KalemTercihi.ad(.showColorPalette), "renk")
+        XCTAssertEqual(KalemTercihi.ad(.showInkAttributes), "cizgi")
+        if #available(iOS 17.5, *) {
+            XCTAssertEqual(KalemTercihi.ad(.showContextualPalette), "palet")
+            XCTAssertEqual(KalemTercihi.ad(.runSystemShortcut), "kisayol")
+        }
+    }
+
+    func testKalemAyrintisi() {
+        let havada = KalemTercihi.ayrinti(hareket: "ciftDokun", asama: "bitti", tercih: "silgi", konum: CGPoint(x: 10.04, y: 20.06))
+        XCTAssertEqual(havada["hareket"] as? String, "ciftDokun")
+        XCTAssertEqual(havada["tercih"] as? String, "silgi")
+        XCTAssertEqual(havada["x"] as? Double, 10.0)
+        XCTAssertEqual(havada["y"] as? Double, 20.1)
+        let konumsuz = KalemTercihi.ayrinti(hareket: "sikistir", asama: "basladi", tercih: "palet", konum: nil)
+        XCTAssertTrue(konumsuz["x"] is NSNull)
+        XCTAssertTrue(JSONSerialization.isValidJSONObject(konumsuz))
+        XCTAssertTrue(JSONSerialization.isValidJSONObject(havada))
     }
 }
