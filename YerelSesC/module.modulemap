@@ -1,0 +1,4 @@
+module YerelSesC {
+    header "yerelses.h"
+    export *
+}

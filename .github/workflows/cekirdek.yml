@@ -1,0 +1,23 @@
+name: Yerel ses çekirdeği
+on:
+  push:
+    branches: [main]
+    paths:
+      - "YerelSesC/**"
+      - "ucuncu-taraf/opus/**"
+      - "araclar/yerelses-deneme.c"
+      - "araclar/yerelses-deneme.sh"
+      - ".github/workflows/cekirdek.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cekirdek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: C çekirdeği + libopus, ağ benzetimi (gcc)
+        run: bash araclar/yerelses-deneme.sh
+      - name: Aynısı bellek denetimiyle (ASan + UBSan)
+        run: CC="gcc -fsanitize=address,undefined -fno-omit-frame-pointer" bash araclar/yerelses-deneme.sh

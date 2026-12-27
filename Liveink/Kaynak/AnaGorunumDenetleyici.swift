@@ -8,6 +8,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     let denemeModu: DenemeModu?
     private(set) var webView: WKWebView!
     private let kopru = Kopru()
+    let yerelSes = YerelSesYoneticisi()  // S257: Birlikte çal için yerel ses
     private let indirici = Indirici()
     private let googleGiris = GoogleGiris()
     private let appleGiris = AppleGiris()
@@ -45,6 +46,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         super.viewDidLoad()
         GeciciDosya.eskileriSil()
         kopru.sahip = self
+        yerelSes.olayGonder = { [weak self] d in self?.yerelSesOlayi(d) }
         kopru.denemeModu = denemeModu != nil
         indirici.sahip = self
         webView = webGorunumuKur()
@@ -124,6 +126,12 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     @objc private func onePlanaGeldi() {
         if hataEkrani != nil { yenidenDene(sebep: "onPlan") }
+    }
+
+    private func yerelSesOlayi(_ d: [String: Any]) {
+        denemeModu?.kaydet(olay: "yerelSes", deger: d["olay"] as? String ?? "")
+        webView.callAsyncJavaScript("window.dispatchEvent(new CustomEvent('liveink-yerel-ses', { detail: d }));",
+                                    arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
     }
 
     private func agIzlemeyiBaslat() {
@@ -379,6 +387,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         hataEkraniniKaldir()
+        yerelSes.sayfaDegisti()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
     }
 

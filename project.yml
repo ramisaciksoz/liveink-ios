@@ -24,6 +24,8 @@ targets:
         excludes:
           - "Destek/Info.plist"
           - "Destek/Liveink.entitlements"
+      - path: ucuncu-taraf/lisanslar  # libopus BSD lisansı uygulamanın içinde de bulunsun
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "$(LIVEINK_KIMLIK)"
@@ -39,6 +41,31 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: YES
         LIVEINK_INCELENEBILIR: "YES"
         LIVEINK_DENEME_KISAYOLU: "YES"  # simgeye uzun basınca "Deneme sunucusu" (mağaza derlemesinde NO)
+        SWIFT_INCLUDE_PATHS: ["$(SRCROOT)/YerelSesC"]  # Swift'te import YerelSesC (module.modulemap)
+    dependencies:
+      - target: YerelSesC
+  YerelSesC:  # Birlikte çal için yerel ses (S257): libopus 1.5.2 + taşınabilir C çekirdeği
+    type: library.static
+    platform: iOS
+    sources:
+      - path: ucuncu-taraf/opus
+        compilerFlags: ["-w"]  # üçüncü taraf kod; uyarıları bizim değil
+        excludes:
+          - "**/*.txt"
+          - "**/*.h"  # başlıklar HEADER_SEARCH_PATHS'ten bulunur; projeye eklenmez
+      - path: YerelSesC/yerelses.c
+    settings:
+      base:
+        PRODUCT_NAME: YerelSesC
+        SKIP_INSTALL: YES
+        GCC_OPTIMIZATION_LEVEL: "3"  # Debug'da da hızlı (Opus)
+        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", "OPUS_BUILD=1", "USE_ALLOCA=1", "HAVE_LRINTF=1", "HAVE_LRINT=1"]
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/ucuncu-taraf/opus/include"
+          - "$(SRCROOT)/ucuncu-taraf/opus/celt"
+          - "$(SRCROOT)/ucuncu-taraf/opus/silk"
+          - "$(SRCROOT)/ucuncu-taraf/opus/silk/float"
+          - "$(SRCROOT)/ucuncu-taraf/opus/src"
   LiveinkTestleri:
     type: bundle.unit-test
     platform: iOS
@@ -52,6 +79,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Liveink.app/Liveink"
         BUNDLE_LOADER: "$(TEST_HOST)"
+        SWIFT_INCLUDE_PATHS: ["$(SRCROOT)/YerelSesC"]
 schemes:
   Liveink:
     build:

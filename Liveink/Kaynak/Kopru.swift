@@ -15,16 +15,24 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
           if (!kanal) return;
           var gonder = function (yontem, veri) {
             var m = { yontem: yontem };
-            if (veri) for (var k in veri) m[k] = veri[k];
+            if (veri) for (var k in veri) if (veri[k] !== undefined) m[k] = veri[k];
             return kanal.postMessage(m);
           };
+          var yerelSes = Object.freeze({  // S257: Birlikte çal için yerel ses (YEREL-SES-tel-protokolu-v1.md › 8)
+            durum: function () { return gonder('yerelSes', { islem: 'durum' }); },
+            hazirla: function (a) { a = a || {}; return gonder('yerelSes', { islem: 'hazirla', stun: a.stun || [] }); },
+            baglan: function (a) { a = a || {}; return gonder('yerelSes', { islem: 'baglan', oturum: a.oturum, anahtar: a.anahtar, adaylar: a.adaylar || [], rol: a.rol, kodek: a.kodek, paketMs: a.paketMs, bitHizi: a.bitHizi }); },
+            ayar: function (a) { a = a || {}; return gonder('yerelSes', { islem: 'ayar', mikrofon: a.mikrofon, dinleme: a.dinleme, izleme: a.izleme, kazanc: a.kazanc }); },
+            kapat: function () { return gonder('yerelSes', { islem: 'kapat' }); }
+          });
           var K = {
             platform: 'ios',
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
             arkaSes: function (ac) { return gonder('arkaSes', { ac: !!ac }); },
             indir: function (ad, mime, base64) { return gonder('indir', { ad: String(ad == null ? 'dosya' : ad), mime: String(mime || 'application/octet-stream'), base64: String(base64 || '') }); },
-            disAc: function (url) { return gonder('disAc', { url: String(url || '') }); }
+            disAc: function (url) { return gonder('disAc', { url: String(url || '') }); },
+            yerelSes: yerelSes
           };
           \(dene)
           Object.freeze(K);
@@ -50,6 +58,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             indir(govde, replyHandler)
         case "disAc":
             disAc(govde, replyHandler)
+        case "yerelSes":
+            guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
+            sahip.yerelSes.islem(govde) { replyHandler($0, nil) }
         case "_dene" where denemeModu:
             replyHandler(["ok": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:
