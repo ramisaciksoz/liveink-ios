@@ -53,6 +53,7 @@ targets:
         excludes:
           - "**/*.txt"
           - "**/*.h"  # başlıklar HEADER_SEARCH_PATHS'ten bulunur; projeye eklenmez
+          - "silk/debug.c"  # yalnız SILK_DEBUG / SILK_TIC_TOC ile dolu; boşken libtool uyarır
       - path: YerelSesC/yerelses.c
     settings:
       base:
@@ -77,6 +78,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: "$(LIVEINK_KIMLIK).testleri"
         GENERATE_INFOPLIST_FILE: YES
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"  # Xcode 27'nin XCTest'i iOS 17'den; uygulama 16.4'te kalır
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Liveink.app/Liveink"
         BUNDLE_LOADER: "$(TEST_HOST)"
         SWIFT_INCLUDE_PATHS: ["$(SRCROOT)/YerelSesC"]
