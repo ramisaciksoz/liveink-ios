@@ -11,6 +11,7 @@ on:
       - ".github/workflows/testflight.yml"
       - "araclar/testflight-yukle.sh"
       - "araclar/ekran-goruntusu.sh"
+      - "araclar/baglanti-ekrani.sh"
       - ".github/workflows/ekran.yml"
       - "araclar/magaza.py"
       - ".github/workflows/magaza.yml"

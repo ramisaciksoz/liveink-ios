@@ -1,3 +1,4 @@
+import Network
 import os
 import UIKit
 import WebKit
@@ -16,6 +17,10 @@ final class AnaGorunumDenetleyici: UIViewController {
     private var sonIstenenAdres: URL?
     private var acikYazi = true
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "gorunum")
+    private let agIzleyici = NWPathMonitor()
+    private var agVar = true
+    private var hataSayisi = 0  // art arda başarısız yükleme: 1 → 3 → 7 → 15 sn bekleme
+    private var denemeKusagi = 0  // artınca bekleyen otomatik deneme iptal olur
 
     init(sunucu: Sunucu, denemeModu: DenemeModu?) {
         self.sunucu = sunucu
@@ -25,7 +30,10 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmaz") }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { acikYazi ? .lightContent : .darkContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        if hataEkrani != nil { return .default }  // bağlantı ekranı açık / koyu temaya uyar
+        return acikYazi ? .lightContent : .darkContent
+    }
 
     override func loadView() {
         let kok = UIView()
@@ -52,6 +60,7 @@ final class AnaGorunumDenetleyici: UIViewController {
             DispatchQueue.main.async { self?.temaRenginiUygula(gorunum.themeColor) }
         }
         NotificationCenter.default.addObserver(self, selector: #selector(onePlanaGeldi), name: UIApplication.willEnterForegroundNotification, object: nil)
+        agIzlemeyiBaslat()
         yukleniyorGoster()
         if let yol = denemeModu?.yol, let adres = URL(string: yol, relativeTo: sunucu.adres)?.absoluteURL {
             yukle(adres: adres)
@@ -95,7 +104,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         sunucu = yeni
         hataEkraniniKaldir()
         sonIstenenAdres = yeni.adres
-        webView.load(URLRequest(url: yeni.adres))
+        webView.load(anaIstek(yeni.adres))
         SunucuSecimi.kisayollariGuncelle(simdiki: yeni)
         if yeni == .deneme || degisti { bilgiBalonu(yeni.gorunenAd) }
     }
@@ -103,16 +112,49 @@ final class AnaGorunumDenetleyici: UIViewController {
     func yukle(adres: URL) {
         hataEkraniniKaldir()
         sonIstenenAdres = adres
-        webView.load(URLRequest(url: adres))
+        webView.load(anaIstek(adres))
+    }
+
+    private func anaIstek(_ adres: URL) -> URLRequest {
+        URLRequest(url: adres, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 20)  // 20 sn ses gelmezse bağlantı ekranı
     }
 
     @objc private func onePlanaGeldi() {
-        if hataEkrani != nil { yenidenDene() }
+        if hataEkrani != nil { yenidenDene(sebep: "onPlan") }
     }
 
-    private func yenidenDene() {
-        hataEkraniniKaldir()
-        webView.load(URLRequest(url: sonIstenenAdres ?? sunucu.adres))
+    private func agIzlemeyiBaslat() {
+        agIzleyici.pathUpdateHandler = { [weak self] yol in
+            let baglanti = yol.status == .satisfied
+            DispatchQueue.main.async { self?.agDegisti(baglanti) }
+        }
+        agIzleyici.start(queue: DispatchQueue(label: Ayarlar.kimlik + ".ag"))
+    }
+
+    private func agDegisti(_ baglanti: Bool) {
+        let geldi = baglanti && !agVar
+        agVar = baglanti
+        guard geldi, hataEkrani != nil else { return }  // yüklenmiş sayfaya dokunulmaz (TEMEL GÜVENCE 1)
+        yenidenDene(sebep: "ag")
+    }
+
+    private func yenidenDene(sebep: String) {  // bağlantı ekranı açık kalır, sayfa gelince kalkar
+        denemeKusagi += 1
+        hataEkrani?.deneniyor(true)
+        denemeModu?.kaydet(olay: "yenidenDeneme", deger: sebep)
+        webView.load(anaIstek(sonIstenenAdres ?? sunucu.adres))
+    }
+
+    private func yenidenDenemeyiPlanla() {
+        denemeKusagi += 1
+        let kusak = denemeKusagi
+        let bekleme = YenidenDenemePlani.bekleme(sonrakiDeneme: hataSayisi)
+        hataSayisi += 1
+        denemeModu?.kaydet(olay: "yenidenDenemePlani", deger: String(Int(bekleme)))
+        DispatchQueue.main.asyncAfter(deadline: .now() + bekleme) { [weak self] in
+            guard let self = self, self.denemeKusagi == kusak, self.hataEkrani != nil else { return }
+            self.yenidenDene(sebep: "otomatik")
+        }
     }
 
     private func temaRenginiUygula(_ renk: UIColor?) {
@@ -124,6 +166,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     }
 
     private func yukleniyorGoster() {
+        guard yukleniyorEkrani == nil else { return }
         let ekran = YukleniyorEkrani()
         ekran.frame = view.bounds
         ekran.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -139,17 +182,27 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     private func hataGoster() {
         yukleniyorKaldir()
-        guard hataEkrani == nil else { return }
-        let ekran = HataEkrani { [weak self] in self?.yenidenDene() }
-        ekran.frame = view.bounds
-        ekran.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.addSubview(ekran)
-        hataEkrani = ekran
+        if let ekran = hataEkrani {
+            ekran.deneniyor(false)
+        } else {
+            let ekran = HataEkrani { [weak self] in self?.yenidenDene(sebep: "dugme") }
+            ekran.frame = view.bounds
+            ekran.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            view.addSubview(ekran)
+            hataEkrani = ekran
+            setNeedsStatusBarAppearanceUpdate()
+            UIAccessibility.post(notification: .screenChanged, argument: ekran)
+        }
+        yenidenDenemeyiPlanla()
     }
 
     private func hataEkraniniKaldir() {
-        hataEkrani?.removeFromSuperview()
+        denemeKusagi += 1
+        hataSayisi = 0
+        guard let ekran = hataEkrani else { return }
         hataEkrani = nil
+        ekran.removeFromSuperview()
+        setNeedsStatusBarAppearanceUpdate()
     }
 
     private func bilgiBalonu(_ metin: String) {
@@ -254,8 +307,7 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     private func yuklemeHatasi(_ hata: Error) {
         let ns = hata as NSError
-        if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled { return }
-        if ns.domain == "WebKitErrorDomain" && (ns.code == 102 || ns.code == 204) { return }
+        guard YuklemeHatasi.sayilir(ns) else { return }
         gunluk.error("yükleme hatası: \(ns.domain, privacy: .public) \(ns.code)")
         denemeModu?.kaydet(olay: "yuklemeHatasi", deger: "\(ns.domain) \(ns.code)")
         hataGoster()
@@ -291,6 +343,14 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+        if navigationResponse.isForMainFrame, let http = navigationResponse.response as? HTTPURLResponse,
+           YuklemeHatasi.sunucuHatasiMi(durum: http.statusCode, host: http.url?.host) {
+            gunluk.error("ana sayfa sunucu hatası: \(http.statusCode)")
+            denemeModu?.kaydet(olay: "yuklemeHatasi", deger: "http \(http.statusCode)")
+            decisionHandler(.cancel)  // ardından gelen WebKit 102 hata sayılmaz
+            hataGoster()
+            return
+        }
         if !navigationResponse.isForMainFrame, let url = navigationResponse.response.url {
             denemeModu?.altCerceveYaniti(url, durum: (navigationResponse.response as? HTTPURLResponse)?.statusCode ?? 0)
         }
@@ -336,7 +396,8 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
-        webView.load(URLRequest(url: sonIstenenAdres ?? sunucu.adres))
+        if hataEkrani == nil { yukleniyorGoster() }  // beyaz ekran yerine açılış ekranı
+        webView.load(anaIstek(sonIstenenAdres ?? sunucu.adres))
     }
 }
 

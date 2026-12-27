@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import Liveink
 
@@ -180,5 +181,56 @@ final class TekYerTestleri: XCTestCase {
         XCTAssertEqual(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: Ayarlar.kisayolDeneme, localizedTitle: "d")), .deneme)
         XCTAssertEqual(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: Ayarlar.kisayolCanli, localizedTitle: "c")), .canli)
         XCTAssertNil(SunucuSecimi.kisayoldan(UIApplicationShortcutItem(type: "baska", localizedTitle: "b")))
+    }
+}
+
+final class BaglantiEkraniTestleri: XCTestCase {
+    func testYenidenDenemeAraliklari() {
+        XCTAssertEqual((0..<7).map { YenidenDenemePlani.bekleme(sonrakiDeneme: $0) }, [1, 3, 7, 15, 15, 15, 15])
+        XCTAssertEqual(YenidenDenemePlani.bekleme(sonrakiDeneme: -1), 1)
+    }
+
+    func testSayilmayanHatalar() {
+        XCTAssertFalse(YuklemeHatasi.sayilir(NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled)))
+        XCTAssertFalse(YuklemeHatasi.sayilir(NSError(domain: "WebKitErrorDomain", code: 102)))
+        XCTAssertFalse(YuklemeHatasi.sayilir(NSError(domain: "WebKitErrorDomain", code: 204)))
+    }
+
+    func testSayilanHatalar() {
+        for kod in [NSURLErrorNotConnectedToInternet, NSURLErrorTimedOut, NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost,
+                    NSURLErrorNetworkConnectionLost, NSURLErrorSecureConnectionFailed, NSURLErrorDNSLookupFailed] {
+            XCTAssertTrue(YuklemeHatasi.sayilir(NSError(domain: NSURLErrorDomain, code: kod)), "kod \(kod)")
+        }
+        XCTAssertTrue(YuklemeHatasi.sayilir(NSError(domain: "WKErrorDomain", code: 14)))
+    }
+
+    func testSunucuHatasi() {
+        XCTAssertTrue(YuklemeHatasi.sunucuHatasiMi(durum: 502, host: A))
+        XCTAssertTrue(YuklemeHatasi.sunucuHatasiMi(durum: 503, host: A.uppercased()))
+        XCTAssertTrue(YuklemeHatasi.sunucuHatasiMi(durum: 500, host: A))
+        XCTAssertFalse(YuklemeHatasi.sunucuHatasiMi(durum: 404, host: A))
+        XCTAssertFalse(YuklemeHatasi.sunucuHatasiMi(durum: 200, host: A))
+        XCTAssertFalse(YuklemeHatasi.sunucuHatasiMi(durum: 503, host: "example.com"))
+        XCTAssertFalse(YuklemeHatasi.sunucuHatasiMi(durum: 503, host: nil))
+    }
+
+    func testRenkler() {
+        let acik = UITraitCollection(userInterfaceStyle: .light)
+        let koyu = UITraitCollection(userInterfaceStyle: .dark)
+        XCTAssertEqual(BaglantiRenkleri.zemin.resolvedColor(with: acik), UIColor(onaltilik: 0xF4F5F7))
+        XCTAssertEqual(BaglantiRenkleri.zemin.resolvedColor(with: koyu), UIColor(onaltilik: 0x111216))
+        XCTAssertEqual(BaglantiRenkleri.dugme.resolvedColor(with: acik), UIColor(onaltilik: 0x4F46E5))
+        XCTAssertEqual(BaglantiRenkleri.dugme.resolvedColor(with: koyu), UIColor(onaltilik: 0x918AFF))
+    }
+
+    func testEkranKurulur() {
+        let ekran = HataEkrani {}
+        ekran.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        ekran.layoutIfNeeded()
+        XCTAssertEqual(ekran.accessibilityIdentifier, "hataEkrani")
+        XCTAssertFalse(ekran.denemede)
+        ekran.deneniyor(true)
+        XCTAssertTrue(ekran.denemede)
+        XCTAssertNotNil(UIImage(named: "LogoSimge"))
     }
 }

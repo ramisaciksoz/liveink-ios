@@ -43,6 +43,15 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - 27 Ara: GitHub Actions işleri başlamıyor: "The job was not started because recent account payments have failed or your spending limit needs to be increased". Yeni derleme, TestFlight ve mağaza değişikliği bu çözülünce yapılabilir (Ramis'e söylendi).
 - 26 Ara: ANA CHAT'e istek 5 (`ANA-CHATten-istekler-iOS-5.md`): eski ad liveink.duckdns.org yeni ada yönlendirilsin (yol korunarak); 3. listedeki "eski ad haftalarca yönlendirmesiz kalsın" isteği geri çekildi. Yapılınca kontrol: mağaza bağlantıları ve uygulama.
 
+## Sayfa hiç açılamazsa: "Bağlantı bekleniyor" (ANA CHAT, TEMEL GÜVENCE 2, 27 Ara)
+- Ana sayfa yüklenemezse (internet yok, sunucu kapalı / yeniden başlıyor, DNS / TLS hatası, 20 sn zaman aşımı) beyaz ekran yerine yerel ekran: logo, kart, kesik Wi-Fi simgesi, "Bağlantı bekleniyor" / "Waiting for connection", "Yeniden dene" düğmesi (denerken "Yeniden deneniyor…"). Renkler web'deki ders dışı ekranlarla aynı, açık / koyu temaya uyar; metin cihaz diline göre TR / EN. Kod: `HataEkrani.swift`, kurallar `BaglantiBekleme.swift`.
+- Kendiliğinden yeniden dener: 1 → 3 → 7 → 15 sn, sonra 15 sn'de bir. Ağ geri gelince (`NWPathMonitor`) ve uygulama öne gelince beklemeden dener. Sayfa gelince ekran kalkar.
+- Sayılmayan hatalar: −999 (yeni yükleme eskisini kesti), WebKit 102 (liveink:// dönüşü, indirme), 204.
+- Android'deki gibi ana sayfada 5xx (sunucu yeniden başlarken 502 / 503) da bu ekranı açar; iOS'ta da bu durumda beyaz ya da boş sayfa kalıyordu.
+- İçerik süreci ölürse son adres yeniden yüklenir; arada açılış ekranı görünür (beyaz değil).
+- Yüklenmiş sayfa internet gidince yeniden YÜKLENMEZ (TEMEL GÜVENCE 1); ağ izleyici yalnız bu ekran açıkken iş yapar.
+- Sürüm 1.0.1 (1.0 App Store'da kapandı).
+
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
 Kodu hazır, henüz denenmemiş işler. Şimdi deneme istenmez; gerçek derste denenip düzeltilir.
 - Aramada iki yönde ses, iki gerçek cihazla (ör. iPhone + bilgisayarda Chrome). 25 Ara'da iPhone'un sesi Claude tarayıcısına gelmedi (yukarıda).
@@ -50,6 +59,9 @@ Kodu hazır, henüz denenmemiş işler. Şimdi deneme istenmez; gerçek derste d
 - Birlikte çal (müzik defteri).
 - E-posta + şifreyle giriş (1.0 (3.1), yeni adla).
 - Apple Pencil hissi (iPad'de; çizgi gecikmesi, Safari ile kıyas).
+- Bağlantı ekranı (27 Ara): uçak kipi aç → uygulamayı aç → yerel ekran çıkar → uçak kipini kapat → sayfa kendiliğinden açılır.
+- Bağlantı ekranı: ders açıkken Wi-Fi'ı kapat-aç → sayfa yeniden YÜKLENMEZ, yazılar durur.
+- Bağlantı ekranı: deneme sunucusu kısayolu (`https://liveinkapp.com:4443`) Ramis "Deneme Restart"a basarken açılırsa → kısa süre yerel ekran, sonra kendiliğinden açılır. (Deneme kısayolu yalnız TestFlight'taki deneme derlemesinde var.)
 - **Yeni alan adı (24 Ara, ANA CHAT S282, geçiş sırasının 2. adımı):** uygulamanın ana adresi `https://liveinkapp.com` (deneme `:4443`); App-Bound Domains: liveinkapp.com, www.liveinkapp.com ve eski ad liveink.duckdns.org (uygulamanın içinde açılmaya devam eder). Bizim adlar listesi tek yerden (Info.plist ← project.yml); mikrofon/kamera izni, köprü ve Google/Apple devri üç adda da çalışır, devir hangi addan başladıysa o adla biter. iOS'ta mağazada kullanıcı yok, çerez taşıma isteği gerekmedi. Sunucu kontrolü iki adı ve Google'ın dönüş adresini (redirect_uri_mismatch) denetler.
   - Denetim 24 Ara: sunucu kontrolü dört adreste (yeni/eski × canlı/deneme) tamam; Google'ın cevabı dört adda da tamam (Ramis Google Cloud'a yeni dönüş adreslerini eklemiş); www → liveinkapp.com yönleniyor. Bulut derleme (Xcode 27.1): 20 test geçti, uyarı yok; simülatörde liveinkapp.com ve :4443 açıldı, köprü ve servis çalışanı çalışıyor; eski ad (liveink.duckdns.org/gizlilik) uygulamanın içinde açıldı, köprü orada da var.
   - **TestFlight 1.0 (3.1)** yüklendi (24 Ara ~17:36 TSİ, Xcode 27.1 / iOS 27 SDK, yeni alan adı). Güncellemeden sonra yeni adda bir kez yeniden giriş gerekir (çerez ada bağlı).

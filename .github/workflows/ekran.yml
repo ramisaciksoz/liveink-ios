@@ -1,4 +1,4 @@
-name: Mağaza ekran görüntüleri
+name: Ekran görüntüleri
 
 on:
   workflow_dispatch:
@@ -7,6 +7,14 @@ on:
         description: "Ekran görüntüsü defterinin kodu"
         required: true
         default: "3ZYAMQ"
+      tur:
+        description: "magaza: mağaza görüntüleri · baglanti: bağlantı ekranı (sayfa açılamazsa)"
+        required: true
+        default: "magaza"
+        type: choice
+        options:
+          - magaza
+          - baglanti
 
 permissions:
   contents: write
@@ -33,11 +41,13 @@ jobs:
       - name: Ekran görüntüleri
         env:
           DEFTER: ${{ inputs.defter }}
-        run: bash araclar/ekran-goruntusu.sh
+          TUR: ${{ inputs.tur }}
+        run: |
+          if [ "$TUR" = baglanti ]; then bash araclar/baglanti-ekrani.sh; else bash araclar/ekran-goruntusu.sh; fi
 
       - name: Sonuçları ci-sonuc dalına yaz
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ON_EK: ekran
+          ON_EK: ${{ inputs.tur == 'baglanti' && 'baglanti' || 'ekran' }}
         run: bash araclar/ci-sonuc-gonder.sh

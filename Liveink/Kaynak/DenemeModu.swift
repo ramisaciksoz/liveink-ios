@@ -12,6 +12,7 @@ final class DenemeModu {
     private var tiklandi = false
     private var iframeYuklendi = false
     private var olaylar: [[String: String]] = []
+    private let baslangic = Date()
     private var altCerceveler: [[String: Any]] = []
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "deneme")
 
@@ -36,7 +37,8 @@ final class DenemeModu {
 
     func kaydet(olay: String, deger: String) {
         gunluk.info("\(olay, privacy: .public): \(deger, privacy: .public)")
-        olaylar.append(["olay": olay, "deger": deger])
+        olaylar.append(["olay": olay, "deger": deger, "zaman": String(format: "%.1f", Date().timeIntervalSince(baslangic))])
+        if tur == "baglanti" { yaz(["tur": tur, "olaylar": olaylar]) }  // bağlantı ekranı denemesi: sayfa hiç yüklenmez, her olayda yazılır
     }
 
     func altCerceveIstegi(_ url: URL) {
