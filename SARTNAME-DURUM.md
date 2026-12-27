@@ -56,6 +56,7 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 ## Uygulama çıktıktan sonraki işler (Ramis onayı 27 Ara; ANA CHAT'e: `ANA-CHATten-istekler-iOS-6.md`)
 - **Arka planda ders sesi (S235):** Info.plist › `UIBackgroundModes` ← `audio` (WebKit sayfa gizlenince mikrofonu kesmez). `LiveInkUygulama.arkaSes(ac)` → `{ ok: true, arkaPlan: true }`. Ses oturumuna şimdilik uygulama dokunmuyor (WebKit kuruyor); önce cihazda ölçüm, sonucu ANA CHAT iletecek. Mağazaya gönderirken inceleme notuna arka plan sesinin sebebi (derste arama, metronom) yazılacak.
 - **Apple Pencil kısayolları:** `UIPencilInteraction` → sayfaya `liveink-kalem` olayı (`hareket` çift dokun / sıkıştır, `asama`, `tercih` = iPad ayarı, havadaysa `x`, `y`); iPad'de `LiveInkUygulama.kalemHareketleri = true`. Kod `KalemHareketleri.swift`. Web tarafını (Kısayollar › Kalem atamaları) ANA CHAT yapacak.
+- Bulutta (27 Ara, `calisma-0016-d8974a8`): derleme uyarısız, 29 test geçti; simülatörde köprü `arkaSes` → `{ ok: true, arkaPlan: true }`, `kalemHareketleri` var. **TestFlight 1.0.1 (6.1)** yüklendi (deneme derlemesi; Apple işledi, VALID) — arka planda ses ve Pencil iletimi bunda.
 - **Birlikte çal için yerel ses (S257):** ANA CHAT'e üç soru soruldu (tarayıcıdaki hızlı hat durumu, yaklaşım, sinyal / STUN) ve köprü önerisi verildi. Cevap gelince iOS ucu (AVAudioEngine + UDP) ve iOS ↔ Android tel protokolü yazılacak.
 
 ## Uygulama test olarak yayınlanınca ya da canlıya çıkınca deneyip düzeltilecek şeyler
