@@ -26,19 +26,22 @@ end
 
 # ML Kit'in hazır (ikili) çerçevelerinde arm64 SİMÜLATÖR dilimi yok (yalnız x86_64 simülatör + arm64 cihaz) ve podspec'leri
 # EXCLUDED_ARCHS[sdk=iphonesimulator*] = arm64 koyuyor → Apple çipli Mac'te (Actions dahil) simülatör derlemesi bozulur.
-# Çözüm: o ayar silinir; ML Kit çerçeveleri simülatörde BAĞLANMAZ. Swift: ElYazisi.swift'te #if !targetEnvironment(simulator);
-# simülatörde köprü { var: false } döner. Cihaz derlemesi (TestFlight / App Store) ML Kit'i tam bağlar.
+# Çözüm: o ayar silinir; ML Kit çerçeveleri ayrı bir değişkenden (LIVEINK_MLKIT_LDFLAGS) bağlanır, o da simülatörde BOŞ.
+# (Koşullu OTHER_LDFLAGS[sdk=…] = $(inherited) … olmaz: $(inherited) aynı düzeydeki koşulsuz değeri de getirir.)
+# Swift: ElYazisi.swift'te #if !targetEnvironment(simulator); simülatörde köprü { var: false }. Cihaz derlemesi ML Kit'i tam bağlar.
 post_integrate do |kurucu|
   mlkit = %w[MLKitCommon MLKitDigitalInkRecognition MLKitMDD]
   Dir.glob(File.join(kurucu.sandbox.root.to_s, 'Target Support Files', '**', '*.xcconfig')).each do |yol|
     eski = File.read(yol)
     yeni = eski.lines.reject { |s| s.start_with?('EXCLUDED_ARCHS[sdk=iphonesimulator*]') }.join
-    if File.basename(yol).start_with?('Pods-')  # uygulamanın (ve testlerin) xcconfig'i
-      yeni = yeni.sub(/^OTHER_LDFLAGS = (.*)$/) do
-        tum = Regexp.last_match(1)
-        sim = mlkit.reduce(tum) { |s, c| s.gsub(%( -framework "#{c}"), '') }
-        "OTHER_LDFLAGS = #{tum}\nOTHER_LDFLAGS[sdk=iphonesimulator*] = #{sim}"
-      end
+    yeni = yeni.sub(/^OTHER_LDFLAGS = (.*)$/) do
+      tum = Regexp.last_match(1)
+      var = mlkit.select { |c| tum.include?(%( -framework "#{c}")) }
+      next "OTHER_LDFLAGS = #{tum}" if var.empty?
+      temiz = var.reduce(tum) { |s, c| s.gsub(%( -framework "#{c}"), '') }
+      ["OTHER_LDFLAGS = #{temiz} $(LIVEINK_MLKIT_LDFLAGS)",
+       "LIVEINK_MLKIT_LDFLAGS = #{var.map { |c| %(-framework "#{c}") }.join(' ')}",
+       'LIVEINK_MLKIT_LDFLAGS[sdk=iphonesimulator*] ='].join("\n")
     end
     File.write(yol, yeni) if yeni != eski
   end

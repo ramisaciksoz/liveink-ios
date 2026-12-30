@@ -22,10 +22,11 @@ derle() {  # $1 klasör  $2 etiket → $SONUC/mlkit-cihaz-<etiket>.txt
 olc() {  # $1 etiket → JSON parçası
   local a="$GECICI/dd-$1/Build/Products/Release-iphoneos/Liveink.app"
   [ -d "$a" ] || { echo "\"$1\": null"; return; }
-  local z="$GECICI/$1.zip"
-  rm -f "$z"; ditto -c -k --keepParent "$a" "$z"
-  printf '"%s": {"app_kb": %s, "ikili_bayt": %s, "zip_bayt": %s, "xcprivacy": %s}' "$1" \
-    "$(du -sk "$a" | cut -f1)" "$(stat -f %z "$a/Liveink")" "$(stat -f %z "$z")" \
+  local z="$GECICI/$1.zip" k="$GECICI/kirpik-$1" kz="$GECICI/kirpik-$1.zip"
+  rm -rf "$z" "$k" "$kz"; ditto -c -k --keepParent "$a" "$z"
+  ditto "$a" "$k/Liveink.app" && xcrun strip -rSTx "$k/Liveink.app/Liveink" 2>/dev/null; ditto -c -k --keepParent "$k/Liveink.app" "$kz"  # arşivdeki gibi semboller atılmış
+  printf '"%s": {"app_kb": %s, "ikili_bayt": %s, "zip_bayt": %s, "kirpik_ikili_bayt": %s, "kirpik_zip_bayt": %s, "xcprivacy": %s}' "$1" \
+    "$(du -sk "$a" | cut -f1)" "$(stat -f %z "$a/Liveink")" "$(stat -f %z "$z")" "$(stat -f %z "$k/Liveink.app/Liveink")" "$(stat -f %z "$kz")" \
     "$(cd "$a" && find . -name '*.xcprivacy' | sed 's/^\.\///' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')"
 }
 
