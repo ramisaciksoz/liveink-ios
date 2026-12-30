@@ -154,6 +154,8 @@ final class DenemeModu {
     try { r.kopruDene = (K && K._dene) ? await K._dene('merhaba') : 'yok'; } catch (e) { r.kopruDene = 'HATA: ' + e; }
     try { r.arkaSes = K ? await K.arkaSes(true) : 'yok'; } catch (e) { r.arkaSes = 'HATA: ' + e; }
     try { r.indir = K ? await K.indir('deneme.txt', 'text/plain', btoa('Liveink deneme')) : 'yok'; } catch (e) { r.indir = 'HATA: ' + e; }
+    try { r.elYazisiModel = (K && K.elYazisiModel) ? await K.elYazisiModel({ dil: 'tr-TR', indir: false }) : 'yok'; } catch (e) { r.elYazisiModel = 'HATA: ' + e; }
+    try { r.elYazisiTani = (K && K.elYazisiTani) ? await K.elYazisiTani({ dil: 'tr-TR', vuruslar: [[[0, 0], [500, 500], [1000, 0]]], alan: { w: 1000, h: 500 }, onceki: '' }) : 'yok'; } catch (e) { r.elYazisiTani = 'HATA: ' + e; }
     r.swApi = 'serviceWorker' in navigator;
     if (r.swApi) {
       try {

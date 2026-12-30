@@ -8,6 +8,7 @@ SONUC="${SONUC:-$KOK/sonuc}"
 GECICI="${RUNNER_TEMP:-$(mktemp -d)}"
 mkdir -p "$SONUC"
 cd "$KOK"
+PROJE=(-project Liveink.xcodeproj); [ -d Liveink.xcworkspace ] && PROJE=(-workspace Liveink.xcworkspace)  # SORU123: CocoaPods (ML Kit) varsa workspace
 
 KIMLIK="$(sed -n 's/^ *LIVEINK_KIMLIK: *\([^ #]*\).*/\1/p' project.yml | head -1)"
 DERLEME_NO="${DERLEME_NO:-1}"
@@ -26,7 +27,7 @@ DURUM_YUKLEME="atlandı"
   xcodebuild -version
 } > "$SONUC/ortam.txt" 2>&1
 
-xcodebuild -project Liveink.xcodeproj -scheme Liveink -configuration Release \
+xcodebuild "${PROJE[@]}" -scheme Liveink -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$ARSIV" archive \
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO \
   PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM="${APPLE_TEAM_ID:-}" \

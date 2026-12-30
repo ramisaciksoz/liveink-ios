@@ -37,6 +37,7 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+          bash araclar/pod-kur.sh  # SORU123: Google ML Kit (CocoaPods)
 
       - name: Ekran görüntüleri
         env:

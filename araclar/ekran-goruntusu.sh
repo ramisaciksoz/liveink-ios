@@ -11,13 +11,14 @@ DEFTER="${DEFTER:-3ZYAMQ}"
 BEKLE="${BEKLE:-24}"
 mkdir -p "$SONUC"
 cd "$KOK"
+PROJE=(-project Liveink.xcodeproj); [ -d Liveink.xcworkspace ] && PROJE=(-workspace Liveink.xcworkspace)  # SORU123: CocoaPods (ML Kit) varsa workspace
 
 {
   xcodebuild -version
   sw_vers
 } > "$SONUC/ortam.txt" 2>&1
 
-xcodebuild build -project Liveink.xcodeproj -scheme Liveink -configuration Debug \
+xcodebuild build "${PROJE[@]}" -scheme Liveink -configuration Debug \
   -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
   > "$SONUC/derleme.txt" 2>&1 || { echo "derleme olmadı" | tee "$SONUC/HATA.txt"; tail -n 40 "$SONUC/derleme.txt"; exit 1; }
 UYGULAMA="build/Build/Products/Debug-iphonesimulator/Liveink.app"

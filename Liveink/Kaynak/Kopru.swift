@@ -32,7 +32,13 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             arkaSes: function (ac) { return gonder('arkaSes', { ac: !!ac }); },
             indir: function (ad, mime, base64) { return gonder('indir', { ad: String(ad == null ? 'dosya' : ad), mime: String(mime || 'application/octet-stream'), base64: String(base64 || '') }); },
             disAc: function (url) { return gonder('disAc', { url: String(url || '') }); },
-            yerelSes: yerelSes
+            yerelSes: yerelSes,
+            elYazisiModel: function (o) { o = o || {}; return gonder('elYazisiModel', { dil: String(o.dil || ''), indir: !!o.indir }); },
+            elYazisiTani: function (o) {
+              o = o || {};
+              var a = (o.alan && typeof o.alan === 'object') ? { w: +o.alan.w || 0, h: +o.alan.h || 0 } : {};
+              return gonder('elYazisiTani', { dil: String(o.dil || ''), vuruslar: Array.isArray(o.vuruslar) ? o.vuruslar : [], alan: a, onceki: String(o.onceki || '') });
+            }
           };
           \(dene)
           Object.freeze(K);
@@ -61,6 +67,16 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
         case "yerelSes":
             guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
             sahip.yerelSes.islem(govde) { replyHandler($0, nil) }
+        case "elYazisiModel":  // SORU123 (Hat U-MK): cihazda el yazısı okuma — Google ML Kit (ElYazisi.swift; sözleşme CEVAP-SORU122 §8)
+            guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
+            sahip.elYazisi.model(dil: govde["dil"] as? String ?? "", indir: govde["indir"] as? Bool ?? false) { var_ in
+                replyHandler(["var": var_], nil)
+            }
+        case "elYazisiTani":
+            guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
+            sahip.elYazisi.tani(govde) { sonuc, hata in
+                if let sonuc = sonuc { replyHandler(sonuc, nil) } else { replyHandler(nil, hata ?? "okunamadı") }
+            }
         case "_dene" where denemeModu:
             replyHandler(["ok": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:
