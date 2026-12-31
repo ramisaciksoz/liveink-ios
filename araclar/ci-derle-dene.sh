@@ -18,7 +18,7 @@ for rt, cs in v.get("devices", {}).items():
     k = tuple(int(x or 0) for x in m.groups())
     ip = [c for c in cs if c.get("isAvailable") and c.get("name", "").startswith("iPhone")]
     if ip: en[k] = (rt, ip[0])
-for k in sorted(en, reverse=True)[:4]:
+for k in sorted(en, reverse=True)[:1]:
     rt, c = en[k]; print(c["udid"] + "|" + c["name"] + "|" + rt)
 ' > "$SONUC/cihazlar.txt"
 cat "$SONUC/cihazlar.txt"
@@ -31,11 +31,11 @@ while IFS='|' read -r U AD RT; do
   [ -n "$U" ] || continue
   K="$(echo "$RT" | sed 's/.*SimRuntime\.//')"
   xcodebuild test-without-building "${PROJE[@]}" -scheme Liveink -destination "platform=iOS Simulator,id=$U" \
-    -only-testing:LiveinkTestleri/MagazaTestleri -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/magaza-$K.txt" 2>&1
+    -only-testing:LiveinkTestleri/KontrolTestleri -only-testing:LiveinkTestleri/MagazaTestleri -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/magaza-$K.txt" 2>&1
   S=$?
   Y="$(grep -E "Executed [0-9]+ tests" "$SONUC/magaza-$K.txt" | tail -1 | sed 's/^[[:space:]]*//')"
   echo "$K ($AD): çıkış=$S · $Y" | tee -a "$SONUC/OZET.txt"
-  grep -E "Test Case .*failed|SKTestSession\]" "$SONUC/magaza-$K.txt" | sort | uniq -c | head -20 >> "$SONUC/OZET.txt"
+  grep -E "Test Case .*(failed|passed)|SKTestSession\]|KONTROL:" "$SONUC/magaza-$K.txt" | sort | uniq -c | head -30 >> "$SONUC/OZET.txt"
 done < "$SONUC/cihazlar.txt"
 cat "$SONUC/OZET.txt"
 exit 0
