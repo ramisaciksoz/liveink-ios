@@ -30,6 +30,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         pencere.makeKeyAndVisible()
         window = pencere
         ana = denetleyici
+        denetleyici.disaridanBagla()  // SORU127 (Hat UE): "LiveInk ile aç" — PDF hazır olunca sayfaya 'liveink-dosya'
+        DisaridanDosya.ortak.al(connectionOptions.urlContexts.map(\.url))  // uygulama "Liveink'e kopyala" ile açıldıysa
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {  // SORU127: uygulama açıkken gelen PDF
+        DisaridanDosya.ortak.al(URLContexts.map(\.url))
     }
 
     func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {

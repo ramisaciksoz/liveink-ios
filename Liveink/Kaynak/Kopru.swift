@@ -39,6 +39,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             magaza: magaza,
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
+            dosyaBekleyen: function () { return gonder('dosyaBekleyen'); },
+            dosyaParca: function (k, b, n) { return gonder('dosyaParca', { kimlik: String(k || ''), bas: Number(b) || 0, boy: Number(n) || 0 }); },
+            dosyaBitti: function (k) { return gonder('dosyaBitti', { kimlik: String(k || '') }); },
             arkaSes: function (ac) { return gonder('arkaSes', { ac: !!ac }); },
             indir: function (ad, mime, base64) { return gonder('indir', { ad: String(ad == null ? 'dosya' : ad), mime: String(mime || 'application/octet-stream'), base64: String(base64 || '') }); },
             disAc: function (url) { return gonder('disAc', { url: String(url || '') }); },
@@ -73,6 +76,15 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
         switch yontem {
         case "magaza":  // SORU125 (Hat MG): App Store'dan abonelik — Magaza.swift
             Magaza.paylasilan.islem(govde, sahne: sahip?.view.window?.windowScene) { replyHandler($0, $1) }
+        case "dosyaBekleyen":  // SORU127 (Hat UE): "LiveInk ile aç" — dışarıdan gelen PDF (DisaridanDosya.swift; sözleşme Android'le aynı)
+            replyHandler(DisaridanDosya.ortak.bekleyen(), nil)
+        case "dosyaParca":
+            let bas = (govde["bas"] as? NSNumber)?.int64Value ?? 0, boy = (govde["boy"] as? NSNumber)?.intValue ?? 0
+            DisaridanDosya.ortak.parca(kimlik: govde["kimlik"] as? String ?? "", bas: bas, boy: boy) { s in
+                if let s = s { replyHandler(s, nil) } else { replyHandler(nil, "dosya yok") }
+            }
+        case "dosyaBitti":
+            replyHandler(DisaridanDosya.ortak.bitti(kimlik: govde["kimlik"] as? String ?? ""), nil)
         case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
             sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
             replyHandler(["ok": true, "arkaPlan": true], nil)

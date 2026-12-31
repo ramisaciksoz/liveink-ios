@@ -41,6 +41,23 @@ Karşı taraf: Mac'teki Claude tarayıcısı, girişsiz misafir "Bilgisayar", ko
 - 27 Ara: GitHub Actions işleri başlamıyor: "The job was not started because recent account payments have failed or your spending limit needs to be increased". Yeni derleme, TestFlight ve mağaza değişikliği bu çözülünce yapılabilir (Ramis'e söylendi).
 - 26 Ara: ANA CHAT'e istek 5 (`ANA-CHATten-istekler-iOS-5.md`): eski ad liveink.duckdns.org yeni ada yönlendirilsin (yol korunarak); 3. listedeki "eski ad haftalarca yönlendirmesiz kalsın" isteği geri çekildi. Yapılınca kontrol: mağaza bağlantıları ve uygulama.
 
+## SORU127 — "LiveInk ile aç" (Hat UE, 31 Ara 2026; ANA CHAT'e yama olarak — Ramis 31 Ara: GitHub'da dal ve Mac'te derleme YOK)
+- Dosyalar / WhatsApp / Mail'de PDF → Paylaş → "Liveink" (ya da "Liveink'e kopyala"). Info.plist › `CFBundleDocumentTypes` (com.adobe.pdf,
+  `LSHandlerRank` Alternate, rol Viewer) + `LSSupportsOpeningDocumentsInPlace` = NO → iOS dosyayı `Documents/Inbox`'a kopyalar, sahneye verir
+  (`SceneDelegate` › `willConnectTo` · YENİ `scene(_:openURLContexts:)`). Kod: `DisaridanDosya.swift` (UIKit / WebKit'siz çekirdek; 8 birim testi
+  `LiveinkTestleri/DisaridanDosyaTestleri.swift`) + `DisaridanDosyaSayfa.swift` (sayfaya olay) + `Kopru.swift`'te üç dal ve betikte üç yöntem.
+- Çekirdek: Inbox'takini Application Support/disaridan'a TAŞIR (başka yerden gelen adresi güvenlik kapsamıyla kopyalar), listesini diske yazar
+  (`bekleyen.json` — uygulama kapansa da kaybolmaz), 24 saat bekletir; sayfa alınca (`dosyaBitti`) siler. 500 MiB'tan büyük → `hata: 'boyut'`;
+  okunamayan → `'okunamadi'`; aynı dosya (SHA-256) zaten bekliyorsa ikinci kopya yok.
+- Köprü (Android'le AYNI; web `public/js/disaridan-dosya.js`): `dosyaBekleyen()` → `[{ kimlik, ad, boy, tur, zaman, parca: true } | { …, hata }]` ·
+  `dosyaParca(kimlik, bas, boy)` → base64 (≤ 4 MiB) · `dosyaBitti(kimlik)` · olay `window` › `liveink-dosya`. iOS'ta ADRES YOK: WKWebView özel
+  şemayı güvensiz sayar, https sayfadan `fetch('ozelsema://…')` karışık içerik diye engellenir (WKURLSchemeHandler yolu bu yüzden seçilmedi);
+  baytlar köprüden parça parça. Kural aynen: yalnız kendi alan adımızın ana çerçevesi.
+- Denetim (31 Ara, kapta): çekirdek Linux'ta Swift 6.4.4 ile uyarısız derlendi, 8 test geçti (CryptoKit.SHA256 ve URL güvenlik kapsamı taslakla).
+  Mac'te derlenmedi (Ramis: şimdilik Actions yok) → ilk Actions koşusu birleşince.
+- Yayınlanınca denenecekler (TestFlight): WhatsApp'ta PDF → Paylaş → Liveink → "Bu PDF nereye?" · Dosyalar → Paylaş → Liveink · uygulama
+  kapalıyken / açıkken / girişsizken · iki PDF birden · 100 MB+ PDF · aynı PDF iki kez (tek soru) · paylaşımdan sonra uygulamayı kapatıp aç.
+
 ## Sayfa hiç açılamazsa: "Bağlantı bekleniyor" (ANA CHAT, TEMEL GÜVENCE 2, 27 Ara)
 - Ana sayfa yüklenemezse (internet yok, sunucu kapalı / yeniden başlıyor, DNS / TLS hatası, 20 sn zaman aşımı) beyaz ekran yerine yerel ekran: logo, kart, kesik Wi-Fi simgesi, "Bağlantı bekleniyor" / "Waiting for connection", "Yeniden dene" düğmesi (denerken "Yeniden deneniyor…"). Renkler web'deki ders dışı ekranlarla aynı, açık / koyu temaya uyar; metin cihaz diline göre TR / EN. Kod: `HataEkrani.swift`, kurallar `BaglantiBekleme.swift`.
 - Kendiliğinden yeniden dener: 1 → 3 → 7 → 15 sn, sonra 15 sn'de bir. Ağ geri gelince (`NWPathMonitor`) ve uygulama öne gelince beklemeden dener. Sayfa gelince ekran kalkar.
