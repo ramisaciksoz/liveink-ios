@@ -56,6 +56,38 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
           \(dene)
           Object.freeze(K);
           Object.defineProperty(window, 'LiveInkUygulama', { value: K, writable: false, configurable: false, enumerable: true });
+          // B113 (g644 — Ramis 1 Oca 2027): ders açıkken ekran kararmasın. WKWebView'in Screen Wake Lock'u iPhone'da kilidi TUTMUYOR (g620:
+          // __ekranAcik() → destek true, acik false) → navigator.wakeLock burada yerele bağlanır (UIApplication.isIdleTimerDisabled); web'in
+          // ekran-acik.js'i DEĞİŞMEZ. Tarayıcı gibi: sayfa gizlenince (başka uygulama / kilit) ya da sayfadan çıkınca kilitler bırakılır; görünür
+          // olunca ekran-acik.js yeniden ister.
+          try {
+            var kilitler = [];
+            var bildir = function () { var p = gonder('ekranAcik', { ac: kilitler.length > 0 }); if (p && p.catch) p.catch(function () {}); };
+            var birak = function () { kilitler.slice().forEach(function (s) { s.release(); }); };
+            var yeniKilit = function () {
+              var s = new EventTarget(), bitti = false;
+              Object.defineProperty(s, 'type', { value: 'screen', enumerable: true });
+              Object.defineProperty(s, 'released', { get: function () { return bitti; }, enumerable: true });
+              s.onrelease = null;
+              s.release = function () {
+                if (bitti) return Promise.resolve();
+                bitti = true; kilitler = kilitler.filter(function (x) { return x !== s; }); bildir();
+                var e = new Event('release'); s.dispatchEvent(e);
+                if (typeof s.onrelease === 'function') { try { s.onrelease(e); } catch (h) {} }
+                return Promise.resolve();
+              };
+              return s;
+            };
+            var wakeLock = Object.freeze({
+              request: function (tur) {
+                if (tur !== undefined && tur !== 'screen') return Promise.reject(new TypeError('wakeLock: yalnız screen'));
+                var s = yeniKilit(); kilitler.push(s); bildir(); return Promise.resolve(s);
+              }
+            });
+            Object.defineProperty(navigator, 'wakeLock', { value: wakeLock, configurable: true, enumerable: true });
+            document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') birak(); });
+            window.addEventListener('pagehide', birak);
+          } catch (h) {}
           var yol = location.pathname;  // SORU125: panel / tahta yüklenince bekleyen mağaza işlemleri sunucuya (magaza.js'in açılışı)
           if (yol === '/panel' || yol === '/tahta' || yol === '/panel.html' || yol === '/tahta.html') window.addEventListener('load', function () {
             setTimeout(function () { var s = document.createElement('script'); s.type = 'module'; s.src = '/js/magaza.js'; document.head.appendChild(s); }, 1200);
@@ -85,6 +117,11 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             }
         case "dosyaBitti":
             replyHandler(DisaridanDosya.ortak.bitti(kimlik: govde["kimlik"] as? String ?? ""), nil)
+        case "ekranAcik":  // B113 (g644 — Ramis 1 Oca 2027 'Evet, ekle'): betikteki navigator.wakeLock'tan; true → ders açıkken ekran kararmaz
+            let ac = govde["ac"] as? Bool ?? false
+            UIApplication.shared.isIdleTimerDisabled = ac
+            sahip?.denemeModu?.kaydet(olay: "ekranAcik", deger: ac ? "1" : "0")
+            replyHandler(["ok": true, "acik": ac], nil)
         case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
             sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
             replyHandler(["ok": true, "arkaPlan": true], nil)

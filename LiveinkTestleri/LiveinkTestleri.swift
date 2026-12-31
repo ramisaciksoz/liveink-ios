@@ -1,4 +1,5 @@
 import UIKit
+import WebKit
 import XCTest
 @testable import Liveink
 
@@ -123,6 +124,37 @@ final class YardimciTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("kalemHareketleri: false"))
         XCTAssertTrue(Kopru.betik(denemeModu: false, kalemHareketleri: true).contains("kalemHareketleri: true"))
         XCTAssertTrue(betik.contains("arkaSes: function"))
+        XCTAssertTrue(betik.contains("gonder('ekranAcik'"))  // B113 (g644)
+        XCTAssertTrue(betik.contains("Object.defineProperty(navigator, 'wakeLock'"))
+    }
+}
+
+// B113 (g644): betikteki navigator.wakeLock → "ekranAcik" iletisi → UIApplication.isIdleTimerDisabled (gerçek WKWebView, ekran dışı)
+@MainActor
+final class EkranAcikTestleri: XCTestCase {
+    func testWakeLockYereleGider() async throws {
+        let kopru = Kopru()
+        let ayar = WKWebViewConfiguration()
+        ayar.userContentController.addScriptMessageHandler(kopru, contentWorld: .page, name: Kopru.ad)
+        ayar.userContentController.addUserScript(WKUserScript(source: Kopru.betik(denemeModu: false), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        let web = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), configuration: ayar)
+        UIApplication.shared.isIdleTimerDisabled = false
+        web.loadHTMLString("<!doctype html><title>t</title><p>t</p>", baseURL: URL(string: "https://\(A)/ekran-acik-testi"))
+        try await bekle("sayfa") { !web.isLoading }
+        let tur = try await web.callAsyncJavaScript("const s = await navigator.wakeLock.request('screen'); window.__s = s; return s.type", contentWorld: .page) as? String
+        XCTAssertEqual(tur, "screen")
+        try await bekle("açık") { UIApplication.shared.isIdleTimerDisabled }
+        let birakti = try await web.callAsyncJavaScript("await window.__s.release(); return window.__s.released", contentWorld: .page) as? Bool
+        XCTAssertEqual(birakti, true)
+        try await bekle("kapalı") { !UIApplication.shared.isIdleTimerDisabled }
+    }
+
+    private func bekle(_ ne: String, _ kosul: () -> Bool) async throws {
+        for _ in 0..<100 {
+            if kosul() { return }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        XCTFail("beklenen gelmedi: \(ne)")
     }
 }
 

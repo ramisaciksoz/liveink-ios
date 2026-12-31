@@ -394,6 +394,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         hataEkraniniKaldir()
+        UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): yeni sayfa — ders sayfasıysa ekran-acik.js yeniden ister
         yerelSes.sayfaDegisti()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
     }
@@ -413,6 +414,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): sayfa gitti → ekran açık tutulmaz
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
         if hataEkrani == nil { yukleniyorGoster() }  // beyaz ekran yerine açılış ekranı
