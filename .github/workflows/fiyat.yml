@@ -1,0 +1,42 @@
+name: Fiyat basamakları (TRY — yalnız okur)
+
+# SORU125 (Hat MG): App Store'un Türkiye fiyat basamaklarını okur (abonelik fiyatlarını Ramis seçsin diye). Ubuntu — macOS dakikası harcamaz.
+# Yalnız `magaza` dalında bu iki dosya değişince ya da elle çalışır.
+on:
+  push:
+    branches: [magaza]
+    paths:
+      - "araclar/fiyat-basamaklari.py"
+      - ".github/workflows/fiyat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fiyat
+  cancel-in-progress: true
+
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python paketleri
+        run: pip install --quiet pyjwt cryptography requests
+
+      - name: Fiyat basamakları (App Store Connect API — okuma)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 araclar/fiyat-basamaklari.py
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: fiyat
+        run: bash araclar/ci-sonuc-gonder.sh

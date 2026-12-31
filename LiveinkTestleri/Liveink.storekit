@@ -1,0 +1,273 @@
+{
+  "identifier": "5C2D7A41",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6851193343",
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21000001",
+      "localizations": [],
+      "name": "Liveink",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "700.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6851100001",
+          "introductoryOffer": {
+            "internalID": "6851200001",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Hoca Pro — aylık",
+              "displayName": "Hoca Pro · aylık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Teacher Pro — monthly",
+              "displayName": "Teacher Pro · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.hocapro.aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Hoca Pro aylık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "7000.00",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6851100002",
+          "introductoryOffer": {
+            "internalID": "6851200002",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Hoca Pro — yıllık",
+              "displayName": "Hoca Pro · yıllık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Teacher Pro — yearly",
+              "displayName": "Teacher Pro · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.hocapro.yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Hoca Pro yıllık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "350.00",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6851100003",
+          "introductoryOffer": {
+            "internalID": "6851200003",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Hoca — aylık",
+              "displayName": "Hoca · aylık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Teacher — monthly",
+              "displayName": "Teacher · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.hoca.aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Hoca aylık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3500.00",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6851100004",
+          "introductoryOffer": {
+            "internalID": "6851200004",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Hoca — yıllık",
+              "displayName": "Hoca · yıllık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Teacher — yearly",
+              "displayName": "Teacher · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.hoca.yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Hoca yıllık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "125.00",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "6851100005",
+          "introductoryOffer": {
+            "internalID": "6851200005",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Öğrenci — aylık",
+              "displayName": "Öğrenci · aylık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Student — monthly",
+              "displayName": "Student · monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.ogrenci.aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Öğrenci aylık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1249.99",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "6851100006",
+          "introductoryOffer": {
+            "internalID": "6851200006",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Öğrenci — yıllık",
+              "displayName": "Öğrenci · yıllık",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Student — yearly",
+              "displayName": "Student · yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.ogrenci.yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Öğrenci yıllık",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "249.00",
+          "familyShareable": false,
+          "groupNumber": 4,
+          "internalID": "6851100007",
+          "introductoryOffer": {
+            "internalID": "6851200007",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Not defteri — 6 ay",
+              "displayName": "Not defteri · 6 ay",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Notebook — 6 months",
+              "displayName": "Notebook · 6 months",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.notdefteri.6ay",
+          "recurringSubscriptionPeriod": "P6M",
+          "referenceName": "Not defteri 6 ay",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "399.00",
+          "familyShareable": false,
+          "groupNumber": 4,
+          "internalID": "6851100008",
+          "introductoryOffer": {
+            "internalID": "6851200008",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Liveink Not defteri — 1 yıl",
+              "displayName": "Not defteri · 1 yıl",
+              "locale": "tr"
+            },
+            {
+              "description": "Liveink Notebook — 1 year",
+              "displayName": "Notebook · 1 year",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "liveink.notdefteri.1yil",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Not defteri 1 yıl",
+          "subscriptionGroupID": "21000001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

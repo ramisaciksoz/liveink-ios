@@ -1,0 +1,43 @@
+name: Mağaza dalı — derle ve dene (StoreKitTest)
+
+# SORU125 (Hat MG): macOS dakikası PARA tutar (bir koşu ≈ 1–1,5 $) — YALNIZ Ramis "evet" deyince koşturulur: bu dalda .github/magaza-kosu.txt
+# değişince (ya da elle). Kod gönderimleri koşu BAŞLATMAZ. Sonuç ci-sonuc dalına (magaza-dal-…).
+on:
+  push:
+    branches: [magaza]
+    paths:
+      - ".github/magaza-kosu.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: magaza-dal
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: xcode-27  # derle.yml ile aynı koşucu (iOS 27 SDK)
+    timeout-minutes: 40
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen
+        run: brew install xcodegen
+
+      - name: Proje dosyası
+        run: xcodegen generate
+
+      - name: Derle + birim testleri (StoreKitTest)
+        run: bash araclar/magaza-dene.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: magaza-dal
+        run: bash araclar/ci-sonuc-gonder.sh

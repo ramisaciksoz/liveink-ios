@@ -48,6 +48,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         GeciciDosya.eskileriSil()
         kopru.sahip = self
         yerelSes.olayGonder = { [weak self] d in self?.yerelSesOlayi(d) }
+        Magaza.paylasilan.olayGonder = { [weak self] d in self?.magazaOlayi(d) }  // SORU125
         kopru.denemeModu = denemeModu != nil
         indirici.sahip = self
         webView = webGorunumuKur()
@@ -132,6 +133,11 @@ final class AnaGorunumDenetleyici: UIViewController {
     private func yerelSesOlayi(_ d: [String: Any]) {
         denemeModu?.kaydet(olay: "yerelSes", deger: d["olay"] as? String ?? "")
         webView.callAsyncJavaScript("window.dispatchEvent(new CustomEvent('liveink-yerel-ses', { detail: d }));",
+                                    arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
+    }
+
+    private func magazaOlayi(_ d: [String: Any]) {  // SORU125: satın alma dışından gelen App Store işlemi → sayfa (magaza.js) sunucuya verir
+        webView.callAsyncJavaScript("window.dispatchEvent(new CustomEvent('liveink-magaza', { detail: d }));",
                                     arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
     }
 

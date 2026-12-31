@@ -25,8 +25,18 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             ayar: function (a) { a = a || {}; return gonder('yerelSes', { islem: 'ayar', mikrofon: a.mikrofon, dinleme: a.dinleme, izleme: a.izleme, kazanc: a.kazanc }); },
             kapat: function () { return gonder('yerelSes', { islem: 'kapat' }); }
           });
+          var magaza = Object.freeze({  // SORU125 (Hat MG): mağaza — sözleşme web'in public/js/magaza.js başında (Android'le AYNI adlar)
+            urunler: function (o) { return gonder('magaza', { islem: 'urunler', urunler: (o && Array.isArray(o.urunler)) ? o.urunler.map(String) : [] }); },
+            satinAl: function (o) { o = o || {}; return gonder('magaza', { islem: 'satinAl', urun: String(o.urun || ''), anahtar: String(o.anahtar || '') }); },
+            bitir: function (o) { return gonder('magaza', { islem: 'bitir', kimlik: String((o && o.kimlik) || '') }); },
+            bekleyenler: function () { return gonder('magaza', { islem: 'bekleyenler' }); },
+            mevcutlar: function () { return gonder('magaza', { islem: 'mevcutlar' }); },
+            geriYukle: function () { return gonder('magaza', { islem: 'geriYukle' }); },
+            yonet: function () { return gonder('magaza', { islem: 'yonet' }); }
+          });
           var K = {
             platform: 'ios',
+            magaza: magaza,
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
             arkaSes: function (ac) { return gonder('arkaSes', { ac: !!ac }); },
@@ -43,6 +53,10 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
           \(dene)
           Object.freeze(K);
           Object.defineProperty(window, 'LiveInkUygulama', { value: K, writable: false, configurable: false, enumerable: true });
+          var yol = location.pathname;  // SORU125: panel / tahta yüklenince bekleyen mağaza işlemleri sunucuya (magaza.js'in açılışı)
+          if (yol === '/panel' || yol === '/tahta' || yol === '/panel.html' || yol === '/tahta.html') window.addEventListener('load', function () {
+            setTimeout(function () { var s = document.createElement('script'); s.type = 'module'; s.src = '/js/magaza.js'; document.head.appendChild(s); }, 1200);
+          });
         })();
         """
     }
@@ -57,6 +71,8 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             return
         }
         switch yontem {
+        case "magaza":  // SORU125 (Hat MG): App Store'dan abonelik — Magaza.swift
+            Magaza.paylasilan.islem(govde, sahne: sahip?.view.window?.windowScene) { replyHandler($0, $1) }
         case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
             sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
             replyHandler(["ok": true, "arkaPlan": true], nil)
