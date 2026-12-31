@@ -1,0 +1,52 @@
+name: ML Kit (SORU123)
+
+# SORU123 (Hat U-MK): mlkit-kopru dalının kısa denetimi — CocoaPods (Google ML Kit) + birim testleri + simülatörde köprü (ML Kit'siz)
+# + cihaz derlemesi (ML Kit'li, imzasız) + boyut önce/sonra. Sonuçlar ci-sonuc dalında "mlkit-…" klasöründe. TestFlight'a YÜKLEMEZ.
+on:
+  push:
+    branches: [mlkit-kopru]
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlkit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mlkit:
+    runs-on: xcode-27
+    timeout-minutes: 50
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen ve proje dosyası
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: CocoaPods (Google ML Kit)
+        run: bash araclar/pod-kur.sh
+
+      - name: Birim testleri + simülatörde köprü (yalnız iPhone, tek ekran)
+        env:
+          IPHONE_DENEMELER: canli
+          IPAD_ATLA: "1"
+        run: bash araclar/ci-derle-dene.sh
+
+      - name: Cihaz derlemesi (ML Kit'li) + boyut önce / sonra
+        if: always()
+        run: bash araclar/mlkit-olc.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: mlkit
+        run: bash araclar/ci-sonuc-gonder.sh

@@ -11,6 +11,7 @@ PORTU="$(ayar LIVEINK_DENEME_PORTU)"
 BEKLE="${BEKLE:-20}"
 mkdir -p "$SONUC"
 cd "$KOK"
+PROJE=(-project Liveink.xcodeproj); [ -d Liveink.xcworkspace ] && PROJE=(-workspace Liveink.xcworkspace)  # SORU123: CocoaPods (ML Kit) varsa workspace
 
 DURUM_DERLEME=0
 DURUM_TEST=0
@@ -43,7 +44,7 @@ fi
 
 echo "== Birim testleri =="
 xcodebuild test \
-  -project Liveink.xcodeproj -scheme Liveink \
+  "${PROJE[@]}" -scheme Liveink \
   -destination "platform=iOS Simulator,id=$IPHONE" \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/birim-testleri.txt" 2>&1
 DURUM_TEST=$?
@@ -51,7 +52,7 @@ grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* TEST" "$SONUC/birim-te
 
 echo "== Derleme =="
 xcodebuild build \
-  -project Liveink.xcodeproj -scheme Liveink -configuration Debug \
+  "${PROJE[@]}" -scheme Liveink -configuration Debug \
   -destination "platform=iOS Simulator,id=$IPHONE" \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/derleme.txt" 2>&1
 DURUM_DERLEME=$?
@@ -114,7 +115,7 @@ IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli giris hesapsil:/hesap-sil gizlilik:/
 IPAD_DENEMELER="${IPAD_DENEMELER:-giris}"
 # shellcheck disable=SC2086
 dene "$IPHONE" iphone $IPHONE_DENEMELER
-if [ -n "$IPAD" ]; then
+if [ -n "$IPAD" ] && [ "${IPAD_ATLA:-0}" != 1 ]; then  # IPAD_ATLA=1: yalnız iPhone (SORU123 mlkit iş akışı, kısa)
   # shellcheck disable=SC2086
   dene "$IPAD" ipad $IPAD_DENEMELER
 fi

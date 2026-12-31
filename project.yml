@@ -38,7 +38,7 @@ targets:
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
-        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO  # SORU123: CocoaPods'un betik adımları ("[CP] Copy Pods Resources" — rsync) kum havuzunda çalışmıyor
         LIVEINK_INCELENEBILIR: "YES"
         LIVEINK_DENEME_KISAYOLU: "YES"  # simgeye uzun basınca "Deneme sunucusu" (mağaza derlemesinde NO)
         SWIFT_INCLUDE_PATHS: ["$(SRCROOT)/YerelSesC"]  # Swift'te import YerelSesC (module.modulemap)

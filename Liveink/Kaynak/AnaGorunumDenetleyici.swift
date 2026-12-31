@@ -9,6 +9,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private(set) var webView: WKWebView!
     private let kopru = Kopru()
     let yerelSes = YerelSesYoneticisi()  // S257: Birlikte çal için yerel ses
+    let elYazisi = ElYazisi()  // SORU123: internetsiz el yazısı okuma (Google ML Kit, cihazda)
     private let indirici = Indirici()
     private let googleGiris = GoogleGiris()
     private let appleGiris = AppleGiris()
