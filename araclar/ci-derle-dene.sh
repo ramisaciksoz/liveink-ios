@@ -46,9 +46,20 @@ echo "== Birim testleri =="
 xcodebuild test \
   "${PROJE[@]}" -scheme Liveink \
   -destination "platform=iOS Simulator,id=$IPHONE" \
+  -skip-testing:LiveinkTestleri/MagazaTestleri \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/birim-testleri.txt" 2>&1
 DURUM_TEST=$?
 grep -E "error:|Test Case .*(passed|failed)|Executed|\*\* TEST" "$SONUC/birim-testleri.txt" | tail -n 80
+# g643 (ana chat): MagazaTestleri (StoreKitTest) bu bulut Mac'inin iOS 27.0 / 27.1 / 27.2 simülatörlerinde ürün YÜKLEMİYOR (0 ürün — Liveink.storekit'in 4.0
+# ve 6.3 biçiminde de); derlemeyi durdurmasın diye AYRI ve "bilgi" olarak koşar (OZET'te magaza=…). Gerçek satın alma denemesi TestFlight sandbox'ta.
+echo "== Mağaza testleri (bilgi — derlemeyi durdurmaz) =="
+xcodebuild test-without-building \
+  "${PROJE[@]}" -scheme Liveink \
+  -destination "platform=iOS Simulator,id=$IPHONE" \
+  -only-testing:LiveinkTestleri/MagazaTestleri \
+  -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/magaza-testleri.txt" 2>&1
+DURUM_MAGAZA=$?
+grep -E "Test Case .*(passed|failed)|Executed" "$SONUC/magaza-testleri.txt" | tail -n 20
 
 echo "== Derleme =="
 xcodebuild build \
@@ -60,7 +71,7 @@ grep -E "error:|warning:|\*\* BUILD" "$SONUC/derleme.txt" | sort -u | tail -n 80
 
 UYGULAMA="build/Build/Products/Debug-iphonesimulator/Liveink.app"
 if [ "$DURUM_DERLEME" -ne 0 ] || [ ! -d "$UYGULAMA" ]; then
-  echo "derleme=$DURUM_DERLEME test=$DURUM_TEST" > "$SONUC/OZET.txt"
+  echo "derleme=$DURUM_DERLEME test=$DURUM_TEST magaza=${DURUM_MAGAZA:-?} (bilgi)" > "$SONUC/OZET.txt"
   exit 1
 fi
 
@@ -120,7 +131,7 @@ if [ -n "$IPAD" ] && [ "${IPAD_ATLA:-0}" != 1 ]; then  # IPAD_ATLA=1: yalnız iP
   dene "$IPAD" ipad $IPAD_DENEMELER
 fi
 
-echo "derleme=$DURUM_DERLEME test=$DURUM_TEST" > "$SONUC/OZET.txt"
+echo "derleme=$DURUM_DERLEME test=$DURUM_TEST magaza=${DURUM_MAGAZA:-?} (bilgi)" > "$SONUC/OZET.txt"
 ls -la "$SONUC"
 [ "$DURUM_TEST" -eq 0 ] || exit 1
 exit 0

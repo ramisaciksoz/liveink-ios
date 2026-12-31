@@ -6,6 +6,7 @@ KOK="$(cd "$(dirname "$0")/.." && pwd)"
 SONUC="${SONUC:-$KOK/sonuc}"
 mkdir -p "$SONUC"
 cd "$KOK"
+PROJE=(-project Liveink.xcodeproj); [ -d Liveink.xcworkspace ] && PROJE=(-workspace Liveink.xcworkspace)  # g643: CocoaPods (ML Kit — SORU123) varsa workspace
 { xcodebuild -version; sw_vers; } > "$SONUC/ortam.txt" 2>&1
 IPHONE_SATIR="$(xcrun simctl list devices available -j | python3 araclar/cihaz-sec.py iPhone)"
 IPHONE="${IPHONE_SATIR%%|*}"
@@ -15,7 +16,7 @@ if [ -z "$IPHONE" ]; then
   echo "iPhone simülatörü bulunamadı" | tee "$SONUC/HATA.txt"
   exit 1
 fi
-xcodebuild test -project Liveink.xcodeproj -scheme Liveink -destination "platform=iOS Simulator,id=$IPHONE" \
+xcodebuild test "${PROJE[@]}" -scheme Liveink -destination "platform=iOS Simulator,id=$IPHONE" \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO > "$SONUC/birim-testleri.txt" 2>&1
 DURUM=$?
 grep -E "error:|warning: .*(Magaza|Kopru)|Test Case .*(passed|failed)|Executed|\*\* TEST" "$SONUC/birim-testleri.txt" | tail -n 150 | tee "$SONUC/testler-ozet.txt"

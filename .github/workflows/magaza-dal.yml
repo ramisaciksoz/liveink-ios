@@ -32,6 +32,9 @@ jobs:
       - name: Proje dosyası
         run: xcodegen generate
 
+      - name: CocoaPods (Google ML Kit — SORU123; g643)
+        run: bash araclar/pod-kur.sh
+
       - name: Derle + birim testleri (StoreKitTest)
         run: bash araclar/magaza-dene.sh
 
