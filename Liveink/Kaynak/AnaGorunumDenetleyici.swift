@@ -10,6 +10,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private let kopru = Kopru()
     let yerelSes = YerelSesYoneticisi()  // S257: Birlikte çal için yerel ses
     let elYazisi = ElYazisi()  // SORU123: internetsiz el yazısı okuma (Google ML Kit, cihazda)
+    let ekranPaylas = EkranPaylas()  // SORU132 (Hat EP2): ekran paylaşma (iOS 27+ ScreenCaptureKit)
     private let indirici = Indirici()
     private let googleGiris = GoogleGiris()
     private let appleGiris = AppleGiris()
@@ -47,6 +48,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         super.viewDidLoad()
         GeciciDosya.eskileriSil()
         kopru.sahip = self
+        ekranPaylas.sahip = self  // SORU132
         yerelSes.olayGonder = { [weak self] d in self?.yerelSesOlayi(d) }
         Magaza.paylasilan.olayGonder = { [weak self] d in self?.magazaOlayi(d) }  // SORU125
         kopru.denemeModu = denemeModu != nil
@@ -396,6 +398,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         hataEkraniniKaldir()
         UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): yeni sayfa — ders sayfasıysa ekran-acik.js yeniden ister
         yerelSes.sayfaDegisti()
+        ekranPaylas.sayfaDegisti()  // SORU132: paylaşımın sayfası gitti → dur
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
     }
 
@@ -415,6 +418,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): sayfa gitti → ekran açık tutulmaz
+        ekranPaylas.sayfaDegisti()  // SORU132: sayfa gitti → ekran paylaşımı da biter
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
         if hataEkrani == nil { yukleniyorGoster() }  // beyaz ekran yerine açılış ekranı

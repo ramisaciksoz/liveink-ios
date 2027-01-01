@@ -6,7 +6,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
     weak var sahip: AnaGorunumDenetleyici?
     var denemeModu = false
 
-    static func betik(denemeModu: Bool, kalemHareketleri: Bool = false) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir
+    static func betik(denemeModu: Bool, kalemHareketleri: Bool = false, ekranVar: Bool = EkranPaylas.destekli) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir · ekranVar: SORU132 — iOS 27+ ekran paylaşma
         let dene = denemeModu ? "K._dene = function (x) { return gonder('_dene', { x: x }); };" : ""
         return """
         (function () {
@@ -34,8 +34,28 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             geriYukle: function () { return gonder('magaza', { islem: 'geriYukle' }); },
             yonet: function () { return gonder('magaza', { islem: 'yonet' }); }
           });
+          var ekranPaylas = Object.freeze({  // SORU132 (Hat EP2): ekran paylaşma — EkranPaylas.swift (iOS 27+ ScreenCaptureKit); sözleşme Android'le AYNI (web: ekran-kopru.js)
+            var: \(ekranVar ? "true" : "false"),
+            ses: false,
+            durum: function () { return gonder('ekranDurum'); },
+            baslat: function (o) { o = o || {}; return gonder('ekranBaslat', { kareHizi: Math.max(1, Math.min(15, Math.round(+o.kareHizi || 8))), enUzun: Math.max(0, Math.round(+o.enUzun || 0)) }); },
+            durdur: function () { return gonder('ekranDurdur'); }
+          });
+          if (ekranPaylas.var) {  // SORU132: yerel kabuk kareyi base64 verir (callAsyncJavaScript) → Uint8Array → 'liveink-ekran' (Android'in ikili iletisiyle aynı olay)
+            try { if (window.MediaDevices && MediaDevices.prototype.getDisplayMedia) delete MediaDevices.prototype.getDisplayMedia; } catch (h) {}  // WebKit'in kendi getDisplayMedia'sı (ileride gelirse) değil, bu yol — ekran-kopru.js köprüyü ancak o yokken kurar
+            var ekranCoz = function (b) {
+              if (typeof Uint8Array.fromBase64 === 'function') return Uint8Array.fromBase64(b);
+              var h = atob(b), n = h.length, a = new Uint8Array(n);
+              for (var i = 0; i < n; i++) a[i] = h.charCodeAt(i);
+              return a;
+            };
+            Object.defineProperty(window, '__liveinkEkranKare', { value: function (b, en, boy, sira, zaman) {
+              try { window.dispatchEvent(new CustomEvent('liveink-ekran', { detail: { olay: 'kare', veri: ekranCoz(String(b)), en: +en || 0, boy: +boy || 0, sira: +sira || 0, zaman: +zaman || 0 } })); return true; } catch (h) { return false; }
+            } });
+          }
           var K = {
             platform: 'ios',
+            ekranPaylas: ekranPaylas,
             magaza: magaza,
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
@@ -122,6 +142,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             UIApplication.shared.isIdleTimerDisabled = ac
             sahip?.denemeModu?.kaydet(olay: "ekranAcik", deger: ac ? "1" : "0")
             replyHandler(["ok": true, "acik": ac], nil)
+        case "ekranDurum", "ekranBaslat", "ekranDurdur":  // SORU132 (Hat EP2): ekran paylaşma — EkranPaylas.swift (iOS 27+ ScreenCaptureKit)
+            guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
+            sahip.ekranPaylas.koprudenIsle(yontem, govde) { replyHandler($0, $1) }
         case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
             sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
             replyHandler(["ok": true, "arkaPlan": true], nil)

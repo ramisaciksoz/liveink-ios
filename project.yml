@@ -42,6 +42,7 @@ targets:
         LIVEINK_INCELENEBILIR: "YES"
         LIVEINK_DENEME_KISAYOLU: "YES"  # simgeye uzun basınca "Deneme sunucusu" (mağaza derlemesinde NO)
         SWIFT_INCLUDE_PATHS: ["$(SRCROOT)/YerelSesC"]  # Swift'te import YerelSesC (module.modulemap)
+        "OTHER_LDFLAGS[sdk=iphoneos*]": ["$(inherited)", "-weak_framework", "ScreenCaptureKit"]  # SORU132: ekran paylaşma iOS 27+ — uygulama iOS 16.4'ten açılır → ZAYIF bağ (eski iOS'ta çerçeve yok; simülatör SDK'sında hiç yok)
     dependencies:
       - target: YerelSesC
   YerelSesC:  # Birlikte çal için yerel ses (S257): libopus 1.5.2 + taşınabilir C çekirdeği
