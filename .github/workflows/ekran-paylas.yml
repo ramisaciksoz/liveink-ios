@@ -1,0 +1,58 @@
+name: Ekran paylaşma (SORU132)
+
+# SORU132 (Hat EP2): ekran-paylas-ios dalının denetimi — birim testleri (simülatör; ScreenCaptureKit'siz kısımlar + gerçek WKWebView'de
+# base64 → 'liveink-ekran' olayı + tuval yolu) + simülatörde canlı site (iPhone) + ScreenCaptureKit'li CİHAZ derlemesi (imzasız) ve
+# zayıf bağ denetimi + SDK yüzeyi (bilgi). Sonuçlar ci-sonuc dalında "ekran-…" klasöründe. TestFlight'a YÜKLEMEZ (o ANA CHAT'in işi).
+on:
+  push:
+    branches: [ekran-paylas-ios]
+    paths-ignore:
+      - "**.md"
+      - ".github/workflows/ekran-sdk.yml"
+      - "araclar/ekran-sdk-yokla.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ekran-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ekran:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen ve proje dosyası
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: CocoaPods (Google ML Kit — SORU123)
+        run: bash araclar/pod-kur.sh
+
+      - name: SDK yüzeyi + tek dosya tür denetimi (bilgi)
+        run: bash araclar/ekran-sdk-yokla.sh
+
+      - name: Birim testleri + derleme + simülatörde canlı site (yalnız iPhone)
+        env:
+          IPHONE_DENEMELER: canli
+          IPAD_ATLA: "1"
+        run: bash araclar/ci-derle-dene.sh
+
+      - name: Cihaz derlemesi (ScreenCaptureKit'li, imzasız) + zayıf bağ + Info.plist
+        if: always()
+        run: bash araclar/ekran-olc.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: ekran
+        run: bash araclar/ci-sonuc-gonder.sh

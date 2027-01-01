@@ -8,7 +8,6 @@ on:
     paths:
       - "araclar/ekran-sdk-yokla.sh"
       - ".github/workflows/ekran-sdk.yml"
-      - "Liveink/Kaynak/EkranYakalayici.swift"
   workflow_dispatch:
 
 permissions:
