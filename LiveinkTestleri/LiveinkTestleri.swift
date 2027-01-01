@@ -273,7 +273,7 @@ final class BaglantiEkraniTestleri: XCTestCase {
 final class ArkaPlanVeKalemTestleri: XCTestCase {
     func testArkaPlandaSesAcik() {
         let kipler = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String] ?? []
-        XCTAssertEqual(kipler, ["audio"])
+        XCTAssertEqual(kipler, ["audio", "screen-capture"])  // SORU132: screen-capture — ekran paylaşımı arkada sürsün (ScreenCaptureKit, iOS 27+)
     }
 
     func testKalemTercihleri() {
