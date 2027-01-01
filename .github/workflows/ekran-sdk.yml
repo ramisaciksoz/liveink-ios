@@ -1,0 +1,36 @@
+name: Ekran SDK yoklaması (SORU132)
+
+# SORU132 (Hat EP2): iOS 27 SDK'daki ScreenCaptureKit yüzeyi + EkranYakalayici.swift'in tek başına tür denetimi — hızlı, derlemesiz.
+# Yalnız ekran-paylas-ios dalında. Sonuçlar ci-sonuc dalında "ekransdk-…" klasöründe. TestFlight'a YÜKLEMEZ.
+on:
+  push:
+    branches: [ekran-paylas-ios]
+    paths:
+      - "araclar/ekran-sdk-yokla.sh"
+      - ".github/workflows/ekran-sdk.yml"
+      - "Liveink/Kaynak/EkranYakalayici.swift"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ekransdk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  yokla:
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SDK yüzeyi + tür denetimi
+        run: bash araclar/ekran-sdk-yokla.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: ekransdk
+        run: bash araclar/ci-sonuc-gonder.sh
