@@ -1,0 +1,30 @@
+{
+  "olaylar" : [
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "2.8"
+    },
+    {
+      "deger" : "1",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "2.9"
+    },
+    {
+      "deger" : "otomatik",
+      "olay" : "yenidenDeneme",
+      "zaman" : "3.9"
+    },
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "5.6"
+    },
+    {
+      "deger" : "3",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "5.6"
+    }
+  ],
+  "tur" : "baglanti"
+}

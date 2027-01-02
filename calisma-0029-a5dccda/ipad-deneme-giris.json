@@ -1,0 +1,103 @@
+{
+  "altCerceveler" : [
+
+  ],
+  "olaylar" : [
+    {
+      "deger" : "tıklandı: [role=\"tab\"]  Giriş yap",
+      "olay" : "tikla",
+      "zaman" : "7.9"
+    },
+    {
+      "deger" : "1",
+      "olay" : "arkaSes",
+      "zaman" : "12.6"
+    },
+    {
+      "deger" : "deneme.txt",
+      "olay" : "paylas",
+      "zaman" : "12.6"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/liveinkapp.com:4443\/",
+    "arkaSes" : {
+      "arkaPlan" : true,
+      "ok" : true
+    },
+    "audioWorklet" : "function",
+    "baslik" : "Liveink",
+    "cacheAdlari" : [
+      "liveink-kabuk-1"
+    ],
+    "cacheApi" : true,
+    "cerezler" : [
+
+    ],
+    "dil" : "tr-TR",
+    "ekran" : {
+      "dpr" : 2,
+      "gen" : 1032,
+      "yon" : "portrait-primary",
+      "yuk" : 1324
+    },
+    "elYazisiModel" : {
+      "var" : false
+    },
+    "elYazisiTani" : "HATA: Error: simülatörde yok",
+    "getUserMedia" : true,
+    "guvenliAlan" : {
+      "alt" : "0px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "0px"
+    },
+    "indexedDB" : "object",
+    "indir" : {
+      "ok" : true
+    },
+    "kopru" : {
+      "platform" : "ios",
+      "surum" : "1.0.1.1",
+      "yontemler" : [
+        "platform",
+        "magaza",
+        "surum",
+        "kalemHareketleri",
+        "dosyaBekleyen",
+        "dosyaParca",
+        "dosyaBitti",
+        "arkaSes",
+        "indir",
+        "disAc",
+        "yerelSes",
+        "elYazisiModel",
+        "elYazisiTani",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "ok" : true,
+      "surum" : "1.0.1.1",
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "offscreen" : "function",
+    "pointer" : "function",
+    "rtc" : "function",
+    "sesBaglami" : "running",
+    "swApi" : true,
+    "swDenetleyici" : true,
+    "swKayit" : {
+      "aktif" : true,
+      "bekleyen" : false,
+      "kapsam" : "https:\/\/liveinkapp.com:4443\/",
+      "kuruluyor" : false
+    },
+    "ua" : "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 LiveInkUygulama\/1.0.1.1 (ios)"
+  },
+  "sunucu" : "deneme",
+  "surum" : "1.0.1.1",
+  "tur" : "giris",
+  "zaman" : "2027-01-01T00:24:47Z"
+}

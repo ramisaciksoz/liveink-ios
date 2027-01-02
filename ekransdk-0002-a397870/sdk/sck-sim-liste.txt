@@ -1,0 +1,1 @@
+ls: /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/System/Library/Frameworks/ScreenCaptureKit.framework: No such file or directory

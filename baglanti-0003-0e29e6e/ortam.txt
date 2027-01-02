@@ -1,0 +1,8 @@
+Xcode 27.1
+Build version 27A9275
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+açılan adres: https://liveinkapp.com:80/
+iPhone: F852F897-E237-4900-A00E-504F5C61EED1|iPhone 18 Pro|iOS-27-2
+iPad: 85A84C82-EE92-4D03-9047-DA9CD73E095D|iPad Pro 13-inch (M5)|iOS-27-2

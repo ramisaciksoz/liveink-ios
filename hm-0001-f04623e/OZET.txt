@@ -1,0 +1,2 @@
+derleme=0 test=0 magaza=65 (bilgi)
+hm-cihaz derleme=0 120Hz-anahtari=true (beklenen 1)

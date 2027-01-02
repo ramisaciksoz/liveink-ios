@@ -1,0 +1,28 @@
+2027-01-02 15:52:01 +0000  PublicAppsService: will send request: Apps.apps-get_collection: GET /v1/apps?fields[appStoreVersions]=platform,versionString&include=appStoreVersions&limit[appStoreVersions]=10&limit=100&filter[bundleId]=com.liveink.ios&fields[apps]=name,bundleId,appStoreVersions&sort=name
+2027-01-02 15:52:03 +0000  APIClient (name: API Key <identifier: 3PPZUPZCW7; issuer: 75e055ef-4848-46c3-967c-7b10b8070405>) got status code 200 to a GET request to URL: https://api.appstoreconnect.apple.com/v1/apps?fields%5BappStoreVersions%5D=platform,versionString&fields%5Bapps%5D=name,bundleId,appStoreVersions&filter%5BbundleId%5D=com.liveink.ios&include=appStoreVersions&limit=100&limit%5BappStoreVersions%5D=10&sort=name
+2027-01-02 15:52:03 +0000  PublicAppsService: received response: 200 success
+---
+Headers:
+'x-daiquiri-instance': 'daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX53:daiquiri-amp-all-shared-ext-001-mr'
+'x-b3-traceid': 'dd344edbf3346779'
+'Content-Encoding': 'gzip'
+'x-request-id': 'L5BYMU6OHLBNYET5UPXB64XAXE'
+'x-responding-instance': 'ac-gateway-api:ac-gateway-api-main-779594569c-77vs6:ac-gateway-api-main-779594569c-77vs6:-1::::prod'
+'x-daiquiri-debug-worker-pid': '6353, 44577'
+'Date': 'Sat, 02 Jan 2027 15:52:04 GMT'
+'apple-timing-app': '55 ms'
+'x-apple-jingle-correlation-key': 'L5BYMU6OHLBNYET5UPXB64XAXE'
+'x-b3-spanid': '5b26924e9561711b'
+'Vary': 'accept-encoding'
+'x-unicorn-originated': 'true'
+'x-rate-limit': 'user-hour-lim:3600;user-hour-rem:3599;'
+'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+'Server': 'daiquiri/5'
+'b3': '5f438653ce3ac2dc127da3ee1f72e0b9-5b26924e9561711b'
+'x-b3-parentspanid': 'ba2e17d8e3bad768'
+'Content-Type': 'application/json'
+---
+Data:
+AppStoreConnectPublicAppsResponse(data: [XCServices.AppStoreConnectPublicApp(id: "6851193343", type: XCServices.AppStoreConnectPublicApp.AppStoreConnectPublicType.apps, attributes: Optional(XCServices.AppStoreConnectPublicApp.Attributes(bundleId: Optional("com.liveink.ios"), contentRightsDeclaration: nil, isOrEverWasMadeForKids: nil, name: Optional("Liveink: Notes & Whiteboard"), primaryLocale: nil, sku: nil, subscriptionStatusUrl: nil, subscriptionStatusUrlForSandbox: nil, subscriptionStatusUrlVersion: nil, subscriptionStatusUrlVersionForSandbox: nil)), links: Optional(XCServices.AppStoreConnectPublicResourceLinks(_self: Optional("https://api.appstoreconnect.apple.com/v1/apps/6851193343"))), relationships: Optional(XCServices.AppStoreConnectPublicApp.Relationships(appClips: nil, appCustomProductPages: nil, appEncryptionDeclarations: nil, appEvents: nil, appInfos: nil, appStoreVersionExperimentsV2: nil, appStoreVersions: Optional(XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions(data: Optional([XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.DataType(id: "ceeba56f-6716-42a4-854f-329a5b9b1d0c", type: XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.DataType.AppStoreConnectPublicType.appStoreVersions)]), links: Optional(XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.Links(related: Optional("https://api.appstoreconnect.apple.com/v1/apps/6851193343/appStoreVersions"), _self: Optional("https://api.appstoreconnect.apple.com/v1/apps/6851193343/relationships/appStoreVersions"))), meta: Optional(XCServices.AppStoreConnectPublicPagingInformation(paging: XCServices.AppStoreConnectPublicPagingInformation.Paging(limit: 10, total: Optional(1)))))), betaAppLocalizations: nil, betaAppReviewDetail: nil, betaGroups: nil, betaLicenseAgreement: nil, builds: nil, ciProduct: nil, endUserLicenseAgreement: nil, gameCenterDetail: nil, gameCenterEnabledVersions: nil, inAppPurchases: nil, inAppPurchasesV2: nil, preOrder: nil, preReleaseVersions: nil, promotedPurchases: nil, reviewSubmissions: nil, subscriptionGracePeriod: nil, subscriptionGroups: nil)))], links: XCServices.AppStoreConnectPublicPagedDocumentLinks(_self: "https://api.appstoreconnect.apple.com/v1/apps?fields%5BappStoreVersions%5D=versionString%2Cplatform&fields%5Bapps%5D=appStoreVersions%2Cname%2CbundleId&filter%5BbundleId%5D=com.liveink.ios&include=appStoreVersions&limit%5BappStoreVersions%5D=10&sort=name&limit=100", first: nil, next: nil), included: Optional([XCServices.AppStoreConnectPublicAppsResponse.Included.appStoreVersion(XCServices.AppStoreConnectPublicAppStoreVersion(id: "ceeba56f-6716-42a4-854f-329a5b9b1d0c", type: XCServices.AppStoreConnectPublicAppStoreVersion.AppStoreConnectPublicType.appStoreVersions, attributes: Optional(XCServices.AppStoreConnectPublicAppStoreVersion.Attributes(appStoreState: nil, appVersionState: nil, copyright: nil, createdDate: nil, downloadable: nil, earliestReleaseDate: nil, platform: Optional(XCServices.AppStoreConnectPublicPlatform.ios), releaseType: nil, reviewType: nil, versionString: Optional("1.0"))), links: Optional(XCServices.AppStoreConnectPublicResourceLinks(_self: Optional("https://api.appstoreconnect.apple.com/v1/appStoreVersions/ceeba56f-6716-42a4-854f-329a5b9b1d0c"))), relationships: nil))]), meta: Optional(XCServices.AppStoreConnectPublicPagingInformation(paging: XCServices.AppStoreConnectPublicPagingInformation.Paging(limit: 100, total: Optional(1)))))
+---
+2027-01-02 15:52:03 +0000  PublicAppsService: fetched 1 items, total 1 items, has next page URL: false

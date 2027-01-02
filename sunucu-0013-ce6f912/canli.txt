@@ -1,0 +1,35 @@
+Sunucu: https://liveinkapp.com
+Zaman: 2027-01-01T05:55:34Z
+
+google bozuk kanit           302 liveink://giris?hata=dogrulanamadi
+    beklenen: 302 liveink://giris?hata=dogrulanamadi
+google gecerli kanit         302 https://accounts.google.com/o/oauth2/v2/auth?client_id=1060702650414-43nd1c4a5ai77j9t2fh8upb6j8a0soac.apps.goo
+    beklenen: 302 accounts.google.com... (ya da liveink://giris?hata=kurulu-degil)
+google (Google'ın cevabı)  302 tamam
+    dönüş adresi: https://liveinkapp.com/api/google/geri
+    beklenen: tamam
+uygulama giris sahte kod     302 /?hata=Giri%C5%9Fin%20s%C3%BCresi%20doldu%2C%20yeniden%20deneyin
+    beklenen: 302 /?hata=...
+hesap-sil sayfasi            200 
+    beklenen: 200
+hesap-sil en                 200 
+    beklenen: 200
+gizlilik                     200 
+    beklenen: 200
+privacy                      200 
+    beklenen: 200
+hesap-sil api (girişsiz)    401 
+    beklenen: girişsiz: 401/403 ya da özet
+
+Apple ile giriş (ANA CHAT cevabı 22 Ara):
+apple uç (boş istek)       400 {"hata":"dogrulanamadi"}
+    beklenen: 400 dogrulanamadi ya da 409 kurulu-degil (404 = yeni kod çalışmıyor)
+apple uç (sahte kimlik)     400 {"hata":"dogrulanamadi"}
+    beklenen: 400 dogrulanamadi ya da 409 kurulu-degil
+apple uç (GET)              405
+    beklenen: 405
+apple dugme adresi (disarida) 302 /
+    beklenen: 302 /
+/api/me (girişsiz)          {'google': True, 'apple': True}
+    tüm alanlar: {'user': None, 'role': 'str', 'name': None, 'google': True, 'mail': True, 'apple': True, 'muzikDefteri': True}
+    beklenen: apple True (ayar girilince)

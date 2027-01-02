@@ -1,0 +1,215 @@
+{
+  "uygulama": {
+    "id": "6851193343",
+    "accessibilityUrl": null,
+    "name": "Liveink: Notes & Whiteboard",
+    "bundleId": "com.liveink.ios",
+    "sku": "liveink-ios",
+    "primaryLocale": "en-US",
+    "isOrEverWasMadeForKids": false,
+    "subscriptionStatusUrl": null,
+    "subscriptionStatusUrlVersion": null,
+    "subscriptionStatusUrlForSandbox": null,
+    "subscriptionStatusUrlVersionForSandbox": null,
+    "contentRightsDeclaration": "USES_THIRD_PARTY_CONTENT",
+    "streamlinedPurchasingEnabled": true,
+    "groupPurchaseInvitationMode": "APPLE_HOSTED"
+  },
+  "uygulamaBilgisi": {
+    "id": "c0fe4f07-af93-4fd5-b5f7-49266a386bca",
+    "appStoreState": "READY_FOR_SALE",
+    "state": "READY_FOR_DISTRIBUTION",
+    "appStoreAgeRating": "FOUR_PLUS",
+    "australiaAgeRating": null,
+    "brazilAgeRating": "L",
+    "brazilAgeRatingV2": "SELF_RATED_L",
+    "franceAgeRating": null,
+    "koreaAgeRating": null
+  },
+  "uygulamaBilgisiDilleri": [
+    {
+      "id": "b83acc75-0587-41f0-bb38-d7efd9d537c6",
+      "locale": "tr",
+      "name": "Liveink: Not Defteri ve Tahta",
+      "subtitle": "Kalem ve PDF ile canlı ders",
+      "privacyPolicyUrl": "https://liveink.duckdns.org/gizlilik",
+      "privacyChoicesUrl": null,
+      "privacyPolicyText": null
+    },
+    {
+      "id": "c857aa28-0d35-4dfe-adb3-1622204e27c6",
+      "locale": "en-US",
+      "name": "Liveink: Notes & Whiteboard",
+      "subtitle": "Live tutoring with pen & PDF",
+      "privacyPolicyUrl": "https://liveink.duckdns.org/privacy",
+      "privacyChoicesUrl": null,
+      "privacyPolicyText": null
+    }
+  ],
+  "yasDerecesi": {
+    "advertising": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "NONE",
+    "datingAndRelationships": false,
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "kidsAgeBand": null,
+    "lootBox": false,
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": true,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "ageAssurance": false,
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "sharedLocation": false,
+    "socialMedia": false,
+    "socialMediaAgeRestricted": null,
+    "horrorOrFearThemes": "NONE",
+    "matureOrSuggestiveThemes": "NONE",
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": true,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+    "violenceRealistic": "NONE",
+    "ageRatingOverride": "NONE",
+    "ageRatingOverrideV2": "NONE",
+    "koreaAgeRatingOverride": "NONE",
+    "gracRatingClassificationNumber": null,
+    "developerAgeRatingInfoUrl": null
+  },
+  "yasDerecesiId": "c0fe4f07-af93-4fd5-b5f7-49266a386bca",
+  "primaryCategory": "EDUCATION",
+  "secondaryCategory": "PRODUCTIVITY",
+  "surum": {
+    "id": "ceeba56f-6716-42a4-854f-329a5b9b1d0c",
+    "platform": "IOS",
+    "versionString": "1.0",
+    "appStoreState": "READY_FOR_SALE",
+    "appVersionState": "READY_FOR_DISTRIBUTION",
+    "copyright": "2026 Ramis Açıksöz",
+    "reviewType": "APP_STORE",
+    "releaseType": "AFTER_APPROVAL",
+    "earliestReleaseDate": null,
+    "usesIdfa": null,
+    "downloadable": true,
+    "createdDate": "2026-12-23T05:33:48-08:00"
+  },
+  "surumDilleri": [
+    {
+      "id": "241cbabb-9ec5-4a9b-96ea-2bb566cbdbc5",
+      "description": "Liveink is a live whiteboard and notebook for private lessons and remote study. The teacher opens a notebook and shares its code; you both write on the same page at the same time.\n\nWRITE WITH A PEN\n• Write, draw and mark up on a blank page or on top of a PDF\n• Pen, pencil, writing pen and highlighter\n• Shape pen: tidies up the shapes you draw\n• With your finger or Apple Pencil\n\nWORK TOGETHER\n• Join with a code: students join with just their name, no account needed\n• Live on every device: phone, tablet and computer\n• Voice and video calls during the lesson\n• Chat and quick reactions\n\nLANGUAGE LESSONS\n• Listen together: everyone hears the same second\n• Sentence by sentence: replay any sentence with one tap\n• Dictation and instant questions\n\nMUSIC LESSONS\n• Synced metronome: both of you at the same tempo\n• Duet: play together at the same time, from a distance\n• Staff and tab pages\n\nNOTEBOOKS AND LIBRARY\n• Add PDFs, images and photos\n• Notebooks save automatically and download as PDF\n• Your PDFs, audio and video files in the Library\n\nSign in with email and password, Google or Apple. You can delete your account inside the app. No ads, no tracking.",
+      "locale": "en-US",
+      "keywords": "notebook,handwriting,pencil,draw,annotate,markup,tutor,teacher,student,lesson,math,music,metronome",
+      "marketingUrl": "https://liveinkapp.com",
+      "promotionalText": "The teacher opens a notebook, the student joins with a code: write on the same page together, work on PDFs and talk during the lesson.",
+      "supportUrl": "https://liveink.duckdns.org/privacy",
+      "whatsNew": null,
+      "ekranlar": {
+        "APP_IPHONE_61": 3,
+        "APP_IPAD_PRO_3GEN_129": 3,
+        "APP_IPHONE_67": 3
+      }
+    },
+    {
+      "id": "2e52e731-2d8b-4b4b-b67a-6b73c0c202dd",
+      "description": "Liveink, özel ders ve uzaktan çalışma için canlı tahta ve not defteridir. Öğretmen defteri açar, öğrenciye kodu verir; ikiniz aynı sayfaya aynı anda yazarsınız.\n\nKALEMLE YAZ\n• Boş sayfaya ya da PDF'in üstüne yaz, çiz, işaretle\n• Kalem, kurşun kalem, yazı kalemi ve fosforlu kalem\n• Şekil kalemi: çizdiğin şekli düzeltir\n• Parmakla ya da Apple Pencil ile\n\nBİRLİKTE ÇALIŞIN\n• Kodla katıl: öğrenci hesap açmadan, yalnız adını yazarak derse girer\n• Aynı anda, her cihazdan: telefon, tablet ve bilgisayar\n• Derste sesli ve görüntülü arama\n• Sohbet ve hızlı tepkiler\n\nDİL DERSLERİ\n• Birlikte dinleme: herkes aynı saniyeyi duyar\n• Cümle cümle: istediğin cümleyi tek dokunuşla tekrar dinle\n• Dikte ve anlık soru\n\nMÜZİK DERSLERİ\n• Senkron metronom: ikiniz aynı tempoda\n• Düet: uzaktan, aynı anda birlikte çalın\n• Nota ve tab sayfası\n\nDEFTER VE KÜTÜPHANE\n• PDF, resim ve fotoğraf ekle\n• Defterler kendiliğinden kaydedilir, PDF olarak indirilir\n• PDF, ses ve video dosyaların Kütüphanede\n\nGiriş e-posta ve şifreyle, Google ya da Apple ile. Hesabını uygulamanın içinden silebilirsin. Reklam yok, takip yok.",
+      "locale": "tr",
+      "keywords": "özel,öğretmen,öğrenci,çizim,ödev,matematik,sınıf,online,eğitim,müzik,metronom,dil,uzaktan",
+      "marketingUrl": "https://liveinkapp.com",
+      "promotionalText": "Öğretmen defteri açar, öğrenci kodla katılır: aynı sayfaya birlikte yazın, PDF'in üstünde çalışın, derste sesli konuşun.",
+      "supportUrl": "https://liveink.duckdns.org/gizlilik",
+      "whatsNew": null,
+      "ekranlar": {
+        "APP_IPHONE_67": 3,
+        "APP_IPAD_PRO_3GEN_129": 3,
+        "APP_IPHONE_61": 3
+      }
+    }
+  ],
+  "inceleme": {
+    "contactFirstName": "<dolu>",
+    "contactLastName": "<dolu>",
+    "contactPhone": "<dolu>",
+    "contactEmail": "<dolu>",
+    "demoAccountName": "<dolu>",
+    "demoAccountPassword": "<dolu>",
+    "demoAccountRequired": true,
+    "notes": "Liveink is a live whiteboard and notebook for private lessons (math, language and music teachers and their students). The iOS app shows our web service (liveinkapp.com) in a full-screen WKWebView and adds native features: Sign in with Apple (native sheet), the iOS share sheet for exporting notebooks as PDF, the Files picker for adding PDFs and images, and microphone/camera access for calls during a lesson. The interface follows the device language (English or Turkish).\n\nHow to review:\n1. Sign in with the demo account (Sign-In Information), or tap \"Continue with Apple\".\n2. On the home screen tap \"New notebook\" and write on the page with a finger or Apple Pencil.\n3. Page icon in the toolbar → \"Add / change PDF\" to write on a PDF; \"Download as PDF\" opens the share sheet.\n4. Live collaboration: on a second device or a computer open https://liveinkapp.com, tap \"Join with a code\" and enter the notebook's code (shown in the notebook's settings, gear icon) and any name. Strokes appear on both screens in real time.\n5. Account deletion: home screen → round initial button at the top right → \"Delete my account\".\n\nNotebooks are private: only people who have a notebook's code can join, and the notebook owner controls who can write. There is no public content, no ads and no tracking."
+  },
+  "surumDerlemesi": "4.1",
+  "derlemeler": [
+    {
+      "id": "8fc5c1f6-2a7b-4ef0-87bd-c9506e8a7489",
+      "version": "10.1",
+      "uploadedDate": "2026-12-27T08:55:30-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "052f099d-073f-43f5-8933-38d9ba8d1a1e",
+      "version": "6.1",
+      "uploadedDate": "2026-12-26T20:10:25-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "75a359f1-e70f-422a-b02f-3b6979437140",
+      "version": "5.1",
+      "uploadedDate": "2026-12-26T19:00:37-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "395fb396-881b-4f98-bc56-9b6aa3474b75",
+      "version": "4.1",
+      "uploadedDate": "2026-12-25T13:11:29-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "4d88bcc8-be52-46f8-8c37-03995b07b1fc",
+      "version": "3.1",
+      "uploadedDate": "2026-12-24T06:36:38-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "7257765b-47c7-47ee-804d-873ea4a490b6",
+      "version": "2.1",
+      "uploadedDate": "2026-12-23T06:17:41-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    }
+  ],
+  "fiyat": {
+    "takvim": true,
+    "elleFiyat": 1
+  },
+  "ulkeler": {
+    "yeniUlkeler": true,
+    "sayi": 175
+  },
+  "incelemeGonderimleri": [
+    {
+      "id": "a66033c5-0c6a-440d-8ef1-db167bdab073",
+      "platform": "IOS",
+      "submittedDate": "2026-12-25T23:04:45.341Z",
+      "state": "COMPLETE"
+    }
+  ]
+}

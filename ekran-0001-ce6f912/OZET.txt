@@ -1,0 +1,2 @@
+derleme=0 test=0 magaza=65 (bilgi)
+ekran-cihaz derleme=0 bag=LC_LOAD_WEAK_DYLIB (beklenen LC_LOAD_WEAK_DYLIB)

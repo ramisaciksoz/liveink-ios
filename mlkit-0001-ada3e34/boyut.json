@@ -1,0 +1,5 @@
+{
+"derleme": {"sonra": 0, "once": 0},
+"sonra": {"app_kb": 35196, "ikili_bayt": 35444368, "zip_bayt": 10600556, "xcprivacy": ["FBLPromises_Privacy.bundle/PrivacyInfo.xcprivacy", "GoogleToolboxForMac_Logger_Privacy.bundle/PrivacyInfo.xcprivacy", "GoogleDataTransport_Privacy.bundle/PrivacyInfo.xcprivacy", "nanopb_Privacy.bundle/PrivacyInfo.xcprivacy", "GTMSessionFetcher_Core_Privacy.bundle/PrivacyInfo.xcprivacy", "GoogleUtilities_Privacy.bundle/PrivacyInfo.xcprivacy", "PrivacyInfo.xcprivacy", "SSZipArchive.bundle/PrivacyInfo.xcprivacy", "GoogleToolboxForMac_Privacy.bundle/PrivacyInfo.xcprivacy"]},
+"once": {"app_kb": 1140, "ikili_bayt": 1072992, "zip_bayt": 464629, "xcprivacy": []}
+}

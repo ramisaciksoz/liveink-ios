@@ -1,0 +1,12 @@
+ipad-en-1.png 2064 2752 
+ipad-en-2.png 2064 2752 
+ipad-en-3.png 2064 2752 
+ipad-tr-1.png 2064 2752 
+ipad-tr-2.png 2064 2752 
+ipad-tr-3.png 2064 2752 
+iphone-en-1.png 1320 2868 
+iphone-en-2.png 1320 2868 
+iphone-en-3.png 1320 2868 
+iphone-tr-1.png 1320 2868 
+iphone-tr-2.png 1320 2868 
+iphone-tr-3.png 1320 2868 

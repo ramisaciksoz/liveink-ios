@@ -1,0 +1,3 @@
+arsiv=0
+yetkiler=tamam
+yukleme=tamam (xcodebuild)

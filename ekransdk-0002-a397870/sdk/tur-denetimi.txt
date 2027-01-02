@@ -1,0 +1,13 @@
+== arm64-apple-ios27.0
+çıkış=0
+== arm64-apple-ios16.4
+çıkış=0
+== arm64-apple-ios27.0-simulator
+Liveink/Kaynak/EkranYakalayici.swift:8:8: error: no such module 'ScreenCaptureKit'
+  6 | import ImageIO
+  7 | import QuartzCore
+  8 | import ScreenCaptureKit
+    |        `- error: no such module 'ScreenCaptureKit'
+  9 | 
+ 10 | // SORU132 (Hat EP2): iPhone / iPad'de ekran paylaşma — iOS 27+ ScreenCaptureKit, uygulamanın KENDİ sürecinde (yayın eklentisi,
+çıkış=1

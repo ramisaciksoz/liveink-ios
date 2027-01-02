@@ -1,0 +1,3 @@
+com.liveink.ios
+1.0.1
+17.1

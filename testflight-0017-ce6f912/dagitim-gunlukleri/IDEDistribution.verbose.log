@@ -1,0 +1,373 @@
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0x748a69fed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0x748a69ff10> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0x748a69ffe0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0x748a69ff20> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0x748a69ff40> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0x748a69ffb0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0x748a963e90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSEnterprise: 0x748a69ff60>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0x748a963ee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0x748a963e50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0x748a963e60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0x748a69fee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0x748a69ff30> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodDevelopmentSigned: 0x748a963e80>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0x748a963ed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0x748a69ff50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0x748a963e70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0x748a69fef0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0x748a69ff90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0x748a69ff70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0x748a69ff80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0x748a69ffa0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0x748a963ec0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0x748a69ff00> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0x748a69fed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0x748a69ff10> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0x748a69ffe0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0x748a69ff20> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0x748a69ff40> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0x748a69ffb0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0x748a963e90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSEnterprise: 0x748a69ff60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0x748a963ee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0x748a963e50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0x748a963e60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0x748a69fee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0x748a69ff30> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSigned: 0x748a963e80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0x748a963ed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0x748a69ff50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0x748a963e70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0x748a69fef0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0x748a69ff90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0x748a69ff70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0x748a69ff80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0x748a69ffa0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0x748a963ec0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0x748a69ff00> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Available distribution methods: {(
+    <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0>,
+    <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0>,
+    <IDEDistributionMethodiOSEnterprise: 0x748a69ff60>,
+    <IDEDistributionMethodDevelopmentSigned: 0x748a963e80>,
+    <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0>
+)}
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0x748a69fed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0x748a69ff10> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0x748a69ffe0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0x748a69ff20> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0x748a69ff40> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0x748a69ffb0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0x748a963e90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSEnterprise: 0x748a69ff60>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0x748a963ee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0x748a963e50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0x748a963e60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0x748a69fee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0x748a69ff30> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodDevelopmentSigned: 0x748a963e80>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0x748a963ed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0x748a69ff50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0x748a963e70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0x748a69fef0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0x748a69ff90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0x748a69ff70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0x748a69ff80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0x748a69ffa0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0x748a963ec0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0x748a69ff00> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0x748a69fed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0x748a69ff10> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0x748a69ffe0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0x748a69ff20> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0x748a69ff40> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0x748a69ffb0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0x748a963e90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSEnterprise: 0x748a69ff60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0x748a963ee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0x748a963e50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0x748a963e60> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0x748a69fee0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0x748a69ff30> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSigned: 0x748a963e80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0x748a963ed0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0x748a69ff50> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0x748a963e70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0x748a69fef0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0x748a69ff90> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0x748a69ff70> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0x748a69ff80> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0x748a69ffa0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0>
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0x748a963ec0> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0x748a69ff00> because it doesn't support distributing archive
+2027-01-01 05:58:22 +0000 [MT] Available distribution methods: {(
+    <IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0>,
+    <IDEDistributionMethodiOSAdHoc: 0x748a69ffc0>,
+    <IDEDistributionMethodiOSEnterprise: 0x748a69ff60>,
+    <IDEDistributionMethodDevelopmentSigned: 0x748a963e80>,
+    <IDEDistributionMethodiOSAppStoreValidation: 0x748a69ffd0>
+)}
+2027-01-01 05:58:22 +0000 [MT] IDEDistributionItem init <DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>
+2027-01-01 05:58:22 +0000 [MT] Set distributionItems on context: (
+    "<IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'>"
+)
+2027-01-01 05:58:22 +0000 [MT] Archs to thin for item /Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app are []
+2027-01-01 05:58:22 +0000 [MT] Distributable's provisioning style is Automatic
+2027-01-01 05:58:23 +0000  App Store Connect request for store configuration response: <DVTITunesConnectConfigurationResponse: 0x748bddc600; isSuccessful='1', configuration='{
+    ZBZG88P8SR =     {
+        "com.apple.platform.appletvos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = carInBinary;
+                primaryIcons = carInBinary;
+            };
+        };
+        "com.apple.platform.iphoneos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = unsupported;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.macosx" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = pngInBinary;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.watchos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = unsupported;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.xros" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = carInBinary;
+                primaryIcons = carInBinary;
+            };
+        };
+        configModelVersion = "2.0";
+    };
+    preflight =     (
+        ZBZG88P8SR
+    );
+}', alertMessage='(null)', errors='(null)', warnings='(null)', infoMessages='(null)'>
+2027-01-01 05:58:23 +0000  App Store Connect team IDs for account API Key <identifier: 3PPZUPZCW7; issuer: 75e055ef-4848-46c3-967c-7b10b8070405> are (
+    ZBZG88P8SR
+)
+2027-01-01 05:58:25 +0000 [MT] Skipping push notification registration because context lacks a device token or push notifications are disabled.
+2027-01-01 05:58:26 +0000 [MT] Starting evaluation for distribution items:
+(
+    "<IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'>"
+)
+2027-01-01 05:58:27 +0000 [MT] Evaluating <IDEDistributionItemProvisionable: 0x748a2ed280; distributionItem='<IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'>', team='<IDEProvisioningBasicTeam: 0x748a13db60; teamID='ZBZG88P8SR', teamName='(null)'>', method='<IDEDistributionMethodiOSAppStoreDistribution: 0x748a69fff0>', provisioningStyle='0', entitlementsProcessors='(
+    "<IDEiCloudEntitlementsProcessor: 0x748a1983f0>",
+    "<IDEAppAttestEnvironmentEntitlementsProcessor: 0x748a198450>",
+    "<IDEClassKitEntitlementsProcessor: 0x748a1984e0>",
+    "<IDEAppIdentifierPrefixedEntitlementsProcessor: 0x748a198540>"
+)'> with overrides <IDEProvisionableOverrides 0x748a268d80: configuration: Default, profileSupport: <IDEProvisioningProfileSupport: 0x748a16ccd0>, provisioningStyle: (null), certificateSigningStyle: (null), provisioningPurpose: app-store, team: (null), platform: <DVTPlatform:0x748ad600a0:'com.apple.platform.iphoneos':<DVTFilePath:0x748b06ce70:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), profileSpecifier: (null), certificateIdentifier: (null), bundleIdentifier: (null), entitlements: (null), entitlementsFile: (null), baseEntitlements: (null), entitlementsExpansion: (null), entitlementsDestination: (null), allowSigningWithoutTeamSelection: (null), signingRequiresTeam: (null), appIDFeatures: (null)>
+2027-01-01 05:58:27 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'> from <IDEiCloudEntitlementsProcessor: 0x748a1983f0>: {
+}
+2027-01-01 05:58:27 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'> from <IDEAppAttestEnvironmentEntitlementsProcessor: 0x748a198450>: {
+}
+2027-01-01 05:58:27 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'> from <IDEClassKitEntitlementsProcessor: 0x748a1984e0>: {
+}
+2027-01-01 05:58:27 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0x748a1509c0; bundleID='com.liveink.ios', path='<DVTFilePath:0x748a67ae20:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x748a150960; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+}', teamID='(null)', identifier='com.liveink.ios', executablePath='<DVTFilePath:0x748a150480:'/Users/runner/work/_temp/Liveink.xcarchive/Products/Applications/Liveink.app/Liveink'>', hardenedRuntime='0'>'> from <IDEAppIdentifierPrefixedEntitlementsProcessor: 0x748a198540>: {
+}
+2027-01-01 05:59:11 +0000 [MT] Evaluation for Liveink.app is <IDEProvisionableStatusEvaluation 0x748c020f50: inputs: <IDEProvisionableStatusEvalutorInputs 0x748a331d60: provisionableSnapshot: <IDEProvisionableSnapshot 0x748a199fb0: name: Liveink.app, configurations: {
+    Default = "<_IDEProvisionableConfigurationSnapshot 0x748acfd5e0: name: Default, provisioningStyle: 0, certificateSigningStyle: 2, team: <IDEProvisioningBasicTeam: 0x748a13db60; teamID='ZBZG88P8SR', teamName='(null)'>, profileSupport: <IDEProvisioningProfileSupport: 0x748a16d8c0>, platform: <DVTPlatform:0x748ad600a0:'com.apple.platform.iphoneos':<DVTFilePath:0x748b06ce70:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), bundleIdentifier: com.liveink.ios, profileSpecifier: (null), certificateIdentifier: iPhone Distribution, entitlementsFilePath: (null), baseEntitlements: <IDEProvisionableEntitlements: 0x748a13fb40; signedEntitlements='{\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n}', simulatedEntitlements='(null)'>, entitlementsExpansion: <IDEDistributionProvisioningEntitlementsExpansion: 0x748a16d900>, entitlementsDestination: 1, allowSigningWithoutTeamSelection: 0, signingRequiresTeam: 0, appIDFeatures: <DVTPortalAppIDFeatures 0x748a285400: Features: {\n    \"<DVTPortalProfileFeature: 0x748beb1030; id='APPLE_ID_AUTH', userDescription='Sign In with Apple', platforms='.xros, .appletvos, .watchos, .macosx, .iphoneos'>\" = 1;\n}, Containers: {\n}>, provisioningPurpose: app-store, supportsIOSMac: 0, areFeaturesUpToDate: 0>";
+}, overrides: <IDEProvisionableOverrides 0x748a268d80: configuration: Default, profileSupport: <IDEProvisioningProfileSupport: 0x748a16ccd0>, provisioningStyle: (null), certificateSigningStyle: (null), provisioningPurpose: app-store, team: (null), platform: <DVTPlatform:0x748ad600a0:'com.apple.platform.iphoneos':<DVTFilePath:0x748b06ce70:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), profileSpecifier: (null), certificateIdentifier: (null), bundleIdentifier: (null), entitlements: (null), entitlementsFile: (null), baseEntitlements: (null), entitlementsExpansion: (null), entitlementsDestination: (null), allowSigningWithoutTeamSelection: (null), signingRequiresTeam: (null), appIDFeatures: (null)>>>, configuration: Default, codesignParameterSnapshot: <IDECodesignParameterSnapshot: 0x748a1cd440>:
+Profile:  <DVTEmbeddedProvisioningProfile 0x748a26a4c0: name: iOS Team Store Provisioning Profile: com.liveink.ios, UUID: 8194c184-9617-4a71-a06d-b20550a45daa, teamName: RAMIS ACIKSOZ, teamIdentifierPrefixes: (
+    ZBZG88P8SR
+), entitlements: {
+    "application-identifier" = "ZBZG88P8SR.com.liveink.ios";
+    "beta-reports-active" = 1;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.team-identifier" = ZBZG88P8SR;
+    "get-task-allow" = 0;
+    "keychain-access-groups" =     (
+        "ZBZG88P8SR.*",
+        "com.apple.token"
+    );
+}, appIdentifierName: Liveink, applicationIdentifierPrefixes: (
+    ZBZG88P8SR
+), dateCreated: 2027-01-01 05:59:07 +0000, dateExpired: 2027-12-23 13:45:42 +0000, certificateKinds: {(
+    "1.2.840.113635.100.6.1.4",
+    "1.2.840.113635.100.6.1.7"
+)}, certificateSHA1Hashes: {(
+    49F367965E70E26A8105DBECDC2B4E213FF9500F
+)}, supportedUDIDs: {(
+)}, isUniversal: 0, isXcodeManaged: 1, platforms: {(
+    <DVTPlatform:0x748ad60640:'com.apple.platform.xros':<DVTFilePath:0x748ac31620:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/XROS.platform'>>,
+    <DVTPlatform:0x748ad605a0:'com.apple.platform.watchos':<DVTFilePath:0x748b06cfc0:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/WatchOS.platform'>>,
+    <DVTPlatform:0x748ad600a0:'com.apple.platform.iphoneos':<DVTFilePath:0x748b06ce70:'/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform'>>
+)}, filePath: <DVTFilePath:0x748acffa20:'/Users/runner/Library/Developer/Xcode/UserData/Provisioning Profiles/8194c184-9617-4a71-a06d-b20550a45daa.mobileprovision'>>
+Identity: 49F367965E70E26A8105DBECDC2B4E213FF9500F
+Certificate <DVTSigningCertificate: 0x748a1933a0; name='Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)', hash='49F367965E70E26A8105DBECDC2B4E213FF9500F', serialNumber='4E563EA2212155064084670B7EC43E83', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-12-23 13:45:43 +0000''>>, errors: (null)>
+2027-01-01 05:59:26 +0000 [MT] Skipping push notification registration because context lacks a device token.
+2027-01-01 05:59:26 +0000 [MT] Uploading Liveink with device token (null)
+2027-01-01 05:59:26 +0000 [MT] Starting upload
+2027-01-01 05:59:27 +0000  Updated message: Making copy of ‘Liveink.ipa’…, progress: 0.000000
+2027-01-01 05:59:27 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2027-01-01 05:59:27 +0000  Updated message: Preparing to upload ‘Liveink.ipa’…, progress: 0.000000
+2027-01-01 05:59:48 +0000  Updated message: Analyzing package…, progress: 0.000000
+2027-01-01 05:59:48 +0000  Updated message: Sending analysis to App Store Connect…, progress: 0.000000
+2027-01-01 05:59:49 +0000  Updated message: Sending analysis to App Store Connect…, progress: 0.000000
+2027-01-01 05:59:49 +0000  Updated message: Getting upload status…, progress: 0.000000
+2027-01-01 05:59:50 +0000  Updated message: Completing upload…, progress: 0.000000
+2027-01-01 05:59:51 +0000  Updated message: Checking completion status for “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml”…, progress: 0.000000
+2027-01-01 05:59:51 +0000  Updated message: “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 05:59:56 +0000  Updated message: Checking completion status for “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml”…, progress: 0.000000
+2027-01-01 05:59:57 +0000  Updated message: “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 06:00:02 +0000  Updated message: Checking completion status for “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml”…, progress: 0.000000
+2027-01-01 06:00:02 +0000  Updated message: “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 06:00:07 +0000  Updated message: Checking completion status for “asset-description-4BFB1609-2518-4D0E-BB03-AF49A53CF8BF.xml”…, progress: 0.000000
+2027-01-01 06:00:08 +0000  Updated message: Sending SPI analysis to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:08 +0000  Updated message: Sending SPI analysis to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:08 +0000  Updated message: Sending SPI analysis to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:09 +0000  Updated message: Getting upload status…, progress: 0.000000
+2027-01-01 06:00:09 +0000  Updated message: Completing upload…, progress: 0.000000
+2027-01-01 06:00:11 +0000  Updated message: Checking completion status for “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip”…, progress: 0.000000
+2027-01-01 06:00:11 +0000  Updated message: “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 06:00:16 +0000  Updated message: Checking completion status for “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip”…, progress: 0.000000
+2027-01-01 06:00:16 +0000  Updated message: “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 06:00:21 +0000  Updated message: Checking completion status for “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip”…, progress: 0.000000
+2027-01-01 06:00:21 +0000  Updated message: “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip” is not yet complete; will check status in 5 seconds…, progress: 0.000000
+2027-01-01 06:00:26 +0000  Updated message: Checking completion status for “DTAppAnalyzerExtractorOutput-A7812BD1-6B32-4571-909E-36C5CE726799.zip”…, progress: 0.000000
+2027-01-01 06:00:26 +0000  Updated message: Requesting upload instructions from App Store Connect…, progress: 0.000000
+2027-01-01 06:00:28 +0000  Updated message: Preparing file for upload to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:28 +0000  Updated message: Preparing file for upload to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:30 +0000  Updated message: Uploading to App Store Connect…, progress: 0.000000
+2027-01-01 06:00:30 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2027-01-01 06:00:30 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2027-01-01 06:00:30 +0000  Updated message: , progress: 0.000000
+2027-01-01 06:00:30 +0000  Updated progress: 0.179739 (raw value: 0.179739)
+2027-01-01 06:00:30 +0000  Updated message: , progress: 0.179739
+2027-01-01 06:00:31 +0000  Updated progress: 0.910130 (raw value: 0.910130)
+2027-01-01 06:00:31 +0000  Updated message: , progress: 0.910130
+2027-01-01 06:00:31 +0000  Updated progress: 1.000000 (raw value: 1.000000)
+2027-01-01 06:00:31 +0000  Updated message: , progress: 1.000000
+2027-01-01 06:00:31 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2027-01-01 06:00:31 +0000  Updated message: Getting upload status…, progress: 0.000000
+2027-01-01 06:00:32 +0000  Updated message: Completing upload…, progress: 0.000000
+2027-01-01 06:00:33 +0000  Updated message: Uploading “Liveink.ipa” is complete., progress: 0.000000
+2027-01-01 06:00:33 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2027-01-01 06:00:33 +0000  Updated progress: 1.000000 (raw value: 1.000000)
+2027-01-01 06:00:33 +0000  Updated message: Uploading “Liveink.ipa” is complete., progress: 1.000000
+2027-01-01 06:00:33 +0000  Updated message: Waiting for package to begin processing…, progress: 1.000000
+2027-01-01 06:00:33 +0000  Updated message: Uploaded package is processing., progress: 1.000000
+2027-01-01 06:00:33 +0000  Updated message: Upload succeeded., progress: 1.000000
+2027-01-01 06:00:33 +0000 [MT] Distribution record info for archive: <IDEArchiveDistributionRecord: 0x748a268180; task='2', distributionDestination='2', uploadDestination='1', teamID='ZBZG88P8SR', signingCertificateSHA1='49F367965E70E26A8105DBECDC2B4E213FF9500F', uniqueIdentifier='a801fa7e-19e4-4de8-acb4-262052041fbc', packagePath='(null)', preparationEvent='<IDEArchiveDistributionEvent: 0x7488d81e00; title='Prepared archive for uploading', shortTitle='Prepared', date='2027-01-01 05:58:22 +0000', errors='(
+)', warnings='(
+)', infoMessages='(
+)', state='2'>', uploadEvent='<IDEArchiveDistributionEvent: 0x7488d81cc0; title='Uploaded to Apple', shortTitle='Uploaded', date='2027-01-01 06:00:33 +0000', errors='(
+)', warnings='(
+)', infoMessages='(
+)', state='2'>', validationEvent='(null)', processingCompletedEvent='(null)'>

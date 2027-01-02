@@ -1,0 +1,98 @@
+{
+  "altCerceveler" : [
+
+  ],
+  "olaylar" : [
+    {
+      "deger" : "1",
+      "olay" : "arkaSes",
+      "zaman" : "11.2"
+    },
+    {
+      "deger" : "deneme.txt",
+      "olay" : "paylas",
+      "zaman" : "11.2"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/liveinkapp.com:4443\/hesap-sil",
+    "arkaSes" : {
+      "arkaPlan" : true,
+      "ok" : true
+    },
+    "audioWorklet" : "function",
+    "baslik" : "Liveink · Hesabını sil",
+    "cacheAdlari" : [
+      "liveink-kabuk-1"
+    ],
+    "cacheApi" : true,
+    "cerezler" : [
+      "lvkDenemeCerez"
+    ],
+    "dil" : "tr-TR",
+    "ekran" : {
+      "dpr" : 3,
+      "gen" : 440,
+      "yon" : "portrait-primary",
+      "yuk" : 894
+    },
+    "elYazisiModel" : {
+      "var" : false
+    },
+    "elYazisiTani" : "HATA: Error: simülatörde yok",
+    "getUserMedia" : true,
+    "guvenliAlan" : {
+      "alt" : "0px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "0px"
+    },
+    "indexedDB" : "object",
+    "indir" : {
+      "ok" : true
+    },
+    "kopru" : {
+      "platform" : "ios",
+      "surum" : "1.0.1.1",
+      "yontemler" : [
+        "platform",
+        "magaza",
+        "surum",
+        "kalemHareketleri",
+        "dosyaBekleyen",
+        "dosyaParca",
+        "dosyaBitti",
+        "arkaSes",
+        "indir",
+        "disAc",
+        "yerelSes",
+        "elYazisiModel",
+        "elYazisiTani",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "ok" : true,
+      "surum" : "1.0.1.1",
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "offscreen" : "function",
+    "pointer" : "function",
+    "rtc" : "function",
+    "sesBaglami" : "running",
+    "swApi" : true,
+    "swDenetleyici" : true,
+    "swKayit" : {
+      "aktif" : true,
+      "bekleyen" : false,
+      "kapsam" : "https:\/\/liveinkapp.com:4443\/",
+      "kuruluyor" : false
+    },
+    "ua" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 LiveInkUygulama\/1.0.1.1 (ios)"
+  },
+  "sunucu" : "deneme",
+  "surum" : "1.0.1.1",
+  "tur" : "hesapsil",
+  "zaman" : "2027-01-01T00:09:51Z"
+}

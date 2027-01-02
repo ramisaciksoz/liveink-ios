@@ -1,0 +1,60 @@
+{
+  "olaylar" : [
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "4.5"
+    },
+    {
+      "deger" : "1",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "4.6"
+    },
+    {
+      "deger" : "otomatik",
+      "olay" : "yenidenDeneme",
+      "zaman" : "5.7"
+    },
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "7.1"
+    },
+    {
+      "deger" : "3",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "7.1"
+    },
+    {
+      "deger" : "otomatik",
+      "olay" : "yenidenDeneme",
+      "zaman" : "10.2"
+    },
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "11.6"
+    },
+    {
+      "deger" : "7",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "11.6"
+    },
+    {
+      "deger" : "otomatik",
+      "olay" : "yenidenDeneme",
+      "zaman" : "18.9"
+    },
+    {
+      "deger" : "NSURLErrorDomain -1200",
+      "olay" : "yuklemeHatasi",
+      "zaman" : "20.3"
+    },
+    {
+      "deger" : "15",
+      "olay" : "yenidenDenemePlani",
+      "zaman" : "20.3"
+    }
+  ],
+  "tur" : "baglanti"
+}

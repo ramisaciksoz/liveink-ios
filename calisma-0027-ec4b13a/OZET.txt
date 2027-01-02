@@ -1,0 +1,15 @@
+derleme=0
+iOS-27-2-iPhone19-4 (iPhone Duo): çıkış=65 · Executed 11 tests, with 20 failures (2 unexpected) in 12.112 (12.134) seconds
+   1 KONTROL: KontrolABD urun=0
+   1 KONTROL: KontrolTR urun=0
+   1 Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolABD]' failed (7.348 seconds).
+   1 Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolTR]' failed (0.034 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testAskToBuyBekliyor]' failed (0.348 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testDenemeHakkiBirKez]' passed (0.330 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testGecersizIstekler]' passed (0.019 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testIadeSonrasiYok]' failed (0.228 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testKimlikVeDonem]' passed (0.016 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir]' failed (2.161 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme]' failed (0.401 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testYenilemeBekleyenlereGelir]' failed (0.925 seconds).
+   1 Test Case '-[LiveinkTestleri.MagazaTestleri testYukseltme]' failed (0.303 seconds).

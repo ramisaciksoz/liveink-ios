@@ -1,0 +1,6 @@
+Kimlik: com.liveink.ios
+Derleme no: 18.1
+Safari Web Inspector: YES
+Deneme kısayolu: YES
+Xcode 27.1
+Build version 27A9275

@@ -1,0 +1,126 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -workspace Liveink.xcworkspace -scheme Liveink -destination "platform=iOS Simulator,id=76F23A9A-4125-41F1-BB30-303F85A79E46" "-only-testing:LiveinkTestleri/KontrolTestleri" "-only-testing:LiveinkTestleri/MagazaTestleri" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+2026-12-31 17:27:47.988 xcodebuild[5093:18377] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 17:27:48.073 xcodebuild[5093:18377] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-31 17:31:00.808932+0000 Liveink[5601:21801] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-31 17:31:01.338233+0000 Liveink[5601:21801] [Process] WebContent process (0x1120e80c0) took 1.637727 seconds to launch
+2026-12-31 17:31:01.837496+0000 Liveink[5601:21801] [Process] GPU process (0x112134200) took 1.810077 seconds to launch
+2026-12-31 17:31:02.156413+0000 Liveink[5601:21801] [Process] Networking process (0x112154180) took 1.925951 seconds to launch
+2026-12-31 17:31:02.370167+0000 Liveink[5601:21801] [cfprefsd] WebContent[5985] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.HUR47M/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/com.apple.Accessibility.plist due to No such file or directory
+2026-12-31 17:31:02.370303+0000 Liveink[5601:21801] [cfprefsd] WebContent[5985] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.HUR47M/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/com.apple.Accessibility.plist due to No such file or directory
+2026-12-31 17:31:03.706976+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.HUR47M/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/.GlobalPreferences.plist due to No such file or directory
+2026-12-31 17:31:03.707318+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/ByHost/com.apple.Accessibility..plist due to No such file or directory
+2026-12-31 17:31:03.707483+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/ByHost/.GlobalPreferences..plist due to No such file or directory
+2026-12-31 17:31:03.786667+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.HUR47M/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/mobile/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-31 17:31:03.786806+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.HUR47M/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/ExtensionKit/Extensions/WebContentExtension.appex/Library/Managed Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-31 17:31:03.948627+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-31 17:31:03.948998+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/com.apple.WebKit.WebContent.plist due to No such file or directory
+2026-12-31 17:31:03.949091+0000 Liveink[5601:21801] [cfprefsd] WebContent[0] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/ByHost/com.apple.WebKit.WebContent..plist due to No such file or directory
+2026-12-31 17:31:04.010878+0000 Liveink[5601:24070] [User Defaults] Could not resolve UID for user "mobile".
+2026-12-31 17:31:04.421327+0000 Liveink[5601:24191] [cfprefsd] WebContent[5985] Couldn't open /Users/runner/Library/Developer/CoreSimulator/Devices/76F23A9A-4125-41F1-BB30-303F85A79E46/data/Library/Preferences/ByHost/.GlobalPreferences..plist due to No such file or directory
+Test Suite 'Selected tests' started at 2026-12-31 17:31:07.537.
+Test Suite 'LiveinkTestleri.xctest' started at 2026-12-31 17:31:07.540.
+Test Suite 'KontrolTestleri' started at 2026-12-31 17:31:07.541.
+Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolABD]' started.
+2026-12-31 17:31:08.328240+0000 Liveink[5601:21801] [ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-31 17:31:08.328693+0000 Liveink[5601:21801] [ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-31 17:31:08.329079+0000 Liveink[5601:21801] [ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy for consistent privacy quirks: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-31 17:31:08.329249+0000 Liveink[5601:21801] [ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-31 17:31:08.330030+0000 Liveink[5601:21801] [ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-31 17:31:08.360172+0000 Liveink[5601:24191] [ResourceLoadStatistics] WebContent[5985] Unable to filter tracking query parameters (missing data)
+KONTROL: KontrolABD urun=0
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/KontrolTestleri.swift:19: error: -[LiveinkTestleri.KontrolTestleri testKontrolABD] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolABD]' failed (7.348 seconds).
+Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolTR]' started.
+KONTROL: KontrolTR urun=0
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/KontrolTestleri.swift:20: error: -[LiveinkTestleri.KontrolTestleri testKontrolTR] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[LiveinkTestleri.KontrolTestleri testKontrolTR]' failed (0.034 seconds).
+Test Suite 'KontrolTestleri' failed at 2026-12-31 17:31:14.930.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 7.382 (7.389) seconds
+Test Suite 'MagazaTestleri' started at 2026-12-31 17:31:14.930.
+Test Case '-[LiveinkTestleri.MagazaTestleri testAskToBuyBekliyor]' started.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:106: error: -[LiveinkTestleri.MagazaTestleri testAskToBuyBekliyor] : XCTAssertEqual failed: ("Optional("hata")") is not equal to ("Optional("bekliyor")")
+Test Case '-[LiveinkTestleri.MagazaTestleri testAskToBuyBekliyor]' failed (0.348 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testDenemeHakkiBirKez]' started.
+Test Case '-[LiveinkTestleri.MagazaTestleri testDenemeHakkiBirKez]' passed (0.330 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testGecersizIstekler]' started.
+Test Case '-[LiveinkTestleri.MagazaTestleri testGecersizIstekler]' passed (0.019 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testIadeSonrasiYok]' started.
+2026-12-31 17:31:15.844811+0000 Liveink[5601:21801] [Default] Exception attempting to serialize sanitized error of issue. All userInfo with be discarded except localized description: NSInvalidUnarchiveOperationException: Veriler doğru biçimde olmadığı için okunamadı.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:0: error: -[LiveinkTestleri.MagazaTestleri testIadeSonrasiYok] : failed: caught error: "Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={client-environment-type=Xcode, NSUnderlyingError=0x10875a910 {Error Domain=SKInternalErrorDomain Code=17 "(null)"}}"
+Test Case '-[LiveinkTestleri.MagazaTestleri testIadeSonrasiYok]' failed (0.228 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testKimlikVeDonem]' started.
+Test Case '-[LiveinkTestleri.MagazaTestleri testKimlikVeDonem]' passed (0.016 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir]' started.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:60: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertEqual failed: ("Optional("hata")") is not equal to ("Optional("tamam")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:63: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("a7eace35-ae0f-4e2f-b6af-fe1cb1a3b5f8")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:64: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("liveink.hoca.aylik")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:65: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("Auto-Renewable Subscription")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:68: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertTrue failed
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:70: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertTrue failed
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:74: error: -[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir] : XCTAssertEqual failed: ("0") is not equal to ("1")
+Test Case '-[LiveinkTestleri.MagazaTestleri testSatinAlmaHesapAnahtariVeBitir]' failed (2.161 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme]' started.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:48: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertEqual failed: ("0") is not equal to ("8")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:50: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertNotNil failed
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:51: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertFalse failed
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:52: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(true)")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:53: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("P2W")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:54: error: -[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(14)")
+Test Case '-[LiveinkTestleri.MagazaTestleri testUrunlerFiyatVeDeneme]' failed (0.401 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testYenilemeBekleyenlereGelir]' started.
+2026-12-31 17:31:18.499752+0000 Liveink[5601:21801] [Default] Exception attempting to serialize sanitized error of issue. All userInfo with be discarded except localized description: NSInvalidUnarchiveOperationException: Veriler doğru biçimde olmadığı için okunamadı.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:0: error: -[LiveinkTestleri.MagazaTestleri testYenilemeBekleyenlereGelir] : failed: caught error: "Error Domain=SKServiceErrorDomain Code=2 "(null)" UserInfo={client-environment-type=Xcode, NSUnderlyingError=0x108758120 {Error Domain=SKInternalErrorDomain Code=17 "(null)"}}"
+Test Case '-[LiveinkTestleri.MagazaTestleri testYenilemeBekleyenlereGelir]' failed (0.925 seconds).
+Test Case '-[LiveinkTestleri.MagazaTestleri testYukseltme]' started.
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:88: error: -[LiveinkTestleri.MagazaTestleri testYukseltme] : XCTAssertEqual failed: ("Optional("hata")") is not equal to ("Optional("tamam")")
+/Users/runner/work/liveink-ios/liveink-ios/LiveinkTestleri/MagazaTestleri.swift:92: error: -[LiveinkTestleri.MagazaTestleri testYukseltme] : XCTAssertEqual failed: ("[]") is not equal to ("["liveink.hocapro.aylik"]")
+Test Case '-[LiveinkTestleri.MagazaTestleri testYukseltme]' failed (0.303 seconds).
+Test Suite 'MagazaTestleri' failed at 2026-12-31 17:31:19.670.
+	 Executed 9 tests, with 18 failures (2 unexpected) in 4.730 (4.740) seconds
+Test Suite 'LiveinkTestleri.xctest' failed at 2026-12-31 17:31:19.671.
+	 Executed 11 tests, with 20 failures (2 unexpected) in 12.112 (12.131) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 17:31:19.671.
+	 Executed 11 tests, with 20 failures (2 unexpected) in 12.112 (12.134) seconds
+2026-12-31 17:31:20.859 xcodebuild[5093:18377] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 17:31:20.860 xcodebuild[5093:18377] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-31 17:31:20.948 xcodebuild[5093:18377] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 17:31:20.948 xcodebuild[5093:18377] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-31 17:31:21.198 xcodebuild[5093:18377] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-31 17:31:21.449 xcodebuild[5093:18377] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-31 17:33:58.907 xcodebuild[5093:18377] [MT] IDETestOperationsObserverDebug: 455.980 elapsed -- Testing started completed.
+2026-12-31 17:33:58.908 xcodebuild[5093:18377] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 17:33:58.909 xcodebuild[5093:18377] [MT] IDETestOperationsObserverDebug: 455.980 sec, +455.980 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/liveink-ios/liveink-ios/build/Logs/Test/Test-Liveink-2026.12.31_17-26-22-+0000.xcresult
+
+Failing tests:
+	KontrolTestleri.testKontrolABD()
+	KontrolTestleri.testKontrolTR()
+	MagazaTestleri.testAskToBuyBekliyor()
+	MagazaTestleri.testIadeSonrasiYok()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testSatinAlmaHesapAnahtariVeBitir()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testUrunlerFiyatVeDeneme()
+	MagazaTestleri.testYenilemeBekleyenlereGelir()
+	MagazaTestleri.testYukseltme()
+	MagazaTestleri.testYukseltme()
+
+** TEST EXECUTE FAILED **
+
+Testing started

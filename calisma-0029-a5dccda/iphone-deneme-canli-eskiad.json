@@ -1,0 +1,93 @@
+{
+  "altCerceveler" : [
+
+  ],
+  "olaylar" : [
+    {
+      "deger" : "1",
+      "olay" : "arkaSes",
+      "zaman" : "8.6"
+    },
+    {
+      "deger" : "deneme.txt",
+      "olay" : "paylas",
+      "zaman" : "8.6"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/liveink.duckdns.org\/gizlilik",
+    "arkaSes" : {
+      "arkaPlan" : true,
+      "ok" : true
+    },
+    "audioWorklet" : "function",
+    "baslik" : "Liveink · Gizlilik Politikası",
+    "cacheAdlari" : [
+
+    ],
+    "cacheApi" : true,
+    "cerezler" : [
+
+    ],
+    "dil" : "tr-TR",
+    "ekran" : {
+      "dpr" : 3,
+      "gen" : 440,
+      "yon" : "portrait-primary",
+      "yuk" : 894
+    },
+    "elYazisiModel" : {
+      "var" : false
+    },
+    "elYazisiTani" : "HATA: Error: simülatörde yok",
+    "getUserMedia" : true,
+    "guvenliAlan" : {
+      "alt" : "0px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "0px"
+    },
+    "indexedDB" : "object",
+    "indir" : {
+      "ok" : true
+    },
+    "kopru" : {
+      "platform" : "ios",
+      "surum" : "1.0.1.1",
+      "yontemler" : [
+        "platform",
+        "magaza",
+        "surum",
+        "kalemHareketleri",
+        "dosyaBekleyen",
+        "dosyaParca",
+        "dosyaBitti",
+        "arkaSes",
+        "indir",
+        "disAc",
+        "yerelSes",
+        "elYazisiModel",
+        "elYazisiTani",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "ok" : true,
+      "surum" : "1.0.1.1",
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "offscreen" : "function",
+    "pointer" : "function",
+    "rtc" : "function",
+    "sesBaglami" : "running",
+    "swApi" : true,
+    "swDenetleyici" : false,
+    "swKayit" : "yok",
+    "ua" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 LiveInkUygulama\/1.0.1.1 (ios)"
+  },
+  "sunucu" : "canli",
+  "surum" : "1.0.1.1",
+  "tur" : "canli-eskiad",
+  "zaman" : "2027-01-01T00:10:42Z"
+}

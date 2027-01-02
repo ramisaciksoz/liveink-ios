@@ -1,0 +1,2 @@
+derleme=0 test=0
+mlkit-cihaz sonra=0 once=0

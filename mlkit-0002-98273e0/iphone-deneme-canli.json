@@ -1,0 +1,95 @@
+{
+  "altCerceveler" : [
+
+  ],
+  "olaylar" : [
+    {
+      "deger" : "1",
+      "olay" : "arkaSes",
+      "zaman" : "11.6"
+    },
+    {
+      "deger" : "deneme.txt",
+      "olay" : "paylas",
+      "zaman" : "11.6"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/liveinkapp.com\/",
+    "arkaSes" : {
+      "arkaPlan" : true,
+      "ok" : true
+    },
+    "audioWorklet" : "function",
+    "baslik" : "Liveink",
+    "cacheAdlari" : [
+      "liveink-kabuk-1"
+    ],
+    "cacheApi" : true,
+    "cerezler" : [
+
+    ],
+    "cerezYazildi" : true,
+    "dil" : "tr-TR",
+    "ekran" : {
+      "dpr" : 3,
+      "gen" : 440,
+      "yon" : "portrait-primary",
+      "yuk" : 860
+    },
+    "elYazisiModel" : {
+      "var" : false
+    },
+    "elYazisiTani" : "HATA: Error: simülatörde yok",
+    "getUserMedia" : true,
+    "guvenliAlan" : {
+      "alt" : "0px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "0px"
+    },
+    "indexedDB" : "object",
+    "indir" : {
+      "ok" : true
+    },
+    "kopru" : {
+      "platform" : "ios",
+      "surum" : "1.0.1.1",
+      "yontemler" : [
+        "platform",
+        "surum",
+        "kalemHareketleri",
+        "arkaSes",
+        "indir",
+        "disAc",
+        "yerelSes",
+        "elYazisiModel",
+        "elYazisiTani",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "ok" : true,
+      "surum" : "1.0.1.1",
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "offscreen" : "function",
+    "pointer" : "function",
+    "rtc" : "function",
+    "sesBaglami" : "running",
+    "swApi" : true,
+    "swDenetleyici" : true,
+    "swKayit" : {
+      "aktif" : true,
+      "bekleyen" : false,
+      "kapsam" : "https:\/\/liveinkapp.com\/",
+      "kuruluyor" : false
+    },
+    "ua" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 LiveInkUygulama\/1.0.1.1 (ios)"
+  },
+  "sunucu" : "canli",
+  "surum" : "1.0.1.1",
+  "tur" : "canli",
+  "zaman" : "2026-12-30T18:21:29Z"
+}

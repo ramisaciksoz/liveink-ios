@@ -1,0 +1,5 @@
+{
+  "com.apple.developer.applesignin" => [
+    0 => "Default"
+  ]
+}

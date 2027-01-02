@@ -1,0 +1,6 @@
+== arm64-apple-ios27.0
+çıkış=0
+== arm64-apple-ios16.4
+çıkış=0
+== arm64-apple-ios27.0-simulator
+çıkış=0

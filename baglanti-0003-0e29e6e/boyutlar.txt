@@ -1,0 +1,8 @@
+baglanti-ipad13-dark-en.png 2064 2752 
+baglanti-ipad13-dark-tr.png 2064 2752 
+baglanti-ipad13-light-en.png 2064 2752 
+baglanti-ipad13-light-tr.png 2064 2752 
+baglanti-iphone63-dark-en.png 1206 2622 
+baglanti-iphone63-dark-tr.png 1206 2622 
+baglanti-iphone63-light-en.png 1206 2622 
+baglanti-iphone63-light-tr.png 1206 2622 

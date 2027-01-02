@@ -1,0 +1,42 @@
+total 8
+drwxr-xr-x    5 runner  staff    160 Dec 16 12:29 .
+drwxr-xr-x  314 runner  staff  10048 Dec 16 12:29 ..
+drwxr-xr-x   12 runner  staff    384 Dec 16 12:29 Headers
+drwxr-xr-x    5 runner  staff    160 Dec 16 12:30 Modules
+-rw-r--r--    1 runner  staff   9941 Dec 16 12:29 ScreenCaptureKit.tbd
+
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/ScreenCaptureKit.framework/Headers:
+total 96
+drwxr-xr-x  12 runner  staff    384 Dec 16 12:29 .
+drwxr-xr-x   5 runner  staff    160 Dec 16 12:29 ..
+-rw-r--r--   1 runner  staff   3589 Dec 16 12:29 SCClipBufferingOutput.h
+-rw-r--r--   5 runner  staff   9241 Dec 16 12:29 SCContentSharingPicker.h
+-rw-r--r--   5 runner  staff   4820 Dec 16 12:29 SCError.h
+-rw-r--r--   1 runner  staff   3794 Dec 16 12:29 SCRecordingEditor.h
+-rw-r--r--   5 runner  staff   4637 Dec 16 12:29 SCRecordingOutput.h
+-rw-r--r--   1 runner  staff    593 Dec 16 12:29 ScreenCaptureKit.h
+-rw-r--r--   5 runner  staff   9917 Dec 16 12:29 SCScreenshotManager.h
+-rw-r--r--   5 runner  staff   9066 Dec 16 12:29 SCShareableContent.h
+-rw-r--r--   5 runner  staff  45681 Dec 16 12:29 SCStream.h
+-rw-r--r--   1 runner  staff   1506 Dec 16 12:29 SCVideoEffectOutput.h
+
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/ScreenCaptureKit.framework/Modules:
+total 8
+drwxr-xr-x  5 runner  staff  160 Dec 16 12:30 .
+drwxr-xr-x  5 runner  staff  160 Dec 16 12:29 ..
+-rw-r--r--  1 runner  staff  113 Dec 16 12:30 module.modulemap
+drwxr-xr-x  3 runner  staff   96 Dec 16 12:29 ScreenCaptureKit.swiftcrossimport
+drwxr-xr-x  4 runner  staff  128 Dec 16 12:29 ScreenCaptureKit.swiftmodule
+
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/ScreenCaptureKit.framework/Modules/ScreenCaptureKit.swiftcrossimport:
+total 8
+drwxr-xr-x  3 runner  staff   96 Dec 16 12:29 .
+drwxr-xr-x  5 runner  staff  160 Dec 16 12:30 ..
+-rw-r--r--  1 runner  staff   60 Dec 16 12:29 SwiftUI.swiftoverlay
+
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk/System/Library/Frameworks/ScreenCaptureKit.framework/Modules/ScreenCaptureKit.swiftmodule:
+total 16
+drwxr-xr-x  4 runner  staff   128 Dec 16 12:29 .
+drwxr-xr-x  5 runner  staff   160 Dec 16 12:30 ..
+-rw-r--r--  1 runner  staff   412 Dec 16 12:29 arm64e-apple-ios.swiftdoc
+-rw-r--r--  1 runner  staff  2820 Dec 16 12:29 arm64e-apple-ios.swiftinterface

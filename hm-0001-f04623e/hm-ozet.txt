@@ -1,0 +1,88 @@
+== HM testleri ==
+'-[LiveinkTestleri.HMAyarTestleri testCozum]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMAyarTestleri testCozum]' started.
+'-[LiveinkTestleri.HMAyarTestleri testGecersiz]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMAyarTestleri testGecersiz]' started.
+'-[LiveinkTestleri.HMAyarTestleri testTahminKipleri]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMAyarTestleri testTahminKipleri]' started.
+'-[LiveinkTestleri.HMAyarTestleri testYakinlastirma]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMAyarTestleri testYakinlastirma]' started.
+'-[LiveinkTestleri.HMBetikTestleri testBetikParcasi]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMBetikTestleri testBetikParcasi]' started.
+'-[LiveinkTestleri.HMCizimTestleri testBasincliKalinlik]' passed (1.679 seconds).
+'-[LiveinkTestleri.HMCizimTestleri testBasincliKalinlik]' started.
+'-[LiveinkTestleri.HMCizimTestleri testKapsulMakasTahminSilme]' passed (0.115 seconds).
+'-[LiveinkTestleri.HMCizimTestleri testKapsulMakasTahminSilme]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testAlanDisindaBaslamaz]' passed (0.002 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testAlanDisindaBaslamaz]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testBasinc]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testBasinc]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testBittiZamanAsimi]' passed (0.247 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testBittiZamanAsimi]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testDurakla]' passed (0.018 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testDurakla]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testDurumVeSayfaDegisti]' passed (0.004 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testDurumVeSayfaDegisti]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testGorunurluk]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testGorunurluk]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testIkinciParmakIptal]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testIkinciParmakIptal]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testIptaller]' passed (0.002 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testIptaller]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKalemOnayBitti]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKalemOnayBitti]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKalemVurusunuAvucSilmez]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKalemVurusunuAvucSilmez]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKapaliykenHicbirSey]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKapaliykenHicbirSey]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKatmanKurulamazsaSusar]' passed (0.973 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testKatmanKurulamazsaSusar]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testOnaysizSilinir]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testOnaysizSilinir]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testOncekiIslakKopyaBittiyeDekKalir]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testOncekiIslakKopyaBittiyeDekKalir]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakBesPikselde]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakBesPikselde]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakDokunusNokta]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakDokunusNokta]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakNiyetPenceresi]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testParmakNiyetPenceresi]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testPinchCizmez]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testPinchCizmez]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testSadeceKalemdeParmakCizmez]' passed (0.000 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testSadeceKalemdeParmakCizmez]' started.
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testTahminSinirli]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMDurumMakinesiTestleri testTahminSinirli]' started.
+'-[LiveinkTestleri.HMEgriTestleri testUcDurumlar]' passed (0.002 seconds).
+'-[LiveinkTestleri.HMEgriTestleri testUcDurumlar]' started.
+'-[LiveinkTestleri.HMEgriTestleri testWebIleAyniNoktalar]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMEgriTestleri testWebIleAyniNoktalar]' started.
+'-[LiveinkTestleri.HMKoordinatTestleri testGuvenliAlanliPencere]' passed (4.063 seconds).
+'-[LiveinkTestleri.HMKoordinatTestleri testGuvenliAlanliPencere]' started.
+'-[LiveinkTestleri.HMKoordinatTestleri testYanGuvenliAlan]' passed (161.122 seconds).
+'-[LiveinkTestleri.HMKoordinatTestleri testYanGuvenliAlan]' started.
+'-[LiveinkTestleri.HMKopruGercekTestleri testCevapsizKanalVeDurum]' passed (6.240 seconds).
+'-[LiveinkTestleri.HMKopruGercekTestleri testCevapsizKanalVeDurum]' started.
+'-[LiveinkTestleri.HMYutmazTestleri testInfoPlist120Hz]' passed (0.001 seconds).
+'-[LiveinkTestleri.HMYutmazTestleri testInfoPlist120Hz]' started.
+'-[LiveinkTestleri.HMYutmazTestleri testKatmanDokunusAlmaz]' passed (0.163 seconds).
+'-[LiveinkTestleri.HMYutmazTestleri testKatmanDokunusAlmaz]' started.
+'-[LiveinkTestleri.HMYutmazTestleri testPencereGozcusuVeBetik]' passed (0.006 seconds).
+'-[LiveinkTestleri.HMYutmazTestleri testPencereGozcusuVeBetik]' started.
+
+== Hatalar (HM) ==
+
+== Koordinat ölçümü ==
+HMKoordinat koken (0.0, 62.0) ölçek 1.0 piksel 3.0 · güvenli alan UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0) · adjustedContentInset UIEdgeInsets(top: 62.0, left: 0.0, bottom: 34.0, right: 0.0) · contentOffset (0.0, -62.0) · bulunan (100.0, 262.0)
+HMKoordinat koken (44.0, 86.0) ölçek 1.0 piksel 3.0 · güvenli alan UIEdgeInsets(top: 86.0, left: 44.0, bottom: 44.0, right: 30.0) · adjustedContentInset UIEdgeInsets(top: 86.0, left: 44.0, bottom: 44.0, right: 30.0) · contentOffset (-44.0, -86.0) · bulunan (144.0, 286.0)
+Test Suite 'HMKoordinatTestleri' passed at 2027-01-02 07:11:29.129.
+Test Suite 'HMKoordinatTestleri' started at 2027-01-02 07:08:43.939.
+
+== Derleme uyarıları (hızlı mürekkep dosyaları) ==
+
+== Özet ==
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
+	 Executed 94 tests, with 0 failures (0 unexpected) in 193.162 (197.152) seconds
+	 Executed 94 tests, with 0 failures (0 unexpected) in 193.162 (197.391) seconds
+** TEST SUCCEEDED **
+derleme=0 test=0 magaza=65 (bilgi)

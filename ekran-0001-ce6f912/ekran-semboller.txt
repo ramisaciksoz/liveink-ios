@@ -1,0 +1,13 @@
+EkranYakalayici sembolü: 120
+ScreenCaptureKit'ten alınan semboller:
+                 (undefined) weak external _$s16ScreenCaptureKit35SCContentSharingPickerConfigurationV18showsCameraControlSbvs (from ScreenCaptureKit)
+                 (undefined) weak external _$s16ScreenCaptureKit35SCContentSharingPickerConfigurationV22showsMicrophoneControlSbvs (from ScreenCaptureKit)
+                 (undefined) weak external _$s16ScreenCaptureKit35SCContentSharingPickerConfigurationVACycfC (from ScreenCaptureKit)
+                 (undefined) weak external _$s16ScreenCaptureKit35SCContentSharingPickerConfigurationVMa (from ScreenCaptureKit)
+                 (undefined) weak external _$sSo22SCContentSharingPickerC16ScreenCaptureKitE20defaultConfigurationAC0abcH0Vvs (from ScreenCaptureKit)
+                 (undefined) weak external _OBJC_CLASS_$_SCContentSharingPicker (from ScreenCaptureKit)
+                 (undefined) weak external _OBJC_CLASS_$_SCStream (from ScreenCaptureKit)
+                 (undefined) weak external _OBJC_CLASS_$_SCStreamConfiguration (from ScreenCaptureKit)
+                 (undefined) weak external _SCStreamFrameInfoStatus (from ScreenCaptureKit)
+                 (undefined) weak external _SCStreamFrameInfoVideoOrientation (from ScreenCaptureKit)
+ikili bayt: 35714984

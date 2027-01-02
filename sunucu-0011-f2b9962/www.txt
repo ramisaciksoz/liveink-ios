@@ -1,0 +1,2 @@
+https://www.liveinkapp.com/ -> 302 https://liveinkapp.com/
+https://www.liveinkapp.com:4443/ -> 302 https://liveinkapp.com:4443/

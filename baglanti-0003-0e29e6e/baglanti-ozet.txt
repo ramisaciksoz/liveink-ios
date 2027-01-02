@@ -1,0 +1,8 @@
+baglanti-ipad13-dark-en.json | plan ['1', '3'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@3.9']
+baglanti-ipad13-dark-tr.json | plan ['1', '3'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@4.4']
+baglanti-ipad13-light-en.json | plan ['1', '3'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@4.9']
+baglanti-ipad13-light-tr.json | plan ['1', '3', '7'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@7.1', 'otomatik@11.6']
+baglanti-iphone63-dark-en.json | plan ['1', '3'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@4.4', 'otomatik@9.1']
+baglanti-iphone63-dark-tr.json | plan ['1', '3'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@4.1']
+baglanti-iphone63-light-en.json | plan ['1'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@4.7']
+baglanti-iphone63-light-tr.json | plan ['1', '3', '7', '15'] | hata ['NSURLErrorDomain -1200'] | denemeler ['otomatik@5.7', 'otomatik@10.2', 'otomatik@18.9']

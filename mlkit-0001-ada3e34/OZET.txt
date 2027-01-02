@@ -1,0 +1,2 @@
+derleme=65 test=65
+mlkit-cihaz sonra=0 once=0

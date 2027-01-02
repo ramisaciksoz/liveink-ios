@@ -1,0 +1,6 @@
+  "UIBackgroundModes" => [
+    0 => "audio"
+    1 => "screen-capture"
+  ]
+  "UIDeviceFamily" => [
+  "NSScreenCaptureUsageDescription" => "Liveink, derste telefonunun ya da tabletinin ekranını paylaşman için ekranı yakalar."

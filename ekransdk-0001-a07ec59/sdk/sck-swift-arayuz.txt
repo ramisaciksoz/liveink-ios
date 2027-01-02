@@ -1,0 +1,138 @@
+import Foundation
+import ScreenCaptureKit.SCClipBufferingOutput
+import ScreenCaptureKit.SCContentSharingPicker
+import ScreenCaptureKit.SCError
+import ScreenCaptureKit.SCRecordingEditor
+import ScreenCaptureKit.SCRecordingOutput
+import ScreenCaptureKit.SCScreenshotManager
+import ScreenCaptureKit.SCShareableContent
+import ScreenCaptureKit.SCStream
+import ScreenCaptureKit.SCVideoEffectOutput
+
+@available(macOS 14.0, macCatalyst 18.2, iOS 27.0, tvOS 27.0, *)
+public struct SCContentSharingPickerConfiguration {
+
+    @available(iOS 27.0, *)
+    @available(macOS, unavailable)
+    @available(macCatalyst, unavailable)
+    @available(tvOS, unavailable)
+    public var showsMicrophoneControl: Bool
+
+    @available(iOS 27.0, *)
+    @available(macOS, unavailable)
+    @available(macCatalyst, unavailable)
+    @available(visionOS, unavailable)
+    public var showsCameraControl: Bool
+
+    public init()
+}
+
+
+// MARK: - SwiftUI Additions
+
+import Foundation
+import SwiftUI
+import os
+import os.log
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public var _ScreenCaptureKit_SwiftUIVersionNumber: Double
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public let _ScreenCaptureKit_SwiftUIVersionString: _
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Float16x4_t = SIMD4<Float16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Float16x8_t = SIMD8<Float16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Float32x2_t = SIMD2<Float>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Float32x4_t = SIMD4<Float>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Float64x2_t = SIMD2<Double>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int16x4_t = SIMD4<Int16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int16x8_t = SIMD8<Int16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int32x2_t = SIMD2<Int32>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int32x4_t = SIMD4<Int32>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int64x2_t = SIMD2<Int>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int8x16_t = SIMD16<Int8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Int8x8_t = SIMD8<Int8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __NSConstantString = __NSConstantString_tag
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Poly16x4_t = SIMD4<UInt16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Poly16x8_t = SIMD8<UInt16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Poly64x2_t = SIMD2<UInt>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Poly8x16_t = SIMD16<UInt8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Poly8x8_t = SIMD8<UInt8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint16x4_t = SIMD4<UInt16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint16x8_t = SIMD8<UInt16>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint32x2_t = SIMD2<UInt32>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint32x4_t = SIMD4<UInt32>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint64x2_t = SIMD2<UInt>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint8x16_t = SIMD16<UInt8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __Uint8x8_t = SIMD8<UInt8>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+public typealias __builtin_ms_va_list = UnsafeMutablePointer<CChar>
+
+// Available when SwiftUI is imported with ScreenCaptureKit
+@available(iOS 27.0, macOS 27.0, tvOS 27.0, *)
+extension View {
+
+    /// Presents the recording editor for the given recording URL.
+    ///
+    /// When `item` is non-nil, the editor is presented for that URL.
+    /// When the user dismisses, the framework sets `item` back to `nil`.
+    ///
+    ///     .recordingEditor($recordingURL)
+    ///
+    /// - Parameter item: A binding to an optional URL. Non-nil presents the editor;
+    ///   nil dismisses it.
+    @MainActor @preconcurrency public func recordingEditor(_ item: Binding<URL?>) -> some View
+
+}
+
