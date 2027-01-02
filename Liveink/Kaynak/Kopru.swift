@@ -8,6 +8,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
 
     static func betik(denemeModu: Bool, kalemHareketleri: Bool = false, ekranVar: Bool = EkranPaylas.destekli, hizliMurekkep: HMKopruBayrak? = nil) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir · ekranVar: SORU132 — iOS 27+ ekran paylaşma · hizliMurekkep: SORU133 (nil → null)
         let dene = denemeModu ? "K._dene = function (x) { return gonder('_dene', { x: x }); };" : ""
+        let hmBetik = HizliMurekkep.betikParcasi(hizliMurekkep)  // SORU133 (Hat HMI): hızlı mürekkep (nil → null)
         return """
         (function () {
           if (window.LiveInkUygulama) return;
@@ -59,7 +60,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             magaza: magaza,
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
-            hizliMurekkep: \(HizliMurekkep.betikParcasi(hizliMurekkep)),  // SORU133 (Hat HMI): hızlı mürekkep — HizliMurekkep.swift (cevapsız iletiler liveinkHm kanalından)
+            hizliMurekkep: \(hmBetik),  // SORU133 (Hat HMI): hızlı mürekkep — HizliMurekkep.swift (cevapsız iletiler liveinkHm kanalından)
             dosyaBekleyen: function () { return gonder('dosyaBekleyen'); },
             dosyaParca: function (k, b, n) { return gonder('dosyaParca', { kimlik: String(k || ''), bas: Number(b) || 0, boy: Number(n) || 0 }); },
             dosyaBitti: function (k) { return gonder('dosyaBitti', { kimlik: String(k || '') }); },
