@@ -633,16 +633,21 @@ final class HMKoordinatTestleri: XCTestCase {
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         vc.view.addSubview(web)
         let html = "<!doctype html><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\"><style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}#k{position:fixed;left:100px;top:200px;width:40px;height:40px;background:#f00}</style><div id=\"k\"></div>"
+        let t0 = Date()
         web.loadHTMLString(html, baseURL: URL(string: "https://\(Ayarlar.alanAdi)/hm-koordinat"))
         try await hmBekle("sayfa") { !web.isLoading }
         try await Task.sleep(nanoseconds: 600_000_000)  // (yerleşim + güvenli alan)
+        let t1 = Date()
         let r = try await web.callAsyncJavaScript("const r = document.getElementById('k').getBoundingClientRect(); return [r.left, r.top].join(',')", contentWorld: .page) as? String
         XCTAssertEqual(r, "100,200")
         let g = HizliMurekkep.geometri(webView: web)
         let beklenen = CGPoint(x: g.koken.x + 100 * CGFloat(g.olcek), y: g.koken.y + 200 * CGFloat(g.olcek))
+        let t2 = Date()
         let resim = try await web.takeSnapshot(configuration: nil)
+        let t3 = Date()
         let bulunan = try XCTUnwrap(Self.kirmiziSolUst(resim), "kırmızı kutu görüntüde yok")
-        let bilgi = "koken \(g.koken) ölçek \(g.olcek) piksel \(g.piksel) · güvenli alan \(web.safeAreaInsets) · adjustedContentInset \(web.scrollView.adjustedContentInset) · contentOffset \(web.scrollView.contentOffset) · bulunan \(bulunan)"
+        let sure = [t1.timeIntervalSince(t0), t2.timeIntervalSince(t1), t3.timeIntervalSince(t2), Date().timeIntervalSince(t3)].map { String(format: "%.1f", $0) }.joined(separator: " / ")
+        let bilgi = "koken \(g.koken) ölçek \(g.olcek) piksel \(g.piksel) · güvenli alan \(web.safeAreaInsets) · adjustedContentInset \(web.scrollView.adjustedContentInset) · contentOffset \(web.scrollView.contentOffset) · bulunan \(bulunan) · süre sn (yükleme / js / görüntü / tarama) \(sure)"
         print("HMKoordinat", bilgi)
         XCTAssertEqual(bulunan.x, beklenen.x, accuracy: 1.01, "x — " + bilgi)
         XCTAssertEqual(bulunan.y, beklenen.y, accuracy: 1.01, "y — " + bilgi)
@@ -663,6 +668,7 @@ final class HMKoordinatTestleri: XCTestCase {
                 let i = (y * en + x) * 4
                 if v[i] > 200, v[i + 1] < 80, v[i + 2] < 80 { enAzX = min(enAzX, x); enAzY = min(enAzY, y) }
             }
+            if enAzY != Int.max { break }  // (kutu dik dörtgen: ilk kırmızı satır sol üstü verir)
         }
         guard enAzX != Int.max else { return nil }
         let s = resim.scale > 0 ? resim.scale : 1
