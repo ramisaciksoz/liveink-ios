@@ -1,0 +1,57 @@
+name: Hızlı mürekkep (SORU133)
+
+# SORU133 (Hat HMI): hizli-murekkep-ios dalının denetimi — birim testleri (simülatör: eğri web egri.js'le aynı sayılar, ayar çözümü, durum
+# makinesi, gerçek WKWebView'de köprü + koordinat (güvenli alan), Metal çizim — ekran dışı doku) + derleme + simülatörde canlı site (iPhone) +
+# imzasız CİHAZ derlemesi (Release). Sonuçlar ci-sonuc dalında "hm-…" klasöründe. TestFlight'a YÜKLEMEZ (o ANA CHAT'in işi).
+on:
+  push:
+    branches: [hizli-murekkep-ios]
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hm-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hm:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen ve proje dosyası
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: CocoaPods (Google ML Kit — SORU123)
+        run: bash araclar/pod-kur.sh
+
+      - name: Birim testleri + derleme + simülatörde canlı site (yalnız iPhone)
+        env:
+          IPHONE_DENEMELER: canli
+          IPAD_ATLA: "1"
+        run: bash araclar/ci-derle-dene.sh
+
+      - name: Hızlı mürekkep test özeti
+        if: always()
+        run: bash araclar/hm-ozet.sh
+
+      - name: Cihaz derlemesi (Release, imzasız)
+        if: always()
+        run: bash araclar/hm-cihaz-derle.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: hm
+        run: bash araclar/ci-sonuc-gonder.sh
