@@ -11,6 +11,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     let yerelSes = YerelSesYoneticisi()  // S257: Birlikte çal için yerel ses
     let elYazisi = ElYazisi()  // SORU123: internetsiz el yazısı okuma (Google ML Kit, cihazda)
     let ekranPaylas = EkranPaylas()  // SORU132 (Hat EP2): ekran paylaşma (iOS 27+ ScreenCaptureKit)
+    let hizliMurekkep = HizliMurekkep()  // SORU133 (Hat HMI): yerel hızlı mürekkep — sayfa açmadıkça hiçbir şey kurmaz (HizliMurekkep*.swift)
     private let indirici = Indirici()
     private let googleGiris = GoogleGiris()
     private let appleGiris = AppleGiris()
@@ -53,6 +54,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         Magaza.paylasilan.olayGonder = { [weak self] d in self?.magazaOlayi(d) }  // SORU125
         kopru.denemeModu = denemeModu != nil
         indirici.sahip = self
+        hmBagla()  // SORU133: katman ilk 'acik' ayarda kurulur
         webView = webGorunumuKur()
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)
@@ -92,7 +94,9 @@ final class AnaGorunumDenetleyici: UIViewController {
         ayar.applicationNameForUserAgent = varsayilanAd.isEmpty ? Ayarlar.kullaniciAraciEki : "\(varsayilanAd) \(Ayarlar.kullaniciAraciEki)"
         let icerik = ayar.userContentController
         icerik.addScriptMessageHandler(kopru, contentWorld: .page, name: Kopru.ad)
-        icerik.addUserScript(WKUserScript(source: Kopru.betik(denemeModu: denemeModu != nil, kalemHareketleri: UIDevice.current.userInterfaceIdiom == .pad), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        icerik.add(HizliMurekkepKanali(hizliMurekkep), contentWorld: .page, name: HizliMurekkep.kanalAdi)  // SORU133: cevapsız iletiler
+        let hm = HizliMurekkep.destekli ? HMKopruBayrak(kalem: UIDevice.current.userInterfaceIdiom == .pad) : nil  // SORU133: Metal yoksa köprüde null
+        icerik.addUserScript(WKUserScript(source: Kopru.betik(denemeModu: denemeModu != nil, kalemHareketleri: UIDevice.current.userInterfaceIdiom == .pad, hizliMurekkep: hm), injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
         gorunum.navigationDelegate = self
@@ -399,6 +403,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): yeni sayfa — ders sayfasıysa ekran-acik.js yeniden ister
         yerelSes.sayfaDegisti()
         ekranPaylas.sayfaDegisti()  // SORU132: paylaşımın sayfası gitti → dur
+        hizliMurekkep.sayfaDegisti()  // SORU133: eski sayfanın ayarı / ıslak çizgisi kalmaz
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
     }
 
@@ -419,6 +424,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         UIApplication.shared.isIdleTimerDisabled = false  // B113 (g644): sayfa gitti → ekran açık tutulmaz
         ekranPaylas.sayfaDegisti()  // SORU132: sayfa gitti → ekran paylaşımı da biter
+        hizliMurekkep.sayfaDegisti()  // SORU133
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
         if hataEkrani == nil { yukleniyorGoster() }  // beyaz ekran yerine açılış ekranı

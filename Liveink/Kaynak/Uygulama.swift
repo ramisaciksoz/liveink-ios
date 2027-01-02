@@ -25,7 +25,8 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if let kisayol = connectionOptions.shortcutItem, let secilen = SunucuSecimi.kisayoldan(kisayol) { sunucu = secilen }
         if let secilen = deneme?.sunucu { sunucu = secilen }
         let denetleyici = AnaGorunumDenetleyici(sunucu: sunucu, denemeModu: deneme)
-        let pencere = UIWindow(windowScene: sahne)
+        let pencere = LiveinkPencere(windowScene: sahne)  // SORU133 (Hat HMI): dokunuşlara WKWebView'den önce bakar — olay yutulmaz
+        pencere.dokunusGozcusu = { [weak denetleyici] e in denetleyici?.hmOlay(e) }
         pencere.rootViewController = denetleyici
         pencere.makeKeyAndVisible()
         window = pencere

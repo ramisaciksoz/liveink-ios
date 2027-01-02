@@ -6,7 +6,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
     weak var sahip: AnaGorunumDenetleyici?
     var denemeModu = false
 
-    static func betik(denemeModu: Bool, kalemHareketleri: Bool = false, ekranVar: Bool = EkranPaylas.destekli) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir · ekranVar: SORU132 — iOS 27+ ekran paylaşma
+    static func betik(denemeModu: Bool, kalemHareketleri: Bool = false, ekranVar: Bool = EkranPaylas.destekli, hizliMurekkep: HMKopruBayrak? = nil) -> String {  // kalemHareketleri: iPad'de Apple Pencil çift dokun / sıkıştır sayfaya gelir · ekranVar: SORU132 — iOS 27+ ekran paylaşma · hizliMurekkep: SORU133 (nil → null)
         let dene = denemeModu ? "K._dene = function (x) { return gonder('_dene', { x: x }); };" : ""
         return """
         (function () {
@@ -59,6 +59,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             magaza: magaza,
             surum: '\(Ayarlar.surum)',
             kalemHareketleri: \(kalemHareketleri ? "true" : "false"),
+            hizliMurekkep: \(HizliMurekkep.betikParcasi(hizliMurekkep)),  // SORU133 (Hat HMI): hızlı mürekkep — HizliMurekkep.swift (cevapsız iletiler liveinkHm kanalından)
             dosyaBekleyen: function () { return gonder('dosyaBekleyen'); },
             dosyaParca: function (k, b, n) { return gonder('dosyaParca', { kimlik: String(k || ''), bas: Number(b) || 0, boy: Number(n) || 0 }); },
             dosyaBitti: function (k) { return gonder('dosyaBitti', { kimlik: String(k || '') }); },
@@ -145,6 +146,8 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
         case "ekranDurum", "ekranBaslat", "ekranDurdur":  // SORU132 (Hat EP2): ekran paylaşma — EkranPaylas.swift (iOS 27+ ScreenCaptureKit)
             guard let sahip = sahip else { return replyHandler(nil, "görünüm yok") }
             sahip.ekranPaylas.koprudenIsle(yontem, govde) { replyHandler($0, $1) }
+        case "hmDurum":  // SORU133 (Hat HMI): hızlı mürekkebin sayaçları — sayfanın tanı rozeti ('hmRenkli')
+            replyHandler(sahip?.hizliMurekkep.durum() ?? ["destekli": false], nil)
         case "arkaSes":  // S235: Info.plist › UIBackgroundModes ← audio; sayfa gizlenince WebKit mikrofonu kesmez, ses arkada sürer
             sahip?.denemeModu?.kaydet(olay: "arkaSes", deger: String(describing: govde["ac"] ?? NSNull()))
             replyHandler(["ok": true, "arkaPlan": true], nil)
